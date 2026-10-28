@@ -1,13 +1,13 @@
 package main
 
 import (
+	"context"
 	"database/sql"
 	"database/sql/driver"
 	"encoding/csv"
 	"encoding/json"
 	"fmt"
 	"io"
-	"math"
 	"net/http"
 	"strconv"
 	"strings"
@@ -950,7 +950,7 @@ type importSummary struct {
 // parseImportCSV reads and validates an expense CSV (same columns as the
 // export: ID, Amount, Description, Category, Date — ID is ignored). A non-nil
 // error is a file-level problem (bad header, too many rows); problems lists
-// per-row validation failures (capped at 10) and means nothing should be imported.
+// per-row validation failures and means nothing should be imported.
 func parseImportCSV(body io.Reader) (rows []importRow, problems []string, err error) {
 	cr := csv.NewReader(body)
 	cr.FieldsPerRecord = -1
@@ -975,12 +975,8 @@ func parseImportCSV(body io.Reader) (rows []importRow, problems []string, err er
 		}
 		return ""
 	}
-	addProblem := func(line int, msg string) {
-		if len(problems) < 10 {
-			problems = append(problems, fmt.Sprintf("Row %d: %s", line, msg))
-		}
-	}
 
+	var p problemList
 	for line := 2; ; line++ {
 		rec, rerr := cr.Read()
 		if rerr == io.EOF {
@@ -996,62 +992,54 @@ func parseImportCSV(body io.Reader) (rows []importRow, problems []string, err er
 		if hasDesc {
 			row.desc = field(rec, descCol)
 		}
-		amt, perr := strconv.ParseFloat(field(rec, amtCol), 64)
-		amt = math.Round(amt*100) / 100 // NUMERIC(12,2); 0.004 must not slip past as >0
+		raw, perr := strconv.ParseFloat(field(rec, amtCol), 64)
+		amt, amtOK := normalizeAmount(raw)
 		switch {
-		case perr != nil || math.IsNaN(amt) || math.IsInf(amt, 0) || amt <= 0 || amt > 1e9:
-			addProblem(line, "amount must be a number greater than zero")
-		case row.cat == "" || len(row.cat) > 100:
-			addProblem(line, "category is required (max 100 characters)")
-		case len(row.desc) > 500:
-			addProblem(line, "description is too long (max 500 characters)")
+		case perr != nil || !amtOK:
+			p.add("Row %d: amount must be a number greater than zero", line)
+		case !validName(row.cat):
+			p.add("Row %d: category is required (max %d characters)", line, maxNameLen)
+		case len(row.desc) > maxDescriptionLen:
+			p.add("Row %d: description is too long (max %d characters)", line, maxDescriptionLen)
 		default:
 			if _, derr := time.Parse("2006-01-02", row.date); derr != nil {
-				addProblem(line, "date must be YYYY-MM-DD")
+				p.add("Row %d: date must be YYYY-MM-DD", line)
 			} else {
 				row.amount = amt
 				rows = append(rows, row)
 			}
 		}
 	}
-	return rows, problems, nil
+	return rows, p.items, nil
 }
 
 // insertImportRows writes the rows inside tx for userID. Categories are matched
 // by name and created if missing. Rows identical to ones already stored (same
 // category, amount, description and date) are skipped, so re-importing an
 // exported file does not duplicate anything. Error messages are safe to show.
-func insertImportRows(tx *sql.Tx, userID int, rows []importRow) (importSummary, error) {
+func insertImportRows(ctx context.Context, tx *sql.Tx, userID int, rows []importRow) (importSummary, error) {
 	var sum importSummary
 	catIDs := make(map[string]int)
-	existing := make(map[string]int) // identical rows already stored, per key
-	seen := make(map[string]int)     // occurrences so far in this file, per key
+	dups := newDupTracker()
 
 	for _, row := range rows {
 		catID, ok := catIDs[row.cat]
 		if !ok {
-			var inserted bool
-			err := tx.QueryRow(
-				`INSERT INTO categories (name, user_id) VALUES ($1, $2)
-				 ON CONFLICT (name, user_id) DO UPDATE SET name = EXCLUDED.name
-				 RETURNING id, (xmax = 0)`,
-				row.cat, userID,
-			).Scan(&catID, &inserted)
+			id, created, err := resolveCategory(ctx, tx, userID, row.cat)
 			if err != nil {
 				return sum, fmt.Errorf("Failed to resolve category")
 			}
-			if inserted {
+			catID = id
+			catIDs[row.cat] = id
+			if created {
 				sum.CategoriesCreated++
 			}
-			catIDs[row.cat] = catID
 		}
 
-		// A file may legitimately contain the same purchase twice, so compare
-		// occurrence counts, not mere existence.
 		key := fmt.Sprintf("%d|%.2f|%s|%s", catID, row.amount, row.desc, row.date)
-		n, counted := existing[key]
-		if !counted {
-			if err := tx.QueryRow(
+		if !dups.hasExisting(key) {
+			var n int
+			if err := tx.QueryRowContext(ctx,
 				`SELECT COUNT(*) FROM expenses
 				  WHERE user_id = $1 AND category_id = $2 AND amount = $3 AND COALESCE(description, '') = $4
 				    AND created_at >= $5::date AND created_at < ($5::date + INTERVAL '1 day')`,
@@ -1059,15 +1047,14 @@ func insertImportRows(tx *sql.Tx, userID int, rows []importRow) (importSummary, 
 			).Scan(&n); err != nil {
 				return sum, fmt.Errorf("Failed to check for duplicates")
 			}
-			existing[key] = n
+			dups.setExisting(key, n)
 		}
-		seen[key]++
-		if seen[key] <= n {
+		if dups.isDuplicate(key) {
 			sum.Skipped++
 			continue
 		}
 
-		if _, err := tx.Exec(
+		if _, err := tx.ExecContext(ctx,
 			`INSERT INTO expenses (amount, description, category_id, user_id, created_at)
 			 VALUES ($1, $2, $3, $4, $5::date)`,
 			row.amount, row.desc, catID, userID, row.date,
@@ -1116,7 +1103,7 @@ func importExpenses(w http.ResponseWriter, r *http.Request) {
 	}
 	defer tx.Rollback()
 
-	summary, err := insertImportRows(tx, userID, rows)
+	summary, err := insertImportRows(r.Context(), tx, userID, rows)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return

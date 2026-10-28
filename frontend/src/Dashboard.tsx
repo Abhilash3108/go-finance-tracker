@@ -1,4 +1,4 @@
-import { useMemo, useEffect } from 'react';
+import { useMemo, useEffect, useCallback } from 'react';
 import type {
     User, TabName,
     ExpenseActions, CategoryActions, ExpenseViewerActions, RecurringActions, SpendingActions,
@@ -7,12 +7,19 @@ import type {
 import { TABS } from './types';
 import { apiFetch } from './api';
 import { useExpenseData } from './hooks/useExpenseData';
+import { useRecurringData } from './hooks/useRecurringData';
+import { useReports } from './hooks/useReports';
+import { useImportExport } from './hooks/useImportExport';
 import AddExpense    from './views/AddExpense';
 import Categories    from './views/Categories';
 import ExpenseViewer from './views/ExpenseViewer';
 import DashboardView from './views/DashboardView';
 import RecurringView from './views/RecurringView';
 import SpendingView  from './views/SpendingView';
+import ImportPanel   from './components/ImportPanel';
+import BackupPanel   from './components/BackupPanel';
+import ExportPanel   from './components/ExportPanel';
+import DataToolsCard from './components/DataToolsCard';
 import { useState } from 'react';
 
 // Runs an API call and returns `fallback` on a network failure, so UI state
@@ -71,13 +78,25 @@ const STYLES = {
 
 export default function Dashboard({ user, onLogout }: Props) {
     const [activeTab, setActiveTab] = useState<TabName>('dashboard');
+    const { expenses, categories, availableYears, fetchData } = useExpenseData();
+    const { recurringItems, recurringSummary, fetchRecurring, fetchRecurringSummary } = useRecurringData();
     const {
-        expenses, categories, availableYears, recurringItems, recurringSummary,
-        fetchData, fetchRecurring, fetchRecurringSummary,
         fetchCategoryPercent, fetchMonthlyTrend, fetchCategoryBreakdown,
-        fetchGroups, saveGroup, deleteGroup, fetchExport, importExpenses,
-        exportBackup, importBackup,
-    } = useExpenseData();
+        fetchGroups, saveGroup, deleteGroup,
+    } = useReports();
+
+    const refreshRecurring = useCallback(
+        async () => { await Promise.all([fetchRecurring(), fetchRecurringSummary()]); },
+        [fetchRecurring, fetchRecurringSummary],
+    );
+    const { fetchExport, importExpenses, exportBackup, importBackup } = useImportExport({
+        refreshExpenses: fetchData,
+        refreshRecurring,
+    });
+
+    // Bumped after an import so the Overview tab reloads its charts.
+    const [overviewVersion, setOverviewVersion] = useState(0);
+    const handleImported = useCallback(() => setOverviewVersion(v => v + 1), []);
 
     useEffect(() => { fetchData(); }, [fetchData]);
 
@@ -201,7 +220,18 @@ export default function Dashboard({ user, onLogout }: Props) {
                     {activeTab === 'add'        && <AddExpense    categories={categories} actions={expenseActions}           onSaved={fetchData} />}
                     {activeTab === 'categories' && <Categories    categories={categories} actions={categoryActions}           onChanged={fetchData} />}
                     {activeTab === 'viewer'     && <ExpenseViewer expenses={expenses}     categories={categories} actions={expenseViewerActions} onChanged={fetchData} />}
-                    {activeTab === 'dashboard'  && <DashboardView categories={categories} availableYears={availableYears} fetchCategoryPercent={fetchCategoryPercent} fetchMonthlyTrend={fetchMonthlyTrend} fetchExport={fetchExport} importExpenses={importExpenses} exportBackup={exportBackup} importBackup={importBackup} />}
+                    {activeTab === 'dashboard'  && <DashboardView categories={categories} availableYears={availableYears} fetchCategoryPercent={fetchCategoryPercent} fetchMonthlyTrend={fetchMonthlyTrend}
+                        refreshKey={overviewVersion}
+                        renderTools={scope => (
+                            <DataToolsCard
+                                expenseTools={<>
+                                    <ExportPanel fetchExport={fetchExport} scope={scope} />
+                                    <ImportPanel importExpenses={importExpenses} onImported={handleImported} />
+                                </>}
+                                accountTools={<BackupPanel exportBackup={exportBackup} importBackup={importBackup} onImported={handleImported} />}
+                            />
+                        )}
+                    />}
                     {activeTab === 'recurring'  && <RecurringView items={recurringItems} categories={categories} actions={recurringActions} summary={recurringSummary} onChanged={() => { fetchRecurring(); fetchRecurringSummary(); }} onDumped={fetchData} />}
                     {activeTab === 'spending'   && <SpendingView  categories={categories} actions={spendingActions} />}
                 </div>
@@ -210,3 +240,4 @@ export default function Dashboard({ user, onLogout }: Props) {
         </div>
     );
 }
+
