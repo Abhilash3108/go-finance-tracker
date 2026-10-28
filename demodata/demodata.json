@@ -1,0 +1,5631 @@
+{
+  "version": 1,
+  "exportedAt": "2026-10-28T00:00:00Z",
+  "categories": [
+    "Dining Out",
+    "Education",
+    "Entertainment",
+    "Gifts",
+    "Groceries",
+    "Health",
+    "Insurance",
+    "Miscellaneous",
+    "Rent",
+    "Shopping",
+    "Subscriptions",
+    "Transport",
+    "Travel",
+    "Utilities"
+  ],
+  "expenses": [
+    {
+      "amount": 22000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2023-01-01"
+    },
+    {
+      "amount": 1626.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2023-01-02"
+    },
+    {
+      "amount": 511.0,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2023-01-02"
+    },
+    {
+      "amount": 846.0,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2023-01-04"
+    },
+    {
+      "amount": 3027.5,
+      "description": "Clothes",
+      "category": "Shopping",
+      "date": "2023-01-05"
+    },
+    {
+      "amount": 999.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2023-01-05"
+    },
+    {
+      "amount": 1537.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2023-01-06"
+    },
+    {
+      "amount": 480.0,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2023-01-06"
+    },
+    {
+      "amount": 1097.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2023-01-08"
+    },
+    {
+      "amount": 1424.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2023-01-08"
+    },
+    {
+      "amount": 4500.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2023-01-10"
+    },
+    {
+      "amount": 399.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2023-01-12"
+    },
+    {
+      "amount": 4281.0,
+      "description": "Home decor",
+      "category": "Shopping",
+      "date": "2023-01-13"
+    },
+    {
+      "amount": 1835.0,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2023-01-15"
+    },
+    {
+      "amount": 828.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2023-01-16"
+    },
+    {
+      "amount": 194.0,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2023-01-18"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2023-01-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2023-01-21"
+    },
+    {
+      "amount": 829.0,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2023-01-25"
+    },
+    {
+      "amount": 2515.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2023-01-26"
+    },
+    {
+      "amount": 22000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2023-02-01"
+    },
+    {
+      "amount": 721.0,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2023-02-03"
+    },
+    {
+      "amount": 608.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2023-02-05"
+    },
+    {
+      "amount": 999.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2023-02-05"
+    },
+    {
+      "amount": 2755.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2023-02-06"
+    },
+    {
+      "amount": 1692.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2023-02-07"
+    },
+    {
+      "amount": 963.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2023-02-08"
+    },
+    {
+      "amount": 1561.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2023-02-11"
+    },
+    {
+      "amount": 399.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2023-02-12"
+    },
+    {
+      "amount": 1579.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2023-02-13"
+    },
+    {
+      "amount": 551.0,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2023-02-14"
+    },
+    {
+      "amount": 2375.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2023-02-16"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2023-02-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2023-02-21"
+    },
+    {
+      "amount": 418.5,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2023-02-22"
+    },
+    {
+      "amount": 3691.0,
+      "description": "Concert tickets",
+      "category": "Entertainment",
+      "date": "2023-02-23"
+    },
+    {
+      "amount": 1463.5,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2023-02-24"
+    },
+    {
+      "amount": 583.0,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2023-02-26"
+    },
+    {
+      "amount": 1575.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2023-02-26"
+    },
+    {
+      "amount": 22000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2023-03-01"
+    },
+    {
+      "amount": 1728.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2023-03-05"
+    },
+    {
+      "amount": 999.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2023-03-05"
+    },
+    {
+      "amount": 1819.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2023-03-06"
+    },
+    {
+      "amount": 964.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2023-03-06"
+    },
+    {
+      "amount": 572.0,
+      "description": "Books",
+      "category": "Education",
+      "date": "2023-03-07"
+    },
+    {
+      "amount": 1109.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2023-03-08"
+    },
+    {
+      "amount": 399.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2023-03-12"
+    },
+    {
+      "amount": 2210.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2023-03-14"
+    },
+    {
+      "amount": 2639.0,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2023-03-14"
+    },
+    {
+      "amount": 424.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2023-03-15"
+    },
+    {
+      "amount": 1499.0,
+      "description": "Amazon Prime annual",
+      "category": "Subscriptions",
+      "date": "2023-03-18"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2023-03-20"
+    },
+    {
+      "amount": 747.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2023-03-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2023-03-21"
+    },
+    {
+      "amount": 1015.0,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2023-03-23"
+    },
+    {
+      "amount": 2642.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2023-03-26"
+    },
+    {
+      "amount": 1571.0,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2023-03-26"
+    },
+    {
+      "amount": 22000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2023-04-01"
+    },
+    {
+      "amount": 1873.0,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2023-04-04"
+    },
+    {
+      "amount": 1600.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2023-04-05"
+    },
+    {
+      "amount": 999.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2023-04-05"
+    },
+    {
+      "amount": 2994.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2023-04-06"
+    },
+    {
+      "amount": 2415.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2023-04-08"
+    },
+    {
+      "amount": 2125.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2023-04-09"
+    },
+    {
+      "amount": 4500.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2023-04-10"
+    },
+    {
+      "amount": 399.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2023-04-12"
+    },
+    {
+      "amount": 2840.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2023-04-14"
+    },
+    {
+      "amount": 1665.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2023-04-19"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2023-04-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2023-04-21"
+    },
+    {
+      "amount": 956.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2023-04-21"
+    },
+    {
+      "amount": 1157.5,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2023-04-23"
+    },
+    {
+      "amount": 1750.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2023-04-25"
+    },
+    {
+      "amount": 764.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2023-04-27"
+    },
+    {
+      "amount": 22000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2023-05-01"
+    },
+    {
+      "amount": 442.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2023-05-03"
+    },
+    {
+      "amount": 747.0,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2023-05-04"
+    },
+    {
+      "amount": 927.0,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2023-05-05"
+    },
+    {
+      "amount": 521.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2023-05-05"
+    },
+    {
+      "amount": 999.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2023-05-05"
+    },
+    {
+      "amount": 2995.0,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2023-05-06"
+    },
+    {
+      "amount": 1140.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2023-05-06"
+    },
+    {
+      "amount": 8319.0,
+      "description": "Goa trip flights",
+      "category": "Travel",
+      "date": "2023-05-08"
+    },
+    {
+      "amount": 2201.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2023-05-08"
+    },
+    {
+      "amount": 1597.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2023-05-09"
+    },
+    {
+      "amount": 3048.5,
+      "description": "Electronics accessories",
+      "category": "Shopping",
+      "date": "2023-05-09"
+    },
+    {
+      "amount": 513.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2023-05-09"
+    },
+    {
+      "amount": 3960.5,
+      "description": "Goa hotel stay",
+      "category": "Travel",
+      "date": "2023-05-09"
+    },
+    {
+      "amount": 1911.0,
+      "description": "Goa local travel and sightseeing",
+      "category": "Travel",
+      "date": "2023-05-11"
+    },
+    {
+      "amount": 3438.5,
+      "description": "Goa trip meals",
+      "category": "Dining Out",
+      "date": "2023-05-12"
+    },
+    {
+      "amount": 1120.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2023-05-12"
+    },
+    {
+      "amount": 399.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2023-05-12"
+    },
+    {
+      "amount": 2611.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2023-05-16"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2023-05-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2023-05-21"
+    },
+    {
+      "amount": 2192.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2023-05-25"
+    },
+    {
+      "amount": 22000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2023-06-01"
+    },
+    {
+      "amount": 998.5,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2023-06-03"
+    },
+    {
+      "amount": 414.0,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2023-06-03"
+    },
+    {
+      "amount": 2645.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2023-06-04"
+    },
+    {
+      "amount": 1483.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2023-06-04"
+    },
+    {
+      "amount": 999.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2023-06-05"
+    },
+    {
+      "amount": 637.5,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2023-06-06"
+    },
+    {
+      "amount": 1903.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2023-06-08"
+    },
+    {
+      "amount": 2767.0,
+      "description": "Electronics accessories",
+      "category": "Shopping",
+      "date": "2023-06-11"
+    },
+    {
+      "amount": 399.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2023-06-12"
+    },
+    {
+      "amount": 1824.0,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2023-06-14"
+    },
+    {
+      "amount": 765.0,
+      "description": "Doctor consultation",
+      "category": "Health",
+      "date": "2023-06-14"
+    },
+    {
+      "amount": 1593.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2023-06-16"
+    },
+    {
+      "amount": 720.5,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2023-06-17"
+    },
+    {
+      "amount": 2185.0,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2023-06-19"
+    },
+    {
+      "amount": 233.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2023-06-19"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2023-06-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2023-06-21"
+    },
+    {
+      "amount": 2692.0,
+      "description": "Concert tickets",
+      "category": "Entertainment",
+      "date": "2023-06-23"
+    },
+    {
+      "amount": 628.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2023-06-26"
+    },
+    {
+      "amount": 1745.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2023-06-26"
+    },
+    {
+      "amount": 22000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2023-07-01"
+    },
+    {
+      "amount": 556.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2023-07-05"
+    },
+    {
+      "amount": 999.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2023-07-05"
+    },
+    {
+      "amount": 2499.0,
+      "description": "Online course subscription",
+      "category": "Education",
+      "date": "2023-07-06"
+    },
+    {
+      "amount": 1624.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2023-07-06"
+    },
+    {
+      "amount": 506.0,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2023-07-08"
+    },
+    {
+      "amount": 988.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2023-07-08"
+    },
+    {
+      "amount": 4500.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2023-07-10"
+    },
+    {
+      "amount": 705.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2023-07-12"
+    },
+    {
+      "amount": 1407.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2023-07-12"
+    },
+    {
+      "amount": 399.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2023-07-12"
+    },
+    {
+      "amount": 1615.0,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2023-07-14"
+    },
+    {
+      "amount": 1082.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2023-07-15"
+    },
+    {
+      "amount": 2845.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2023-07-16"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2023-07-20"
+    },
+    {
+      "amount": 458.5,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2023-07-21"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2023-07-21"
+    },
+    {
+      "amount": 1172.0,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2023-07-21"
+    },
+    {
+      "amount": 772.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2023-07-24"
+    },
+    {
+      "amount": 2575.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2023-07-24"
+    },
+    {
+      "amount": 22000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2023-08-01"
+    },
+    {
+      "amount": 2830.0,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2023-08-04"
+    },
+    {
+      "amount": 406.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2023-08-05"
+    },
+    {
+      "amount": 999.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2023-08-05"
+    },
+    {
+      "amount": 340.5,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2023-08-06"
+    },
+    {
+      "amount": 1222.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2023-08-08"
+    },
+    {
+      "amount": 9800.0,
+      "description": "Vehicle insurance renewal",
+      "category": "Insurance",
+      "date": "2023-08-09"
+    },
+    {
+      "amount": 1263.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2023-08-10"
+    },
+    {
+      "amount": 403.0,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2023-08-10"
+    },
+    {
+      "amount": 720.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2023-08-11"
+    },
+    {
+      "amount": 1652.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2023-08-12"
+    },
+    {
+      "amount": 399.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2023-08-12"
+    },
+    {
+      "amount": 831.0,
+      "description": "Festival gift",
+      "category": "Gifts",
+      "date": "2023-08-15"
+    },
+    {
+      "amount": 2487.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2023-08-16"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2023-08-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2023-08-21"
+    },
+    {
+      "amount": 1699.0,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2023-08-23"
+    },
+    {
+      "amount": 909.5,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2023-08-26"
+    },
+    {
+      "amount": 2574.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2023-08-26"
+    },
+    {
+      "amount": 22000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2023-09-01"
+    },
+    {
+      "amount": 496.5,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2023-09-03"
+    },
+    {
+      "amount": 2395.0,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2023-09-04"
+    },
+    {
+      "amount": 999.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2023-09-05"
+    },
+    {
+      "amount": 1501.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2023-09-08"
+    },
+    {
+      "amount": 2226.0,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2023-09-09"
+    },
+    {
+      "amount": 733.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2023-09-09"
+    },
+    {
+      "amount": 399.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2023-09-12"
+    },
+    {
+      "amount": 1087.0,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2023-09-14"
+    },
+    {
+      "amount": 2215.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2023-09-15"
+    },
+    {
+      "amount": 1757.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2023-09-19"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2023-09-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2023-09-21"
+    },
+    {
+      "amount": 2114.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2023-09-24"
+    },
+    {
+      "amount": 2127.0,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2023-09-25"
+    },
+    {
+      "amount": 1402.0,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2023-09-25"
+    },
+    {
+      "amount": 2040.0,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2023-09-27"
+    },
+    {
+      "amount": 1646.5,
+      "description": "Shoes",
+      "category": "Shopping",
+      "date": "2023-09-27"
+    },
+    {
+      "amount": 22000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2023-10-01"
+    },
+    {
+      "amount": 943.5,
+      "description": "Electronics accessories",
+      "category": "Shopping",
+      "date": "2023-10-03"
+    },
+    {
+      "amount": 663.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2023-10-05"
+    },
+    {
+      "amount": 2031.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2023-10-05"
+    },
+    {
+      "amount": 999.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2023-10-05"
+    },
+    {
+      "amount": 1457.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2023-10-08"
+    },
+    {
+      "amount": 525.0,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2023-10-10"
+    },
+    {
+      "amount": 4500.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2023-10-10"
+    },
+    {
+      "amount": 399.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2023-10-12"
+    },
+    {
+      "amount": 456.0,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2023-10-13"
+    },
+    {
+      "amount": 1592.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2023-10-14"
+    },
+    {
+      "amount": 1747.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2023-10-15"
+    },
+    {
+      "amount": 3500.0,
+      "description": "Annual health checkup",
+      "category": "Health",
+      "date": "2023-10-16"
+    },
+    {
+      "amount": 1271.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2023-10-18"
+    },
+    {
+      "amount": 1699.5,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2023-10-19"
+    },
+    {
+      "amount": 690.0,
+      "description": "Doctor consultation",
+      "category": "Health",
+      "date": "2023-10-20"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2023-10-20"
+    },
+    {
+      "amount": 1479.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2023-10-21"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2023-10-21"
+    },
+    {
+      "amount": 2066.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2023-10-24"
+    },
+    {
+      "amount": 729.5,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2023-10-26"
+    },
+    {
+      "amount": 4923.5,
+      "description": "Kitchenware",
+      "category": "Shopping",
+      "date": "2023-10-27"
+    },
+    {
+      "amount": 22000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2023-11-01"
+    },
+    {
+      "amount": 880.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2023-11-02"
+    },
+    {
+      "amount": 938.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2023-11-04"
+    },
+    {
+      "amount": 2686.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2023-11-05"
+    },
+    {
+      "amount": 999.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2023-11-05"
+    },
+    {
+      "amount": 1247.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2023-11-08"
+    },
+    {
+      "amount": 1237.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2023-11-08"
+    },
+    {
+      "amount": 518.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2023-11-09"
+    },
+    {
+      "amount": 4809.0,
+      "description": "Kitchenware",
+      "category": "Shopping",
+      "date": "2023-11-11"
+    },
+    {
+      "amount": 1054.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2023-11-11"
+    },
+    {
+      "amount": 1186.5,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2023-11-12"
+    },
+    {
+      "amount": 399.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2023-11-12"
+    },
+    {
+      "amount": 1165.5,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2023-11-14"
+    },
+    {
+      "amount": 1513.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2023-11-15"
+    },
+    {
+      "amount": 2604.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2023-11-15"
+    },
+    {
+      "amount": 3028.0,
+      "description": "Concert tickets",
+      "category": "Entertainment",
+      "date": "2023-11-20"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2023-11-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2023-11-21"
+    },
+    {
+      "amount": 2651.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2023-11-25"
+    },
+    {
+      "amount": 4780.0,
+      "description": "Shoes",
+      "category": "Shopping",
+      "date": "2023-11-27"
+    },
+    {
+      "amount": 22000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2023-12-01"
+    },
+    {
+      "amount": 578.5,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2023-12-05"
+    },
+    {
+      "amount": 2958.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2023-12-05"
+    },
+    {
+      "amount": 999.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2023-12-05"
+    },
+    {
+      "amount": 760.0,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2023-12-07"
+    },
+    {
+      "amount": 6423.0,
+      "description": "Jaipur trip flights",
+      "category": "Travel",
+      "date": "2023-12-08"
+    },
+    {
+      "amount": 944.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2023-12-08"
+    },
+    {
+      "amount": 1477.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2023-12-09"
+    },
+    {
+      "amount": 5533.5,
+      "description": "Jaipur hotel stay",
+      "category": "Travel",
+      "date": "2023-12-09"
+    },
+    {
+      "amount": 1548.0,
+      "description": "Jaipur local travel and sightseeing",
+      "category": "Travel",
+      "date": "2023-12-11"
+    },
+    {
+      "amount": 3640.5,
+      "description": "Jaipur trip meals",
+      "category": "Dining Out",
+      "date": "2023-12-12"
+    },
+    {
+      "amount": 3657.5,
+      "description": "Anniversary gift",
+      "category": "Gifts",
+      "date": "2023-12-12"
+    },
+    {
+      "amount": 399.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2023-12-12"
+    },
+    {
+      "amount": 2695.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2023-12-16"
+    },
+    {
+      "amount": 1484.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2023-12-18"
+    },
+    {
+      "amount": 2136.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2023-12-19"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2023-12-20"
+    },
+    {
+      "amount": 2101.5,
+      "description": "Kitchenware",
+      "category": "Shopping",
+      "date": "2023-12-21"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2023-12-21"
+    },
+    {
+      "amount": 1236.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2023-12-24"
+    },
+    {
+      "amount": 1623.0,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2023-12-24"
+    },
+    {
+      "amount": 2195.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2023-12-25"
+    },
+    {
+      "amount": 1072.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2023-12-26"
+    },
+    {
+      "amount": 1434.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2023-12-26"
+    },
+    {
+      "amount": 23500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2024-01-01"
+    },
+    {
+      "amount": 910.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-01-02"
+    },
+    {
+      "amount": 1812.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2024-01-04"
+    },
+    {
+      "amount": 1049.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2024-01-05"
+    },
+    {
+      "amount": 8999.0,
+      "description": "Certification exam fee",
+      "category": "Education",
+      "date": "2024-01-06"
+    },
+    {
+      "amount": 1239.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2024-01-08"
+    },
+    {
+      "amount": 2235.0,
+      "description": "Electronics accessories",
+      "category": "Shopping",
+      "date": "2024-01-09"
+    },
+    {
+      "amount": 4800.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2024-01-10"
+    },
+    {
+      "amount": 449.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2024-01-12"
+    },
+    {
+      "amount": 1389.0,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2024-01-14"
+    },
+    {
+      "amount": 2687.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2024-01-15"
+    },
+    {
+      "amount": 1115.5,
+      "description": "Electronics accessories",
+      "category": "Shopping",
+      "date": "2024-01-15"
+    },
+    {
+      "amount": 1643.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-01-15"
+    },
+    {
+      "amount": 491.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2024-01-15"
+    },
+    {
+      "amount": 1184.5,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2024-01-16"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2024-01-20"
+    },
+    {
+      "amount": 1563.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2024-01-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2024-01-21"
+    },
+    {
+      "amount": 979.5,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2024-01-23"
+    },
+    {
+      "amount": 2217.0,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-01-24"
+    },
+    {
+      "amount": 1074.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2024-01-26"
+    },
+    {
+      "amount": 23500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2024-02-01"
+    },
+    {
+      "amount": 765.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-02-03"
+    },
+    {
+      "amount": 1827.0,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2024-02-04"
+    },
+    {
+      "amount": 2598.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2024-02-04"
+    },
+    {
+      "amount": 1049.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2024-02-05"
+    },
+    {
+      "amount": 1179.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2024-02-08"
+    },
+    {
+      "amount": 1997.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2024-02-09"
+    },
+    {
+      "amount": 609.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-02-12"
+    },
+    {
+      "amount": 449.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2024-02-12"
+    },
+    {
+      "amount": 1869.0,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-02-14"
+    },
+    {
+      "amount": 1527.5,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2024-02-15"
+    },
+    {
+      "amount": 1013.5,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2024-02-16"
+    },
+    {
+      "amount": 1386.0,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2024-02-17"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2024-02-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2024-02-21"
+    },
+    {
+      "amount": 2495.0,
+      "description": "Clothes",
+      "category": "Shopping",
+      "date": "2024-02-23"
+    },
+    {
+      "amount": 2099.0,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-02-25"
+    },
+    {
+      "amount": 23500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2024-03-01"
+    },
+    {
+      "amount": 3119.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2024-03-04"
+    },
+    {
+      "amount": 1289.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2024-03-04"
+    },
+    {
+      "amount": 1049.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2024-03-05"
+    },
+    {
+      "amount": 1376.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2024-03-08"
+    },
+    {
+      "amount": 449.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2024-03-12"
+    },
+    {
+      "amount": 966.0,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2024-03-13"
+    },
+    {
+      "amount": 3063.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2024-03-14"
+    },
+    {
+      "amount": 456.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-03-15"
+    },
+    {
+      "amount": 987.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2024-03-15"
+    },
+    {
+      "amount": 1322.5,
+      "description": "Doctor consultation",
+      "category": "Health",
+      "date": "2024-03-15"
+    },
+    {
+      "amount": 1499.0,
+      "description": "Amazon Prime annual",
+      "category": "Subscriptions",
+      "date": "2024-03-18"
+    },
+    {
+      "amount": 1016.0,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2024-03-20"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2024-03-20"
+    },
+    {
+      "amount": 1919.0,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2024-03-21"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2024-03-21"
+    },
+    {
+      "amount": 318.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2024-03-22"
+    },
+    {
+      "amount": 2217.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-03-26"
+    },
+    {
+      "amount": 1553.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2024-03-26"
+    },
+    {
+      "amount": 852.0,
+      "description": "Books",
+      "category": "Education",
+      "date": "2024-03-27"
+    },
+    {
+      "amount": 23500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2024-04-01"
+    },
+    {
+      "amount": 2289.0,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-04-05"
+    },
+    {
+      "amount": 1049.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2024-04-05"
+    },
+    {
+      "amount": 1930.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-04-08"
+    },
+    {
+      "amount": 5531.0,
+      "description": "Kerala trip flights",
+      "category": "Travel",
+      "date": "2024-04-08"
+    },
+    {
+      "amount": 2238.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2024-04-08"
+    },
+    {
+      "amount": 8443.0,
+      "description": "Kerala hotel stay",
+      "category": "Travel",
+      "date": "2024-04-09"
+    },
+    {
+      "amount": 4800.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2024-04-10"
+    },
+    {
+      "amount": 1604.5,
+      "description": "Kerala local travel and sightseeing",
+      "category": "Travel",
+      "date": "2024-04-11"
+    },
+    {
+      "amount": 3093.0,
+      "description": "Kerala trip meals",
+      "category": "Dining Out",
+      "date": "2024-04-12"
+    },
+    {
+      "amount": 2096.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-04-12"
+    },
+    {
+      "amount": 449.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2024-04-12"
+    },
+    {
+      "amount": 2054.0,
+      "description": "Concert tickets",
+      "category": "Entertainment",
+      "date": "2024-04-14"
+    },
+    {
+      "amount": 2108.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2024-04-16"
+    },
+    {
+      "amount": 952.5,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2024-04-17"
+    },
+    {
+      "amount": 450.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2024-04-17"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2024-04-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2024-04-21"
+    },
+    {
+      "amount": 758.5,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2024-04-22"
+    },
+    {
+      "amount": 705.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-04-23"
+    },
+    {
+      "amount": 1441.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-04-24"
+    },
+    {
+      "amount": 2039.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2024-04-24"
+    },
+    {
+      "amount": 1090.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-04-26"
+    },
+    {
+      "amount": 23500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2024-05-01"
+    },
+    {
+      "amount": 1474.5,
+      "description": "Doctor consultation",
+      "category": "Health",
+      "date": "2024-05-03"
+    },
+    {
+      "amount": 921.0,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2024-05-05"
+    },
+    {
+      "amount": 859.5,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2024-05-05"
+    },
+    {
+      "amount": 2164.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2024-05-05"
+    },
+    {
+      "amount": 1049.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2024-05-05"
+    },
+    {
+      "amount": 2117.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2024-05-08"
+    },
+    {
+      "amount": 449.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2024-05-12"
+    },
+    {
+      "amount": 933.0,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2024-05-13"
+    },
+    {
+      "amount": 2091.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2024-05-15"
+    },
+    {
+      "amount": 368.5,
+      "description": "Books",
+      "category": "Education",
+      "date": "2024-05-17"
+    },
+    {
+      "amount": 752.5,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2024-05-17"
+    },
+    {
+      "amount": 1530.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2024-05-20"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2024-05-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2024-05-21"
+    },
+    {
+      "amount": 2755.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2024-05-24"
+    },
+    {
+      "amount": 2730.5,
+      "description": "Shoes",
+      "category": "Shopping",
+      "date": "2024-05-24"
+    },
+    {
+      "amount": 466.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2024-05-24"
+    },
+    {
+      "amount": 606.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-05-25"
+    },
+    {
+      "amount": 1719.0,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2024-05-25"
+    },
+    {
+      "amount": 23500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2024-06-01"
+    },
+    {
+      "amount": 2276.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2024-06-03"
+    },
+    {
+      "amount": 2398.0,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-06-04"
+    },
+    {
+      "amount": 1049.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2024-06-05"
+    },
+    {
+      "amount": 2061.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2024-06-08"
+    },
+    {
+      "amount": 841.5,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2024-06-09"
+    },
+    {
+      "amount": 449.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2024-06-12"
+    },
+    {
+      "amount": 1479.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-06-15"
+    },
+    {
+      "amount": 2072.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-06-16"
+    },
+    {
+      "amount": 1851.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2024-06-16"
+    },
+    {
+      "amount": 893.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-06-18"
+    },
+    {
+      "amount": 1150.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-06-19"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2024-06-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2024-06-21"
+    },
+    {
+      "amount": 1744.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2024-06-26"
+    },
+    {
+      "amount": 470.0,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2024-06-26"
+    },
+    {
+      "amount": 522.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2024-06-27"
+    },
+    {
+      "amount": 23500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2024-07-01"
+    },
+    {
+      "amount": 583.0,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2024-07-02"
+    },
+    {
+      "amount": 1049.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2024-07-05"
+    },
+    {
+      "amount": 444.5,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2024-07-06"
+    },
+    {
+      "amount": 8999.0,
+      "description": "Online course subscription",
+      "category": "Education",
+      "date": "2024-07-06"
+    },
+    {
+      "amount": 2084.0,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-07-06"
+    },
+    {
+      "amount": 339.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-07-08"
+    },
+    {
+      "amount": 1036.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2024-07-08"
+    },
+    {
+      "amount": 1649.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2024-07-09"
+    },
+    {
+      "amount": 4800.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2024-07-10"
+    },
+    {
+      "amount": 1241.0,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2024-07-10"
+    },
+    {
+      "amount": 1109.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2024-07-11"
+    },
+    {
+      "amount": 449.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2024-07-12"
+    },
+    {
+      "amount": 2755.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2024-07-14"
+    },
+    {
+      "amount": 2641.5,
+      "description": "Clothes",
+      "category": "Shopping",
+      "date": "2024-07-16"
+    },
+    {
+      "amount": 1220.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-07-20"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2024-07-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2024-07-21"
+    },
+    {
+      "amount": 883.0,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2024-07-25"
+    },
+    {
+      "amount": 1729.0,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-07-26"
+    },
+    {
+      "amount": 1539.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-07-27"
+    },
+    {
+      "amount": 23500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2024-08-01"
+    },
+    {
+      "amount": 1049.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2024-08-05"
+    },
+    {
+      "amount": 2857.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2024-08-06"
+    },
+    {
+      "amount": 1307.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2024-08-08"
+    },
+    {
+      "amount": 10300.0,
+      "description": "Vehicle insurance renewal",
+      "category": "Insurance",
+      "date": "2024-08-09"
+    },
+    {
+      "amount": 1994.0,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2024-08-11"
+    },
+    {
+      "amount": 1748.0,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2024-08-12"
+    },
+    {
+      "amount": 350.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2024-08-12"
+    },
+    {
+      "amount": 1565.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2024-08-12"
+    },
+    {
+      "amount": 449.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2024-08-12"
+    },
+    {
+      "amount": 900.5,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2024-08-13"
+    },
+    {
+      "amount": 2461.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-08-14"
+    },
+    {
+      "amount": 550.0,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2024-08-15"
+    },
+    {
+      "amount": 824.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2024-08-17"
+    },
+    {
+      "amount": 1257.5,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2024-08-19"
+    },
+    {
+      "amount": 378.5,
+      "description": "Books",
+      "category": "Education",
+      "date": "2024-08-19"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2024-08-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2024-08-21"
+    },
+    {
+      "amount": 1749.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-08-22"
+    },
+    {
+      "amount": 1188.5,
+      "description": "Anniversary gift",
+      "category": "Gifts",
+      "date": "2024-08-24"
+    },
+    {
+      "amount": 1914.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2024-08-25"
+    },
+    {
+      "amount": 23500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2024-09-01"
+    },
+    {
+      "amount": 1049.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2024-09-05"
+    },
+    {
+      "amount": 2782.0,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2024-09-06"
+    },
+    {
+      "amount": 1689.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-09-06"
+    },
+    {
+      "amount": 1561.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2024-09-08"
+    },
+    {
+      "amount": 1461.5,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2024-09-09"
+    },
+    {
+      "amount": 1314.0,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2024-09-11"
+    },
+    {
+      "amount": 449.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2024-09-12"
+    },
+    {
+      "amount": 2225.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2024-09-14"
+    },
+    {
+      "amount": 2345.5,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2024-09-15"
+    },
+    {
+      "amount": 2525.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2024-09-15"
+    },
+    {
+      "amount": 1218.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2024-09-16"
+    },
+    {
+      "amount": 648.0,
+      "description": "Books",
+      "category": "Education",
+      "date": "2024-09-20"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2024-09-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2024-09-21"
+    },
+    {
+      "amount": 3241.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2024-09-24"
+    },
+    {
+      "amount": 672.0,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2024-09-26"
+    },
+    {
+      "amount": 1056.5,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2024-09-27"
+    },
+    {
+      "amount": 23500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2024-10-01"
+    },
+    {
+      "amount": 1366.0,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2024-10-03"
+    },
+    {
+      "amount": 1049.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2024-10-05"
+    },
+    {
+      "amount": 3047.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-10-06"
+    },
+    {
+      "amount": 1093.5,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2024-10-08"
+    },
+    {
+      "amount": 8259.0,
+      "description": "Manali trip flights",
+      "category": "Travel",
+      "date": "2024-10-08"
+    },
+    {
+      "amount": 1116.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2024-10-08"
+    },
+    {
+      "amount": 222.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-10-09"
+    },
+    {
+      "amount": 10745.0,
+      "description": "Manali hotel stay",
+      "category": "Travel",
+      "date": "2024-10-09"
+    },
+    {
+      "amount": 4800.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2024-10-10"
+    },
+    {
+      "amount": 2261.0,
+      "description": "Manali local travel and sightseeing",
+      "category": "Travel",
+      "date": "2024-10-11"
+    },
+    {
+      "amount": 2640.0,
+      "description": "Manali trip meals",
+      "category": "Dining Out",
+      "date": "2024-10-12"
+    },
+    {
+      "amount": 449.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2024-10-12"
+    },
+    {
+      "amount": 2197.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-10-15"
+    },
+    {
+      "amount": 3750.0,
+      "description": "Annual health checkup",
+      "category": "Health",
+      "date": "2024-10-16"
+    },
+    {
+      "amount": 4188.0,
+      "description": "Clothes",
+      "category": "Shopping",
+      "date": "2024-10-16"
+    },
+    {
+      "amount": 5386.5,
+      "description": "Clothes",
+      "category": "Shopping",
+      "date": "2024-10-16"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2024-10-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2024-10-21"
+    },
+    {
+      "amount": 460.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2024-10-22"
+    },
+    {
+      "amount": 1352.0,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2024-10-23"
+    },
+    {
+      "amount": 1313.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-10-25"
+    },
+    {
+      "amount": 2377.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-10-26"
+    },
+    {
+      "amount": 1125.5,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2024-10-27"
+    },
+    {
+      "amount": 671.0,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2024-10-27"
+    },
+    {
+      "amount": 23500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2024-11-01"
+    },
+    {
+      "amount": 1982.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-11-03"
+    },
+    {
+      "amount": 3071.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2024-11-05"
+    },
+    {
+      "amount": 1049.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2024-11-05"
+    },
+    {
+      "amount": 1431.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2024-11-06"
+    },
+    {
+      "amount": 1468.0,
+      "description": "Shoes",
+      "category": "Shopping",
+      "date": "2024-11-07"
+    },
+    {
+      "amount": 1446.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2024-11-08"
+    },
+    {
+      "amount": 1107.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-11-11"
+    },
+    {
+      "amount": 449.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2024-11-12"
+    },
+    {
+      "amount": 2025.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2024-11-14"
+    },
+    {
+      "amount": 5167.5,
+      "description": "Kitchenware",
+      "category": "Shopping",
+      "date": "2024-11-14"
+    },
+    {
+      "amount": 1404.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2024-11-15"
+    },
+    {
+      "amount": 586.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2024-11-20"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2024-11-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2024-11-21"
+    },
+    {
+      "amount": 767.5,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2024-11-22"
+    },
+    {
+      "amount": 1640.5,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2024-11-24"
+    },
+    {
+      "amount": 882.0,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2024-11-24"
+    },
+    {
+      "amount": 3276.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2024-11-26"
+    },
+    {
+      "amount": 23500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2024-12-01"
+    },
+    {
+      "amount": 2763.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2024-12-05"
+    },
+    {
+      "amount": 779.5,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2024-12-05"
+    },
+    {
+      "amount": 1049.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2024-12-05"
+    },
+    {
+      "amount": 1558.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-12-08"
+    },
+    {
+      "amount": 1204.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2024-12-08"
+    },
+    {
+      "amount": 1545.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2024-12-10"
+    },
+    {
+      "amount": 885.5,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2024-12-11"
+    },
+    {
+      "amount": 449.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2024-12-12"
+    },
+    {
+      "amount": 946.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2024-12-13"
+    },
+    {
+      "amount": 909.5,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2024-12-13"
+    },
+    {
+      "amount": 2374.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2024-12-14"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2024-12-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2024-12-21"
+    },
+    {
+      "amount": 902.0,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2024-12-23"
+    },
+    {
+      "amount": 375.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2024-12-24"
+    },
+    {
+      "amount": 2699.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2024-12-25"
+    },
+    {
+      "amount": 25000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2025-01-01"
+    },
+    {
+      "amount": 829.5,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2025-01-02"
+    },
+    {
+      "amount": 689.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2025-01-04"
+    },
+    {
+      "amount": 809.0,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2025-01-05"
+    },
+    {
+      "amount": 1149.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2025-01-05"
+    },
+    {
+      "amount": 8999.0,
+      "description": "Certification exam fee",
+      "category": "Education",
+      "date": "2025-01-06"
+    },
+    {
+      "amount": 2692.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2025-01-06"
+    },
+    {
+      "amount": 1447.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2025-01-08"
+    },
+    {
+      "amount": 869.0,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2025-01-10"
+    },
+    {
+      "amount": 5100.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2025-01-10"
+    },
+    {
+      "amount": 479.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2025-01-12"
+    },
+    {
+      "amount": 1382.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2025-01-13"
+    },
+    {
+      "amount": 481.5,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2025-01-15"
+    },
+    {
+      "amount": 938.5,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2025-01-16"
+    },
+    {
+      "amount": 2164.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2025-01-16"
+    },
+    {
+      "amount": 1894.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2025-01-17"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2025-01-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2025-01-21"
+    },
+    {
+      "amount": 6964.0,
+      "description": "Electronics accessories",
+      "category": "Shopping",
+      "date": "2025-01-23"
+    },
+    {
+      "amount": 2612.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2025-01-25"
+    },
+    {
+      "amount": 1466.5,
+      "description": "Doctor consultation",
+      "category": "Health",
+      "date": "2025-01-26"
+    },
+    {
+      "amount": 3250.5,
+      "description": "Kitchenware",
+      "category": "Shopping",
+      "date": "2025-01-27"
+    },
+    {
+      "amount": 1596.0,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2025-01-27"
+    },
+    {
+      "amount": 25000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2025-02-01"
+    },
+    {
+      "amount": 1793.5,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2025-02-03"
+    },
+    {
+      "amount": 2443.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2025-02-04"
+    },
+    {
+      "amount": 826.0,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2025-02-05"
+    },
+    {
+      "amount": 225.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2025-02-05"
+    },
+    {
+      "amount": 1149.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2025-02-05"
+    },
+    {
+      "amount": 756.0,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2025-02-08"
+    },
+    {
+      "amount": 1245.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2025-02-08"
+    },
+    {
+      "amount": 952.0,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2025-02-10"
+    },
+    {
+      "amount": 479.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2025-02-12"
+    },
+    {
+      "amount": 1213.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2025-02-13"
+    },
+    {
+      "amount": 3180.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2025-02-16"
+    },
+    {
+      "amount": 1149.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2025-02-19"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2025-02-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2025-02-21"
+    },
+    {
+      "amount": 3396.0,
+      "description": "Clothes",
+      "category": "Shopping",
+      "date": "2025-02-22"
+    },
+    {
+      "amount": 2715.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2025-02-24"
+    },
+    {
+      "amount": 1221.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2025-02-24"
+    },
+    {
+      "amount": 25000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2025-03-01"
+    },
+    {
+      "amount": 1768.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2025-03-05"
+    },
+    {
+      "amount": 1149.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2025-03-05"
+    },
+    {
+      "amount": 339.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2025-03-06"
+    },
+    {
+      "amount": 1040.0,
+      "description": "Doctor consultation",
+      "category": "Health",
+      "date": "2025-03-06"
+    },
+    {
+      "amount": 1027.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2025-03-08"
+    },
+    {
+      "amount": 1388.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2025-03-08"
+    },
+    {
+      "amount": 1781.5,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2025-03-12"
+    },
+    {
+      "amount": 479.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2025-03-12"
+    },
+    {
+      "amount": 3281.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2025-03-15"
+    },
+    {
+      "amount": 1799.0,
+      "description": "Amazon Prime annual",
+      "category": "Subscriptions",
+      "date": "2025-03-18"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2025-03-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2025-03-21"
+    },
+    {
+      "amount": 233.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2025-03-21"
+    },
+    {
+      "amount": 505.5,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2025-03-23"
+    },
+    {
+      "amount": 2772.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2025-03-25"
+    },
+    {
+      "amount": 771.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2025-03-26"
+    },
+    {
+      "amount": 488.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2025-03-27"
+    },
+    {
+      "amount": 25000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2025-04-01"
+    },
+    {
+      "amount": 822.0,
+      "description": "Doctor consultation",
+      "category": "Health",
+      "date": "2025-04-04"
+    },
+    {
+      "amount": 981.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2025-04-05"
+    },
+    {
+      "amount": 1149.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2025-04-05"
+    },
+    {
+      "amount": 899.5,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2025-04-06"
+    },
+    {
+      "amount": 1700.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2025-04-06"
+    },
+    {
+      "amount": 2375.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2025-04-08"
+    },
+    {
+      "amount": 5100.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2025-04-10"
+    },
+    {
+      "amount": 479.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2025-04-12"
+    },
+    {
+      "amount": 1886.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2025-04-15"
+    },
+    {
+      "amount": 1238.5,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2025-04-17"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2025-04-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2025-04-21"
+    },
+    {
+      "amount": 1350.0,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2025-04-21"
+    },
+    {
+      "amount": 464.0,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2025-04-22"
+    },
+    {
+      "amount": 974.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2025-04-23"
+    },
+    {
+      "amount": 1382.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2025-04-24"
+    },
+    {
+      "amount": 2922.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2025-04-25"
+    },
+    {
+      "amount": 997.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2025-04-26"
+    },
+    {
+      "amount": 25000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2025-05-01"
+    },
+    {
+      "amount": 1245.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2025-05-05"
+    },
+    {
+      "amount": 1049.5,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2025-05-05"
+    },
+    {
+      "amount": 2443.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2025-05-05"
+    },
+    {
+      "amount": 1149.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2025-05-05"
+    },
+    {
+      "amount": 895.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2025-05-08"
+    },
+    {
+      "amount": 4611.0,
+      "description": "Coorg trip flights",
+      "category": "Travel",
+      "date": "2025-05-08"
+    },
+    {
+      "amount": 2561.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2025-05-08"
+    },
+    {
+      "amount": 709.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2025-05-09"
+    },
+    {
+      "amount": 6505.5,
+      "description": "Coorg hotel stay",
+      "category": "Travel",
+      "date": "2025-05-09"
+    },
+    {
+      "amount": 1931.0,
+      "description": "Coorg local travel and sightseeing",
+      "category": "Travel",
+      "date": "2025-05-11"
+    },
+    {
+      "amount": 3751.0,
+      "description": "Coorg trip meals",
+      "category": "Dining Out",
+      "date": "2025-05-12"
+    },
+    {
+      "amount": 479.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2025-05-12"
+    },
+    {
+      "amount": 1222.0,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2025-05-16"
+    },
+    {
+      "amount": 1847.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2025-05-16"
+    },
+    {
+      "amount": 287.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2025-05-17"
+    },
+    {
+      "amount": 869.0,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2025-05-19"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2025-05-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2025-05-21"
+    },
+    {
+      "amount": 1133.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2025-05-23"
+    },
+    {
+      "amount": 3114.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2025-05-26"
+    },
+    {
+      "amount": 1339.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2025-05-26"
+    },
+    {
+      "amount": 25000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2025-06-01"
+    },
+    {
+      "amount": 1545.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2025-06-05"
+    },
+    {
+      "amount": 1149.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2025-06-05"
+    },
+    {
+      "amount": 455.5,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2025-06-06"
+    },
+    {
+      "amount": 3322.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2025-06-06"
+    },
+    {
+      "amount": 2401.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2025-06-08"
+    },
+    {
+      "amount": 479.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2025-06-12"
+    },
+    {
+      "amount": 1408.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2025-06-13"
+    },
+    {
+      "amount": 2281.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2025-06-16"
+    },
+    {
+      "amount": 1649.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2025-06-19"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2025-06-20"
+    },
+    {
+      "amount": 1482.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2025-06-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2025-06-21"
+    },
+    {
+      "amount": 393.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2025-06-22"
+    },
+    {
+      "amount": 399.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2025-06-23"
+    },
+    {
+      "amount": 1949.0,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2025-06-26"
+    },
+    {
+      "amount": 601.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2025-06-26"
+    },
+    {
+      "amount": 25000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2025-07-01"
+    },
+    {
+      "amount": 641.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2025-07-02"
+    },
+    {
+      "amount": 2178.0,
+      "description": "Shoes",
+      "category": "Shopping",
+      "date": "2025-07-03"
+    },
+    {
+      "amount": 2332.0,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2025-07-04"
+    },
+    {
+      "amount": 881.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2025-07-04"
+    },
+    {
+      "amount": 406.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2025-07-04"
+    },
+    {
+      "amount": 304.5,
+      "description": "Books",
+      "category": "Education",
+      "date": "2025-07-05"
+    },
+    {
+      "amount": 1149.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2025-07-05"
+    },
+    {
+      "amount": 4999.0,
+      "description": "Online course subscription",
+      "category": "Education",
+      "date": "2025-07-06"
+    },
+    {
+      "amount": 1352.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2025-07-08"
+    },
+    {
+      "amount": 5100.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2025-07-10"
+    },
+    {
+      "amount": 479.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2025-07-12"
+    },
+    {
+      "amount": 1642.0,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2025-07-15"
+    },
+    {
+      "amount": 801.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2025-07-15"
+    },
+    {
+      "amount": 1961.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2025-07-15"
+    },
+    {
+      "amount": 1080.0,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2025-07-18"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2025-07-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2025-07-21"
+    },
+    {
+      "amount": 1082.0,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2025-07-23"
+    },
+    {
+      "amount": 3011.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2025-07-25"
+    },
+    {
+      "amount": 232.0,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2025-07-26"
+    },
+    {
+      "amount": 25000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2025-08-01"
+    },
+    {
+      "amount": 710.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2025-08-02"
+    },
+    {
+      "amount": 181.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2025-08-03"
+    },
+    {
+      "amount": 1100.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2025-08-04"
+    },
+    {
+      "amount": 743.5,
+      "description": "Doctor consultation",
+      "category": "Health",
+      "date": "2025-08-05"
+    },
+    {
+      "amount": 1149.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2025-08-05"
+    },
+    {
+      "amount": 2000.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2025-08-06"
+    },
+    {
+      "amount": 1591.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2025-08-08"
+    },
+    {
+      "amount": 10800.0,
+      "description": "Vehicle insurance renewal",
+      "category": "Insurance",
+      "date": "2025-08-09"
+    },
+    {
+      "amount": 479.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2025-08-12"
+    },
+    {
+      "amount": 588.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2025-08-15"
+    },
+    {
+      "amount": 2552.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2025-08-15"
+    },
+    {
+      "amount": 2188.0,
+      "description": "Clothes",
+      "category": "Shopping",
+      "date": "2025-08-18"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2025-08-20"
+    },
+    {
+      "amount": 1320.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2025-08-20"
+    },
+    {
+      "amount": 2133.5,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2025-08-21"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2025-08-21"
+    },
+    {
+      "amount": 577.5,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2025-08-25"
+    },
+    {
+      "amount": 461.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2025-08-26"
+    },
+    {
+      "amount": 1923.5,
+      "description": "Anniversary gift",
+      "category": "Gifts",
+      "date": "2025-08-26"
+    },
+    {
+      "amount": 1824.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2025-08-26"
+    },
+    {
+      "amount": 25000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2025-09-01"
+    },
+    {
+      "amount": 1298.5,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2025-09-04"
+    },
+    {
+      "amount": 770.0,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2025-09-04"
+    },
+    {
+      "amount": 603.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2025-09-04"
+    },
+    {
+      "amount": 1149.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2025-09-05"
+    },
+    {
+      "amount": 2112.0,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2025-09-06"
+    },
+    {
+      "amount": 915.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2025-09-07"
+    },
+    {
+      "amount": 1434.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2025-09-08"
+    },
+    {
+      "amount": 1621.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2025-09-11"
+    },
+    {
+      "amount": 915.5,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2025-09-11"
+    },
+    {
+      "amount": 479.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2025-09-12"
+    },
+    {
+      "amount": 2045.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2025-09-14"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2025-09-20"
+    },
+    {
+      "amount": 890.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2025-09-20"
+    },
+    {
+      "amount": 683.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2025-09-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2025-09-21"
+    },
+    {
+      "amount": 668.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2025-09-22"
+    },
+    {
+      "amount": 3007.0,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2025-09-26"
+    },
+    {
+      "amount": 25000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2025-10-01"
+    },
+    {
+      "amount": 1317.5,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2025-10-03"
+    },
+    {
+      "amount": 3275.0,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2025-10-04"
+    },
+    {
+      "amount": 1216.0,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2025-10-04"
+    },
+    {
+      "amount": 1149.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2025-10-05"
+    },
+    {
+      "amount": 1153.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2025-10-07"
+    },
+    {
+      "amount": 1275.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2025-10-08"
+    },
+    {
+      "amount": 5100.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2025-10-10"
+    },
+    {
+      "amount": 1231.5,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2025-10-11"
+    },
+    {
+      "amount": 866.0,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2025-10-12"
+    },
+    {
+      "amount": 3140.5,
+      "description": "Clothes",
+      "category": "Shopping",
+      "date": "2025-10-12"
+    },
+    {
+      "amount": 479.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2025-10-12"
+    },
+    {
+      "amount": 1479.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2025-10-16"
+    },
+    {
+      "amount": 2275.5,
+      "description": "Concert tickets",
+      "category": "Entertainment",
+      "date": "2025-10-16"
+    },
+    {
+      "amount": 2267.0,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2025-10-16"
+    },
+    {
+      "amount": 4000.0,
+      "description": "Annual health checkup",
+      "category": "Health",
+      "date": "2025-10-16"
+    },
+    {
+      "amount": 2849.0,
+      "description": "Electronics accessories",
+      "category": "Shopping",
+      "date": "2025-10-19"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2025-10-20"
+    },
+    {
+      "amount": 268.0,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2025-10-21"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2025-10-21"
+    },
+    {
+      "amount": 3358.0,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2025-10-25"
+    },
+    {
+      "amount": 1771.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2025-10-27"
+    },
+    {
+      "amount": 25000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2025-11-01"
+    },
+    {
+      "amount": 659.5,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2025-11-02"
+    },
+    {
+      "amount": 1149.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2025-11-05"
+    },
+    {
+      "amount": 513.0,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2025-11-06"
+    },
+    {
+      "amount": 544.5,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2025-11-06"
+    },
+    {
+      "amount": 1944.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2025-11-06"
+    },
+    {
+      "amount": 2412.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2025-11-08"
+    },
+    {
+      "amount": 1457.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2025-11-08"
+    },
+    {
+      "amount": 1876.0,
+      "description": "Kitchenware",
+      "category": "Shopping",
+      "date": "2025-11-12"
+    },
+    {
+      "amount": 479.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2025-11-12"
+    },
+    {
+      "amount": 666.5,
+      "description": "Books",
+      "category": "Education",
+      "date": "2025-11-16"
+    },
+    {
+      "amount": 3191.0,
+      "description": "Concert tickets",
+      "category": "Entertainment",
+      "date": "2025-11-16"
+    },
+    {
+      "amount": 2255.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2025-11-16"
+    },
+    {
+      "amount": 838.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2025-11-17"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2025-11-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2025-11-21"
+    },
+    {
+      "amount": 989.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2025-11-23"
+    },
+    {
+      "amount": 977.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2025-11-24"
+    },
+    {
+      "amount": 3123.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2025-11-25"
+    },
+    {
+      "amount": 1276.0,
+      "description": "Kitchenware",
+      "category": "Shopping",
+      "date": "2025-11-25"
+    },
+    {
+      "amount": 304.0,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2025-11-25"
+    },
+    {
+      "amount": 1040.0,
+      "description": "Doctor consultation",
+      "category": "Health",
+      "date": "2025-11-26"
+    },
+    {
+      "amount": 25000.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2025-12-01"
+    },
+    {
+      "amount": 618.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2025-12-04"
+    },
+    {
+      "amount": 1518.5,
+      "description": "Anniversary gift",
+      "category": "Gifts",
+      "date": "2025-12-04"
+    },
+    {
+      "amount": 1149.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2025-12-05"
+    },
+    {
+      "amount": 2134.0,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2025-12-06"
+    },
+    {
+      "amount": 25444.0,
+      "description": "Singapore trip flights",
+      "category": "Travel",
+      "date": "2025-12-08"
+    },
+    {
+      "amount": 1686.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2025-12-08"
+    },
+    {
+      "amount": 26149.0,
+      "description": "Singapore hotel stay",
+      "category": "Travel",
+      "date": "2025-12-09"
+    },
+    {
+      "amount": 1750.5,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2025-12-10"
+    },
+    {
+      "amount": 1474.0,
+      "description": "Singapore local travel and sightseeing",
+      "category": "Travel",
+      "date": "2025-12-11"
+    },
+    {
+      "amount": 2622.0,
+      "description": "Singapore trip meals",
+      "category": "Dining Out",
+      "date": "2025-12-12"
+    },
+    {
+      "amount": 3542.0,
+      "description": "Concert tickets",
+      "category": "Entertainment",
+      "date": "2025-12-12"
+    },
+    {
+      "amount": 479.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2025-12-12"
+    },
+    {
+      "amount": 2392.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2025-12-13"
+    },
+    {
+      "amount": 3399.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2025-12-14"
+    },
+    {
+      "amount": 1498.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2025-12-15"
+    },
+    {
+      "amount": 1419.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2025-12-16"
+    },
+    {
+      "amount": 1065.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2025-12-18"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2025-12-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2025-12-21"
+    },
+    {
+      "amount": 2365.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2025-12-25"
+    },
+    {
+      "amount": 980.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2025-12-26"
+    },
+    {
+      "amount": 649.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2025-12-27"
+    },
+    {
+      "amount": 26500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2026-01-01"
+    },
+    {
+      "amount": 572.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2026-01-04"
+    },
+    {
+      "amount": 3193.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2026-01-05"
+    },
+    {
+      "amount": 1199.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2026-01-05"
+    },
+    {
+      "amount": 2415.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2026-01-06"
+    },
+    {
+      "amount": 2499.0,
+      "description": "Certification exam fee",
+      "category": "Education",
+      "date": "2026-01-06"
+    },
+    {
+      "amount": 1598.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2026-01-08"
+    },
+    {
+      "amount": 746.0,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2026-01-09"
+    },
+    {
+      "amount": 5400.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2026-01-10"
+    },
+    {
+      "amount": 499.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2026-01-12"
+    },
+    {
+      "amount": 2101.5,
+      "description": "Concert tickets",
+      "category": "Entertainment",
+      "date": "2026-01-16"
+    },
+    {
+      "amount": 3110.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2026-01-16"
+    },
+    {
+      "amount": 1760.5,
+      "description": "Clothes",
+      "category": "Shopping",
+      "date": "2026-01-16"
+    },
+    {
+      "amount": 4517.0,
+      "description": "Kitchenware",
+      "category": "Shopping",
+      "date": "2026-01-17"
+    },
+    {
+      "amount": 1165.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2026-01-17"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2026-01-20"
+    },
+    {
+      "amount": 1278.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2026-01-21"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2026-01-21"
+    },
+    {
+      "amount": 633.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2026-01-24"
+    },
+    {
+      "amount": 2234.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2026-01-24"
+    },
+    {
+      "amount": 1402.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2026-01-24"
+    },
+    {
+      "amount": 870.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2026-01-26"
+    },
+    {
+      "amount": 26500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2026-02-01"
+    },
+    {
+      "amount": 1861.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2026-02-04"
+    },
+    {
+      "amount": 548.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2026-02-04"
+    },
+    {
+      "amount": 1199.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2026-02-05"
+    },
+    {
+      "amount": 1728.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2026-02-08"
+    },
+    {
+      "amount": 739.0,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2026-02-10"
+    },
+    {
+      "amount": 499.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2026-02-12"
+    },
+    {
+      "amount": 1096.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2026-02-13"
+    },
+    {
+      "amount": 2424.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2026-02-16"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2026-02-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2026-02-21"
+    },
+    {
+      "amount": 2182.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2026-02-22"
+    },
+    {
+      "amount": 3498.5,
+      "description": "Shoes",
+      "category": "Shopping",
+      "date": "2026-02-22"
+    },
+    {
+      "amount": 1423.0,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2026-02-23"
+    },
+    {
+      "amount": 429.5,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2026-02-24"
+    },
+    {
+      "amount": 643.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2026-02-25"
+    },
+    {
+      "amount": 2852.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2026-02-25"
+    },
+    {
+      "amount": 26500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2026-03-01"
+    },
+    {
+      "amount": 601.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2026-03-03"
+    },
+    {
+      "amount": 2653.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2026-03-05"
+    },
+    {
+      "amount": 1199.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2026-03-05"
+    },
+    {
+      "amount": 1638.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2026-03-08"
+    },
+    {
+      "amount": 464.0,
+      "description": "Movie tickets",
+      "category": "Entertainment",
+      "date": "2026-03-12"
+    },
+    {
+      "amount": 499.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2026-03-12"
+    },
+    {
+      "amount": 2509.5,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2026-03-14"
+    },
+    {
+      "amount": 1626.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2026-03-14"
+    },
+    {
+      "amount": 302.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2026-03-15"
+    },
+    {
+      "amount": 2194.0,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2026-03-16"
+    },
+    {
+      "amount": 1164.5,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2026-03-17"
+    },
+    {
+      "amount": 1799.0,
+      "description": "Amazon Prime annual",
+      "category": "Subscriptions",
+      "date": "2026-03-18"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2026-03-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2026-03-21"
+    },
+    {
+      "amount": 645.0,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2026-03-23"
+    },
+    {
+      "amount": 2251.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2026-03-26"
+    },
+    {
+      "amount": 941.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2026-03-27"
+    },
+    {
+      "amount": 871.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2026-03-27"
+    },
+    {
+      "amount": 26500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2026-04-01"
+    },
+    {
+      "amount": 1257.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2026-04-03"
+    },
+    {
+      "amount": 315.5,
+      "description": "Books",
+      "category": "Education",
+      "date": "2026-04-05"
+    },
+    {
+      "amount": 1199.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2026-04-05"
+    },
+    {
+      "amount": 1861.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2026-04-06"
+    },
+    {
+      "amount": 2375.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2026-04-06"
+    },
+    {
+      "amount": 1179.0,
+      "description": "Doctor consultation",
+      "category": "Health",
+      "date": "2026-04-06"
+    },
+    {
+      "amount": 4930.0,
+      "description": "Udaipur trip flights",
+      "category": "Travel",
+      "date": "2026-04-08"
+    },
+    {
+      "amount": 2827.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2026-04-08"
+    },
+    {
+      "amount": 1158.0,
+      "description": "Weekend brunch",
+      "category": "Dining Out",
+      "date": "2026-04-09"
+    },
+    {
+      "amount": 7901.0,
+      "description": "Udaipur hotel stay",
+      "category": "Travel",
+      "date": "2026-04-09"
+    },
+    {
+      "amount": 5400.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2026-04-10"
+    },
+    {
+      "amount": 2353.0,
+      "description": "Udaipur local travel and sightseeing",
+      "category": "Travel",
+      "date": "2026-04-11"
+    },
+    {
+      "amount": 1853.5,
+      "description": "Udaipur trip meals",
+      "category": "Dining Out",
+      "date": "2026-04-12"
+    },
+    {
+      "amount": 499.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2026-04-12"
+    },
+    {
+      "amount": 3379.5,
+      "description": "Electronics accessories",
+      "category": "Shopping",
+      "date": "2026-04-13"
+    },
+    {
+      "amount": 2838.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2026-04-14"
+    },
+    {
+      "amount": 996.5,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2026-04-14"
+    },
+    {
+      "amount": 632.5,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2026-04-16"
+    },
+    {
+      "amount": 718.5,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2026-04-18"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2026-04-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2026-04-21"
+    },
+    {
+      "amount": 2882.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2026-04-25"
+    },
+    {
+      "amount": 1722.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2026-04-25"
+    },
+    {
+      "amount": 26500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2026-05-01"
+    },
+    {
+      "amount": 843.0,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2026-05-02"
+    },
+    {
+      "amount": 2143.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2026-05-05"
+    },
+    {
+      "amount": 1199.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2026-05-05"
+    },
+    {
+      "amount": 1292.0,
+      "description": "Doctor consultation",
+      "category": "Health",
+      "date": "2026-05-08"
+    },
+    {
+      "amount": 2903.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2026-05-08"
+    },
+    {
+      "amount": 1944.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2026-05-11"
+    },
+    {
+      "amount": 1320.5,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2026-05-12"
+    },
+    {
+      "amount": 499.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2026-05-12"
+    },
+    {
+      "amount": 1043.0,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2026-05-13"
+    },
+    {
+      "amount": 2989.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2026-05-16"
+    },
+    {
+      "amount": 1487.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2026-05-16"
+    },
+    {
+      "amount": 1633.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2026-05-16"
+    },
+    {
+      "amount": 1002.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2026-05-19"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2026-05-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2026-05-21"
+    },
+    {
+      "amount": 2127.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2026-05-24"
+    },
+    {
+      "amount": 1981.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2026-05-25"
+    },
+    {
+      "amount": 26500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2026-06-01"
+    },
+    {
+      "amount": 1517.5,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2026-06-03"
+    },
+    {
+      "amount": 873.5,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2026-06-04"
+    },
+    {
+      "amount": 2320.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2026-06-04"
+    },
+    {
+      "amount": 1666.0,
+      "description": "Home decor",
+      "category": "Shopping",
+      "date": "2026-06-04"
+    },
+    {
+      "amount": 918.5,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2026-06-04"
+    },
+    {
+      "amount": 1199.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2026-06-05"
+    },
+    {
+      "amount": 891.5,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2026-06-06"
+    },
+    {
+      "amount": 1325.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2026-06-07"
+    },
+    {
+      "amount": 2345.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2026-06-08"
+    },
+    {
+      "amount": 718.0,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2026-06-11"
+    },
+    {
+      "amount": 499.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2026-06-12"
+    },
+    {
+      "amount": 2703.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2026-06-16"
+    },
+    {
+      "amount": 362.0,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2026-06-18"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2026-06-20"
+    },
+    {
+      "amount": 732.5,
+      "description": "Books",
+      "category": "Education",
+      "date": "2026-06-21"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2026-06-21"
+    },
+    {
+      "amount": 1994.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2026-06-25"
+    },
+    {
+      "amount": 1205.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2026-06-26"
+    },
+    {
+      "amount": 26500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2026-07-01"
+    },
+    {
+      "amount": 405.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2026-07-03"
+    },
+    {
+      "amount": 460.5,
+      "description": "Books",
+      "category": "Education",
+      "date": "2026-07-05"
+    },
+    {
+      "amount": 1199.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2026-07-05"
+    },
+    {
+      "amount": 4999.0,
+      "description": "Online course subscription",
+      "category": "Education",
+      "date": "2026-07-06"
+    },
+    {
+      "amount": 3278.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2026-07-06"
+    },
+    {
+      "amount": 2938.5,
+      "description": "Home decor",
+      "category": "Shopping",
+      "date": "2026-07-08"
+    },
+    {
+      "amount": 1481.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2026-07-08"
+    },
+    {
+      "amount": 5400.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2026-07-10"
+    },
+    {
+      "amount": 908.0,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2026-07-11"
+    },
+    {
+      "amount": 499.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2026-07-12"
+    },
+    {
+      "amount": 504.5,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2026-07-13"
+    },
+    {
+      "amount": 3247.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2026-07-16"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2026-07-20"
+    },
+    {
+      "amount": 1224.5,
+      "description": "Cab ride",
+      "category": "Transport",
+      "date": "2026-07-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2026-07-21"
+    },
+    {
+      "amount": 1008.5,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2026-07-22"
+    },
+    {
+      "amount": 972.0,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2026-07-22"
+    },
+    {
+      "amount": 987.5,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2026-07-24"
+    },
+    {
+      "amount": 1860.0,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2026-07-24"
+    },
+    {
+      "amount": 837.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2026-07-26"
+    },
+    {
+      "amount": 1026.0,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2026-07-27"
+    },
+    {
+      "amount": 26500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2026-08-01"
+    },
+    {
+      "amount": 1959.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2026-08-04"
+    },
+    {
+      "amount": 1199.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2026-08-05"
+    },
+    {
+      "amount": 972.0,
+      "description": "Metro card recharge",
+      "category": "Transport",
+      "date": "2026-08-08"
+    },
+    {
+      "amount": 1705.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2026-08-08"
+    },
+    {
+      "amount": 1677.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2026-08-09"
+    },
+    {
+      "amount": 11300.0,
+      "description": "Vehicle insurance renewal",
+      "category": "Insurance",
+      "date": "2026-08-09"
+    },
+    {
+      "amount": 410.0,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2026-08-11"
+    },
+    {
+      "amount": 843.5,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2026-08-11"
+    },
+    {
+      "amount": 1097.5,
+      "description": "Kitchenware",
+      "category": "Shopping",
+      "date": "2026-08-11"
+    },
+    {
+      "amount": 1340.0,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2026-08-12"
+    },
+    {
+      "amount": 499.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2026-08-12"
+    },
+    {
+      "amount": 1392.0,
+      "description": "Takeaway order",
+      "category": "Dining Out",
+      "date": "2026-08-14"
+    },
+    {
+      "amount": 2625.0,
+      "description": "Birthday gift",
+      "category": "Gifts",
+      "date": "2026-08-14"
+    },
+    {
+      "amount": 1106.0,
+      "description": "Gaming credits",
+      "category": "Entertainment",
+      "date": "2026-08-15"
+    },
+    {
+      "amount": 3330.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2026-08-15"
+    },
+    {
+      "amount": 973.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2026-08-18"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2026-08-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2026-08-21"
+    },
+    {
+      "amount": 3506.5,
+      "description": "Vegetables and fruits",
+      "category": "Groceries",
+      "date": "2026-08-25"
+    },
+    {
+      "amount": 26500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2026-09-01"
+    },
+    {
+      "amount": 670.0,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2026-09-03"
+    },
+    {
+      "amount": 2786.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2026-09-04"
+    },
+    {
+      "amount": 766.0,
+      "description": "Auto rickshaw",
+      "category": "Transport",
+      "date": "2026-09-05"
+    },
+    {
+      "amount": 1199.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2026-09-05"
+    },
+    {
+      "amount": 4156.5,
+      "description": "Electronics accessories",
+      "category": "Shopping",
+      "date": "2026-09-07"
+    },
+    {
+      "amount": 1478.5,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2026-09-08"
+    },
+    {
+      "amount": 1699.5,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2026-09-12"
+    },
+    {
+      "amount": 499.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2026-09-12"
+    },
+    {
+      "amount": 2698.5,
+      "description": "Dairy and bakery",
+      "category": "Groceries",
+      "date": "2026-09-14"
+    },
+    {
+      "amount": 875.0,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2026-09-17"
+    },
+    {
+      "amount": 1495.0,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2026-09-18"
+    },
+    {
+      "amount": 967.0,
+      "description": "Streaming rental",
+      "category": "Entertainment",
+      "date": "2026-09-18"
+    },
+    {
+      "amount": 640.0,
+      "description": "Doctor consultation",
+      "category": "Health",
+      "date": "2026-09-18"
+    },
+    {
+      "amount": 806.0,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2026-09-20"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2026-09-20"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2026-09-21"
+    },
+    {
+      "amount": 362.5,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2026-09-21"
+    },
+    {
+      "amount": 811.0,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2026-09-26"
+    },
+    {
+      "amount": 3274.5,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2026-09-26"
+    },
+    {
+      "amount": 26500.0,
+      "description": "Monthly house rent",
+      "category": "Rent",
+      "date": "2026-10-01"
+    },
+    {
+      "amount": 3015.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2026-10-05"
+    },
+    {
+      "amount": 1199.0,
+      "description": "Broadband internet",
+      "category": "Utilities",
+      "date": "2026-10-05"
+    },
+    {
+      "amount": 1188.0,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2026-10-07"
+    },
+    {
+      "amount": 1184.0,
+      "description": "Electricity bill",
+      "category": "Utilities",
+      "date": "2026-10-08"
+    },
+    {
+      "amount": 5400.0,
+      "description": "Health insurance premium",
+      "category": "Insurance",
+      "date": "2026-10-10"
+    },
+    {
+      "amount": 499.0,
+      "description": "Mobile recharge",
+      "category": "Utilities",
+      "date": "2026-10-12"
+    },
+    {
+      "amount": 3236.0,
+      "description": "Monthly staples",
+      "category": "Groceries",
+      "date": "2026-10-15"
+    },
+    {
+      "amount": 397.0,
+      "description": "Pharmacy",
+      "category": "Health",
+      "date": "2026-10-15"
+    },
+    {
+      "amount": 6292.0,
+      "description": "Kitchenware",
+      "category": "Shopping",
+      "date": "2026-10-15"
+    },
+    {
+      "amount": 4250.0,
+      "description": "Annual health checkup",
+      "category": "Health",
+      "date": "2026-10-16"
+    },
+    {
+      "amount": 5826.5,
+      "description": "Clothes",
+      "category": "Shopping",
+      "date": "2026-10-17"
+    },
+    {
+      "amount": 1198.5,
+      "description": "Bowling night",
+      "category": "Entertainment",
+      "date": "2026-10-19"
+    },
+    {
+      "amount": 649.0,
+      "description": "Netflix",
+      "category": "Subscriptions",
+      "date": "2026-10-20"
+    },
+    {
+      "amount": 697.5,
+      "description": "Pizza night",
+      "category": "Dining Out",
+      "date": "2026-10-21"
+    },
+    {
+      "amount": 119.0,
+      "description": "Spotify",
+      "category": "Subscriptions",
+      "date": "2026-10-21"
+    },
+    {
+      "amount": 1103.0,
+      "description": "Parking and tolls",
+      "category": "Transport",
+      "date": "2026-10-22"
+    },
+    {
+      "amount": 432.5,
+      "description": "Lunch at cafe",
+      "category": "Dining Out",
+      "date": "2026-10-23"
+    },
+    {
+      "amount": 795.5,
+      "description": "Dinner with friends",
+      "category": "Dining Out",
+      "date": "2026-10-24"
+    },
+    {
+      "amount": 1113.0,
+      "description": "Fuel",
+      "category": "Transport",
+      "date": "2026-10-25"
+    },
+    {
+      "amount": 2876.5,
+      "description": "Supermarket run",
+      "category": "Groceries",
+      "date": "2026-10-26"
+    }
+  ],
+  "recurring": [
+    {
+      "amount": 26500,
+      "description": "Monthly house rent",
+      "category": "Rent"
+    },
+    {
+      "amount": 1199,
+      "description": "Broadband internet",
+      "category": "Utilities"
+    },
+    {
+      "amount": 499,
+      "description": "Mobile recharge",
+      "category": "Utilities"
+    },
+    {
+      "amount": 649,
+      "description": "Netflix",
+      "category": "Subscriptions"
+    },
+    {
+      "amount": 119,
+      "description": "Spotify",
+      "category": "Subscriptions"
+    },
+    {
+      "amount": 5400,
+      "description": "Health insurance premium",
+      "category": "Insurance"
+    }
+  ],
+  "spendingGroups": [
+    {
+      "name": "Essentials",
+      "categories": [
+        "Rent",
+        "Groceries",
+        "Utilities",
+        "Health"
+      ]
+    },
+    {
+      "name": "Lifestyle",
+      "categories": [
+        "Dining Out",
+        "Shopping",
+        "Entertainment",
+        "Subscriptions"
+      ]
+    },
+    {
+      "name": "Travel and Gifts",
+      "categories": [
+        "Travel",
+        "Gifts"
+      ]
+    }
+  ]
+}

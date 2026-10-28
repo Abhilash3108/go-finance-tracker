@@ -43,9 +43,9 @@ export default function App() {
                     if (ap && typeof ap.sub === 'number') {
                         setUser({ id: ap.sub, email: (ap.email as string) ?? '' });
                     }
-                } else {
-                    clearTokens();
                 }
+                // null: a real rejection already cleared the token inside the
+                // refresh; a transient failure keeps it so a retry can succeed.
             }).finally(() => setReady(true));
         }
     }, []);

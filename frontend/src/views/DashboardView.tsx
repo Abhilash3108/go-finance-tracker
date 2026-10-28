@@ -1,6 +1,9 @@
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import type { Category, CategoryPercentage, MonthlySummary } from '../types';
 import CategoryFilter from '../components/CategoryFilter';
+import ImportPanel from '../components/ImportPanel';
+import BackupPanel from '../components/BackupPanel';
+import type { ImportResult, BackupImportResult } from '../hooks/useExpenseData';
 
 interface Props {
     categories:           Category[];
@@ -9,6 +12,9 @@ interface Props {
     fetchCategoryPercent: (year: string, month: string) => Promise<CategoryPercentage[]>;
     fetchMonthlyTrend:    (year: string, month: string) => Promise<MonthlySummary[]>;
     fetchExport:          (from: string, to: string)    => Promise<void>;
+    importExpenses:       (file: File)                  => Promise<ImportResult>;
+    exportBackup:         ()                            => Promise<boolean>;
+    importBackup:         (file: File)                  => Promise<BackupImportResult>;
 }
 
 // ---------------------------------------------------------------------------
@@ -163,6 +169,9 @@ export default function DashboardView({
     fetchCategoryPercent,
     fetchMonthlyTrend,
     fetchExport,
+    importExpenses,
+    exportBackup,
+    importBackup,
 }: Props) {
     const [categoryFilter, setCategoryFilter] = useState('all');
     const [year,    setYear]    = useState(() => String(new Date().getFullYear()));
@@ -375,6 +384,10 @@ export default function DashboardView({
                 )}
             </div>
 
+            <ImportPanel importExpenses={importExpenses} onImported={load} />
+
+            <BackupPanel exportBackup={exportBackup} importBackup={importBackup} onImported={load} />
+
             {/* ── Loading skeleton ───────────────────────────────────────── */}
             {loading ? (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -436,7 +449,7 @@ export default function DashboardView({
                             </p>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
 
                             {/* ── Category Breakdown ───────────────────── */}
                             <div className="rounded-2xl p-6 space-y-5" style={STYLES.sectionCard}>
@@ -504,7 +517,7 @@ export default function DashboardView({
                                     </p>
                                 ) : (
                                     /* Vertical bar chart */
-                                    <div className="flex items-end gap-1.5 h-40 overflow-x-auto pb-1">
+                                    <div className="flex items-stretch gap-1.5 h-40 overflow-x-auto pb-1">
                                         {trendData.map(row => {
                                             const heightPct = trendMax > 0
                                                 ? (row.totalAmount / trendMax) * 100
@@ -527,9 +540,9 @@ export default function DashboardView({
                                                     </span>
 
                                                     {/* Bar */}
-                                                    <div className="w-full relative flex-1 flex items-end" style={STYLES.trendBarTrack}>
+                                                    <div className="w-full relative flex-1 min-h-0" style={STYLES.trendBarTrack}>
                                                         <div
-                                                            className="w-full rounded-t-md"
+                                                            className="absolute bottom-0 left-0 w-full rounded-t-md"
                                                             style={{
                                                                 height: `${Math.max(heightPct, 4)}%`,
                                                                 background: isPeak

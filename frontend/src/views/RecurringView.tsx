@@ -170,8 +170,13 @@ export default function RecurringView({ items, categories, actions, summary, onC
     const [dumpResult,  setDumpResult]  = useState<DumpResult | null>(null);
     const dumpDateRef = useRef<HTMLInputElement>(null);
 
-    // Clear dump result when selection or date changes
-    useEffect(() => { setDumpResult(null); }, [selected, dumpDate]);
+    // Clear dump result when selection or date changes — except for the
+    // selection reset that follows a successful dump, which must keep it visible.
+    const keepResultRef = useRef(false);
+    useEffect(() => {
+        if (keepResultRef.current) { keepResultRef.current = false; return; }
+        setDumpResult(null);
+    }, [selected, dumpDate]);
 
     // ── Callbacks ────────────────────────────────────────────────────────────
 
@@ -255,6 +260,7 @@ export default function RecurringView({ items, categories, actions, summary, onC
         if (result) {
             setDumpResult(result);
             if (result.added > 0) {
+                keepResultRef.current = true;
                 setSelected(new Set());
                 onDumped();
             }
@@ -548,28 +554,30 @@ export default function RecurringView({ items, categories, actions, summary, onC
                             {dumping ? '⏳ Adding…' : '✚ Add to Expenses'}
                         </button>
                     </div>
+                </div>
+            )}
 
-                    {/* Feedback after dump */}
-                    {dumpResult && (
-                        <div>
-                            {dumpResult.added > 0 && (
-                                <div className="rounded-xl px-4 py-3 text-sm font-semibold mb-2" style={STYLES.successBox}>
-                                    ✅ {dumpResult.added} expense{dumpResult.added > 1 ? 's' : ''} added to My Expenses.
-                                </div>
-                            )}
-                            {dumpResult.warnings.length > 0 && (
-                                <div className="rounded-xl px-4 py-3 text-sm" style={STYLES.warnBox}>
-                                    <p className="font-bold mb-1">⚠️ Possible duplicates for this month:</p>
-                                    <ul className="list-disc list-inside space-y-0.5 text-xs">
-                                        {dumpResult.warnings.map(id => (
-                                            <li key={id}>{idToName.get(id) ?? `ID ${id}`}</li>
-                                        ))}
-                                    </ul>
-                                    <p className="text-xs mt-2 opacity-75">These were still added — check My Expenses if you want to remove duplicates.</p>
-                                </div>
-                            )}
-                        </div>
-                    )}
+            {/* Dump feedback — outside the panel so it survives the selection reset */}
+            {dumpResult && (
+                <div className="rounded-2xl p-5" style={STYLES.dumpCard}>
+                    <div>
+                        {dumpResult.added > 0 && (
+                            <div className="rounded-xl px-4 py-3 text-sm font-semibold mb-2" style={STYLES.successBox}>
+                                ✅ {dumpResult.added} expense{dumpResult.added > 1 ? 's' : ''} added to My Expenses.
+                            </div>
+                        )}
+                        {dumpResult.warnings.length > 0 && (
+                            <div className="rounded-xl px-4 py-3 text-sm" style={STYLES.warnBox}>
+                                <p className="font-bold mb-1">⚠️ Possible duplicates for this month:</p>
+                                <ul className="list-disc list-inside space-y-0.5 text-xs">
+                                    {dumpResult.warnings.map(id => (
+                                        <li key={id}>{idToName.get(id) ?? `ID ${id}`}</li>
+                                    ))}
+                                </ul>
+                                <p className="text-xs mt-2 opacity-75">These were still added — check My Expenses if you want to remove duplicates.</p>
+                            </div>
+                        )}
+                    </div>
                 </div>
             )}
         </div>

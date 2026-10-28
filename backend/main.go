@@ -1,8 +1,12 @@
 package main
 
 import (
+	"context"
 	"log"
 	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
 	"time"
 )
 
@@ -39,6 +43,9 @@ func main() {
 	mux.Handle("/api/expenses/delete",                auth(deleteExpense))
 	mux.Handle("/api/expenses/category-percentage",   auth(getCategoryPercentage))
 	mux.Handle("/api/expenses/export",                auth(exportExpenses))
+	mux.Handle("/api/expenses/import",                auth(importExpenses))
+	mux.Handle("/api/backup/export",                  auth(exportBackup))
+	mux.Handle("/api/backup/import",                  auth(importBackup))
 	mux.Handle("/api/reports/monthly",                auth(getMonthlySummary))
 	mux.Handle("/api/reports/category-breakdown",     auth(getCategoryBreakdown))
 	mux.Handle("/api/spending-groups",                auth(handleSpendingGroups))
@@ -51,17 +58,40 @@ func main() {
 	// Apply CORS globally.
 	handler := corsMiddleware(mux)
 
+	// Render injects PORT; default to 8080 so existing setups are unchanged.
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
 	// Enforce server-level timeouts to prevent slow clients or Supabase
 	// latency spikes from holding goroutines open indefinitely on 512 MB RAM.
 	srv := &http.Server{
-		Addr:         ":8080",
+		Addr:         ":" + port,
 		Handler:      handler,
 		ReadTimeout:  15 * time.Second,
 		WriteTimeout: 30 * time.Second,
 		IdleTimeout:  60 * time.Second,
 	}
-	log.Println("🚀 Backend listening on :8080")
-	if err := srv.ListenAndServe(); err != nil {
+	// Graceful shutdown: on SIGTERM/SIGINT (sent by Render on deploy) stop
+	// accepting connections, let in-flight requests finish, then close the DB.
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, os.Interrupt)
+	defer stop()
+	shutdownDone := make(chan struct{})
+	go func() {
+		defer close(shutdownDone)
+		<-ctx.Done()
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+		defer cancel()
+		if err := srv.Shutdown(shutdownCtx); err != nil {
+			log.Println("Shutdown error: ", err)
+		}
+	}()
+
+	log.Println("🚀 Backend listening on :" + port)
+	if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		log.Fatal("Server error: ", err)
 	}
+	<-shutdownDone // wait for in-flight requests to drain
+	db.Close()
+	log.Println("Server stopped")
 }

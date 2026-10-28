@@ -15,6 +15,19 @@ import RecurringView from './views/RecurringView';
 import SpendingView  from './views/SpendingView';
 import { useState } from 'react';
 
+// Runs an API call and returns `fallback` on a network failure, so UI state
+// (saving/deleting flags) never gets stuck on a rejected promise.
+async function safe<T>(fn: () => Promise<T>, fallback: T): Promise<T> {
+    try {
+        return await fn();
+    } catch (err) {
+        console.error('API error:', err);
+        return fallback;
+    }
+}
+
+const idParams = (ids: number[]) => ids.map(id => `id=${id}`).join('&');
+
 interface Props {
     user:     User;
     onLogout: () => void;
@@ -62,7 +75,8 @@ export default function Dashboard({ user, onLogout }: Props) {
         expenses, categories, availableYears, recurringItems, recurringSummary,
         fetchData, fetchRecurring, fetchRecurringSummary,
         fetchCategoryPercent, fetchMonthlyTrend, fetchCategoryBreakdown,
-        fetchGroups, saveGroup, deleteGroup, fetchExport,
+        fetchGroups, saveGroup, deleteGroup, fetchExport, importExpenses,
+        exportBackup, importBackup,
     } = useExpenseData();
 
     useEffect(() => { fetchData(); }, [fetchData]);
@@ -73,59 +87,44 @@ export default function Dashboard({ user, onLogout }: Props) {
     // ---------------------------------------------------------------------------
 
     const expenseActions = useMemo<ExpenseActions>(() => ({
-        addExpense: async (payload: NewExpense) => {
-            const res = await apiFetch('/api/expenses', { method: 'POST', body: JSON.stringify(payload) });
-            return res.ok;
-        },
+        addExpense: (payload: NewExpense) =>
+            safe(async () => (await apiFetch('/api/expenses', { method: 'POST', body: JSON.stringify(payload) })).ok, false),
     }), []);
 
     const categoryActions = useMemo<CategoryActions>(() => ({
-        addCategory: async (name: string) => {
-            const res = await apiFetch('/api/categories', { method: 'POST', body: JSON.stringify({ name }) });
-            return res.ok;
-        },
-        updateCategory: async (id: number, name: string) => {
-            const res = await apiFetch(`/api/categories?id=${id}`, { method: 'PUT', body: JSON.stringify({ name }) });
-            return res.ok;
-        },
+        addCategory: (name: string) =>
+            safe(async () => (await apiFetch('/api/categories', { method: 'POST', body: JSON.stringify({ name }) })).ok, false),
+        updateCategory: (id: number, name: string) =>
+            safe(async () => (await apiFetch(`/api/categories?id=${id}`, { method: 'PUT', body: JSON.stringify({ name }) })).ok, false),
         deleteCategories: async (ids: number[]) => {
-            const params = ids.map(id => `id=${id}`).join('&');
-            await apiFetch(`/api/categories/delete?${params}`, { method: 'DELETE' });
+            await safe(() => apiFetch(`/api/categories/delete?${idParams(ids)}`, { method: 'DELETE' }), null);
         },
     }), []);
 
     const expenseViewerActions = useMemo<ExpenseViewerActions>(() => ({
-        updateExpense: async (id: number, payload: UpdateExpensePayload) => {
-            const res = await apiFetch(`/api/expenses?id=${id}`, { method: 'PUT', body: JSON.stringify(payload) });
-            return res.ok;
-        },
+        updateExpense: (id: number, payload: UpdateExpensePayload) =>
+            safe(async () => (await apiFetch(`/api/expenses?id=${id}`, { method: 'PUT', body: JSON.stringify(payload) })).ok, false),
         deleteExpenses: async (ids: number[]) => {
-            const params = ids.map(id => `id=${id}`).join('&');
-            await apiFetch(`/api/expenses/delete?${params}`, { method: 'DELETE' });
+            await safe(() => apiFetch(`/api/expenses/delete?${idParams(ids)}`, { method: 'DELETE' }), null);
         },
     }), []);
 
     const recurringActions = useMemo<RecurringActions>(() => ({
-        addRecurring: async (payload: NewRecurringExpense) => {
-            const res = await apiFetch('/api/recurring', { method: 'POST', body: JSON.stringify(payload) });
-            return res.ok;
-        },
-        updateRecurring: async (id: number, payload: NewRecurringExpense) => {
-            const res = await apiFetch(`/api/recurring?id=${id}`, { method: 'PUT', body: JSON.stringify(payload) });
-            return res.ok;
-        },
+        addRecurring: (payload: NewRecurringExpense) =>
+            safe(async () => (await apiFetch('/api/recurring', { method: 'POST', body: JSON.stringify(payload) })).ok, false),
+        updateRecurring: (id: number, payload: NewRecurringExpense) =>
+            safe(async () => (await apiFetch(`/api/recurring?id=${id}`, { method: 'PUT', body: JSON.stringify(payload) })).ok, false),
         deleteRecurring: async (ids: number[]) => {
-            const params = ids.map(id => `id=${id}`).join('&');
-            await apiFetch(`/api/recurring/delete?${params}`, { method: 'DELETE' });
+            await safe(() => apiFetch(`/api/recurring/delete?${idParams(ids)}`, { method: 'DELETE' }), null);
         },
-        dumpRecurring: async (ids: number[], date: string) => {
-            const res = await apiFetch('/api/recurring/dump', {
-                method: 'POST',
-                body: JSON.stringify({ ids, date }),
-            });
-            if (!res.ok) return null;
-            return res.json();
-        },
+        dumpRecurring: (ids: number[], date: string) =>
+            safe(async () => {
+                const res = await apiFetch('/api/recurring/dump', {
+                    method: 'POST',
+                    body: JSON.stringify({ ids, date }),
+                });
+                return res.ok ? await res.json() : null;
+            }, null),
         fetchRecurringSummary,
     }), [fetchRecurringSummary]);
 
@@ -202,7 +201,7 @@ export default function Dashboard({ user, onLogout }: Props) {
                     {activeTab === 'add'        && <AddExpense    categories={categories} actions={expenseActions}           onSaved={fetchData} />}
                     {activeTab === 'categories' && <Categories    categories={categories} actions={categoryActions}           onChanged={fetchData} />}
                     {activeTab === 'viewer'     && <ExpenseViewer expenses={expenses}     categories={categories} actions={expenseViewerActions} onChanged={fetchData} />}
-                    {activeTab === 'dashboard'  && <DashboardView categories={categories} availableYears={availableYears} fetchCategoryPercent={fetchCategoryPercent} fetchMonthlyTrend={fetchMonthlyTrend} fetchExport={fetchExport} />}
+                    {activeTab === 'dashboard'  && <DashboardView categories={categories} availableYears={availableYears} fetchCategoryPercent={fetchCategoryPercent} fetchMonthlyTrend={fetchMonthlyTrend} fetchExport={fetchExport} importExpenses={importExpenses} exportBackup={exportBackup} importBackup={importBackup} />}
                     {activeTab === 'recurring'  && <RecurringView items={recurringItems} categories={categories} actions={recurringActions} summary={recurringSummary} onChanged={() => { fetchRecurring(); fetchRecurringSummary(); }} onDumped={fetchData} />}
                     {activeTab === 'spending'   && <SpendingView  categories={categories} actions={spendingActions} />}
                 </div>

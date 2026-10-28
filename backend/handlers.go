@@ -1,10 +1,13 @@
 package main
 
 import (
+	"database/sql"
 	"database/sql/driver"
 	"encoding/csv"
 	"encoding/json"
 	"fmt"
+	"io"
+	"math"
 	"net/http"
 	"strconv"
 	"strings"
@@ -85,7 +88,7 @@ func getCategories(w http.ResponseWriter, r *http.Request) {
 }
 
 func createCategory(w http.ResponseWriter, r *http.Request) {
-	http.MaxBytesReader(w, r.Body, 1<<20)
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var cat Category
 	if err := json.NewDecoder(r.Body).Decode(&cat); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
@@ -150,8 +153,27 @@ func getExpenses(w http.ResponseWriter, r *http.Request) {
 	jsonResponse(w, res, http.StatusOK)
 }
 
+// ownsCategories reports whether every given category id belongs to userID.
+// Prevents attaching another user's category to this user's rows.
+func ownsCategories(userID int, ids ...int) bool {
+	seen := make(map[int]struct{}, len(ids))
+	for _, id := range ids {
+		seen[id] = struct{}{}
+	}
+	uniq := make([]int, 0, len(seen))
+	for id := range seen {
+		uniq = append(uniq, id)
+	}
+	var n int
+	err := db.QueryRow(
+		"SELECT COUNT(*) FROM categories WHERE user_id = $1 AND id = ANY($2)",
+		userID, intArrayValue(uniq),
+	).Scan(&n)
+	return err == nil && n == len(uniq)
+}
+
 func createExpense(w http.ResponseWriter, r *http.Request) {
-	http.MaxBytesReader(w, r.Body, 1<<20)
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var exp Expense
 	if err := json.NewDecoder(r.Body).Decode(&exp); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
@@ -166,6 +188,10 @@ func createExpense(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	userID := userIDFromContext(r)
+	if !ownsCategories(userID, exp.CategoryID) {
+		http.Error(w, "Invalid category", http.StatusBadRequest)
+		return
+	}
 	err := db.QueryRow(
 		"INSERT INTO expenses (amount, description, category_id, user_id) VALUES ($1, $2, $3, $4) RETURNING id",
 		exp.Amount, exp.Description, exp.CategoryID, userID,
@@ -183,7 +209,7 @@ func updateExpense(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "id query parameter is required", http.StatusBadRequest)
 		return
 	}
-	http.MaxBytesReader(w, r.Body, 1<<20)
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var payload struct {
 		Amount      float64 `json:"amount"`
 		Description string  `json:"description"`
@@ -202,6 +228,10 @@ func updateExpense(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	userID := userIDFromContext(r)
+	if !ownsCategories(userID, payload.CategoryID) {
+		http.Error(w, "Invalid category", http.StatusBadRequest)
+		return
+	}
 	var exp Expense
 	err := db.QueryRow(
 		`UPDATE expenses
@@ -513,7 +543,7 @@ func updateCategory(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "id query parameter is required", http.StatusBadRequest)
 		return
 	}
-	http.MaxBytesReader(w, r.Body, 1<<20)
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var payload struct {
 		Name string `json:"name"`
 	}
@@ -648,7 +678,7 @@ func getRecurringSummary(w http.ResponseWriter, r *http.Request) {
 
 // createRecurring adds a new recurring expense template.
 func createRecurring(w http.ResponseWriter, r *http.Request) {
-	http.MaxBytesReader(w, r.Body, 1<<20)
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var e RecurringExpense
 	if err := json.NewDecoder(r.Body).Decode(&e); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
@@ -663,6 +693,10 @@ func createRecurring(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	userID := userIDFromContext(r)
+	if !ownsCategories(userID, e.CategoryID) {
+		http.Error(w, "Invalid category", http.StatusBadRequest)
+		return
+	}
 	err := db.QueryRow(
 		`INSERT INTO recurring_expenses (amount, description, category_id, user_id)
 		 VALUES ($1, $2, $3, $4) RETURNING id`,
@@ -682,7 +716,7 @@ func updateRecurring(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "id query parameter is required", http.StatusBadRequest)
 		return
 	}
-	http.MaxBytesReader(w, r.Body, 1<<20)
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var payload struct {
 		Amount      float64 `json:"amount"`
 		Description string  `json:"description"`
@@ -701,6 +735,10 @@ func updateRecurring(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	userID := userIDFromContext(r)
+	if !ownsCategories(userID, payload.CategoryID) {
+		http.Error(w, "Invalid category", http.StatusBadRequest)
+		return
+	}
 	var e RecurringExpense
 	err := db.QueryRow(
 		`UPDATE recurring_expenses
@@ -762,7 +800,7 @@ func dumpRecurring(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	http.MaxBytesReader(w, r.Body, 1<<20)
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 
 	var req struct {
 		IDs  []int  `json:"ids"`
@@ -889,6 +927,207 @@ func handleRecurring(w http.ResponseWriter, r *http.Request) {
 //
 // Response: text/csv with Content-Disposition: attachment so the browser
 // triggers a file download rather than rendering in-page.
+// Import limits. Each row costs a couple of DB round-trips, so keep the batch
+// small enough to finish well inside the proxy/server timeouts.
+const (
+	maxImportRows  = 1000
+	maxImportBytes = 2 << 20
+)
+
+type importRow struct {
+	amount float64
+	desc   string
+	cat    string
+	date   string
+}
+
+type importSummary struct {
+	Imported          int `json:"imported"`
+	Skipped           int `json:"skipped"`
+	CategoriesCreated int `json:"categoriesCreated"`
+}
+
+// parseImportCSV reads and validates an expense CSV (same columns as the
+// export: ID, Amount, Description, Category, Date — ID is ignored). A non-nil
+// error is a file-level problem (bad header, too many rows); problems lists
+// per-row validation failures (capped at 10) and means nothing should be imported.
+func parseImportCSV(body io.Reader) (rows []importRow, problems []string, err error) {
+	cr := csv.NewReader(body)
+	cr.FieldsPerRecord = -1
+	header, err := cr.Read()
+	if err != nil {
+		return nil, nil, fmt.Errorf("Empty or invalid CSV file")
+	}
+	col := make(map[string]int, len(header))
+	for i, h := range header {
+		col[strings.ToLower(strings.TrimSpace(strings.TrimPrefix(h, "\ufeff")))] = i
+	}
+	amtCol, okAmt := col["amount"]
+	catCol, okCat := col["category"]
+	dateCol, okDate := col["date"]
+	descCol, hasDesc := col["description"]
+	if !okAmt || !okCat || !okDate {
+		return nil, nil, fmt.Errorf("CSV must have Amount, Category and Date columns")
+	}
+	field := func(rec []string, i int) string {
+		if i < len(rec) {
+			return strings.TrimSpace(rec[i])
+		}
+		return ""
+	}
+	addProblem := func(line int, msg string) {
+		if len(problems) < 10 {
+			problems = append(problems, fmt.Sprintf("Row %d: %s", line, msg))
+		}
+	}
+
+	for line := 2; ; line++ {
+		rec, rerr := cr.Read()
+		if rerr == io.EOF {
+			break
+		}
+		if rerr != nil {
+			return nil, nil, fmt.Errorf("Invalid CSV near row %d", line)
+		}
+		if len(rows) >= maxImportRows {
+			return nil, nil, fmt.Errorf("Too many rows — limit is %d per import", maxImportRows)
+		}
+		row := importRow{cat: field(rec, catCol), date: field(rec, dateCol)}
+		if hasDesc {
+			row.desc = field(rec, descCol)
+		}
+		amt, perr := strconv.ParseFloat(field(rec, amtCol), 64)
+		amt = math.Round(amt*100) / 100 // NUMERIC(12,2); 0.004 must not slip past as >0
+		switch {
+		case perr != nil || math.IsNaN(amt) || math.IsInf(amt, 0) || amt <= 0 || amt > 1e9:
+			addProblem(line, "amount must be a number greater than zero")
+		case row.cat == "" || len(row.cat) > 100:
+			addProblem(line, "category is required (max 100 characters)")
+		case len(row.desc) > 500:
+			addProblem(line, "description is too long (max 500 characters)")
+		default:
+			if _, derr := time.Parse("2006-01-02", row.date); derr != nil {
+				addProblem(line, "date must be YYYY-MM-DD")
+			} else {
+				row.amount = amt
+				rows = append(rows, row)
+			}
+		}
+	}
+	return rows, problems, nil
+}
+
+// insertImportRows writes the rows inside tx for userID. Categories are matched
+// by name and created if missing. Rows identical to ones already stored (same
+// category, amount, description and date) are skipped, so re-importing an
+// exported file does not duplicate anything. Error messages are safe to show.
+func insertImportRows(tx *sql.Tx, userID int, rows []importRow) (importSummary, error) {
+	var sum importSummary
+	catIDs := make(map[string]int)
+	existing := make(map[string]int) // identical rows already stored, per key
+	seen := make(map[string]int)     // occurrences so far in this file, per key
+
+	for _, row := range rows {
+		catID, ok := catIDs[row.cat]
+		if !ok {
+			var inserted bool
+			err := tx.QueryRow(
+				`INSERT INTO categories (name, user_id) VALUES ($1, $2)
+				 ON CONFLICT (name, user_id) DO UPDATE SET name = EXCLUDED.name
+				 RETURNING id, (xmax = 0)`,
+				row.cat, userID,
+			).Scan(&catID, &inserted)
+			if err != nil {
+				return sum, fmt.Errorf("Failed to resolve category")
+			}
+			if inserted {
+				sum.CategoriesCreated++
+			}
+			catIDs[row.cat] = catID
+		}
+
+		// A file may legitimately contain the same purchase twice, so compare
+		// occurrence counts, not mere existence.
+		key := fmt.Sprintf("%d|%.2f|%s|%s", catID, row.amount, row.desc, row.date)
+		n, counted := existing[key]
+		if !counted {
+			if err := tx.QueryRow(
+				`SELECT COUNT(*) FROM expenses
+				  WHERE user_id = $1 AND category_id = $2 AND amount = $3 AND COALESCE(description, '') = $4
+				    AND created_at >= $5::date AND created_at < ($5::date + INTERVAL '1 day')`,
+				userID, catID, row.amount, row.desc, row.date,
+			).Scan(&n); err != nil {
+				return sum, fmt.Errorf("Failed to check for duplicates")
+			}
+			existing[key] = n
+		}
+		seen[key]++
+		if seen[key] <= n {
+			sum.Skipped++
+			continue
+		}
+
+		if _, err := tx.Exec(
+			`INSERT INTO expenses (amount, description, category_id, user_id, created_at)
+			 VALUES ($1, $2, $3, $4, $5::date)`,
+			row.amount, row.desc, catID, userID, row.date,
+		); err != nil {
+			return sum, fmt.Errorf("Failed to save expenses")
+		}
+		sum.Imported++
+	}
+	return sum, nil
+}
+
+// importExpenses handles POST /api/expenses/import. Either every row is
+// imported or none is (single transaction).
+func importExpenses(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	// Server-wide WriteTimeout is 30s; allow this one handler more headroom.
+	// Error ignored: if w is wrapped and cannot be extended, the default applies.
+	_ = http.NewResponseController(w).SetWriteDeadline(time.Now().Add(60 * time.Second))
+	userID := userIDFromContext(r)
+	r.Body = http.MaxBytesReader(w, r.Body, maxImportBytes)
+
+	rows, problems, err := parseImportCSV(r.Body)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	if len(problems) > 0 {
+		jsonResponse(w, map[string]interface{}{
+			"error":    "CSV has invalid rows — nothing was imported",
+			"problems": problems,
+		}, http.StatusBadRequest)
+		return
+	}
+	if len(rows) == 0 {
+		http.Error(w, "CSV has no data rows", http.StatusBadRequest)
+		return
+	}
+
+	tx, err := db.BeginTx(r.Context(), nil)
+	if err != nil {
+		http.Error(w, "Failed to start import", http.StatusInternalServerError)
+		return
+	}
+	defer tx.Rollback()
+
+	summary, err := insertImportRows(tx, userID, rows)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	if err := tx.Commit(); err != nil {
+		http.Error(w, "Failed to commit import", http.StatusInternalServerError)
+		return
+	}
+	jsonResponse(w, summary, http.StatusOK)
+}
+
 func exportExpenses(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
@@ -1057,7 +1296,7 @@ func listSpendingGroups(w http.ResponseWriter, r *http.Request) {
 
 func createSpendingGroup(w http.ResponseWriter, r *http.Request) {
 	userID := userIDFromContext(r)
-	http.MaxBytesReader(w, r.Body, 1<<20)
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var body struct {
 		Name        string `json:"name"`
 		CategoryIDs []int  `json:"categoryIds"`
@@ -1068,6 +1307,10 @@ func createSpendingGroup(w http.ResponseWriter, r *http.Request) {
 	}
 	if len(body.CategoryIDs) == 0 {
 		http.Error(w, "categoryIds must not be empty", http.StatusBadRequest)
+		return
+	}
+	if !ownsCategories(userID, body.CategoryIDs...) {
+		http.Error(w, "Invalid category", http.StatusBadRequest)
 		return
 	}
 	var g SpendingGroup
