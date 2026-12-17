@@ -1,25 +1,154 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Finance Tracker</title>
+
+    <!-- Apply the saved (or system) theme before first paint so there is no flash. -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('ft-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-      /* Prevent white flash before React mounts */
-      html, body { background: #0f1117; margin: 0; }
+      /* ------------------------------------------------------------------ *
+       * Theme tokens. Colour channels are space-separated RGB triplets so   *
+       * components can write  rgb(var(--fg) / 0.1)  for any opacity.        *
+       * ------------------------------------------------------------------ */
+      :root, [data-theme="dark"] {
+        --color-scheme: dark;
+        --bg: #0b0d14;
+        --fg: 255 255 255;
+        --accent-rgb: 165 180 252;
+        --green-rgb: 110 231 183;
+        --red-rgb: 248 113 113;
+        --amber-rgb: 252 211 77;
+        --violet-rgb: 167 139 250;
 
-      /* Custom scrollbar for dark theme */
-      ::-webkit-scrollbar { width: 6px; height: 6px; }
-      ::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
-      ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
-      ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
+        --text: rgb(255 255 255 / 0.85);
+        --text-soft: rgb(255 255 255 / 0.7);
+        --text-muted: rgb(255 255 255 / 0.45);
+        --text-faint: rgb(255 255 255 / 0.32);
 
-      /* Native select dark styling */
-      select option { background: #1e1f2e; color: #fff; }
+        --panel-bg: rgb(255 255 255 / 0.04);
+        --panel-border: rgb(255 255 255 / 0.08);
+        --panel-shadow: 0 24px 60px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.05);
+        --nav-bg: rgb(11 13 20 / 0.7);
+        --nav-border: rgb(255 255 255 / 0.07);
+        --popover: #171a26;
+        --shadow-ink: rgba(0, 0, 0, 0.5);
+        --shadow-card: 0 32px 64px rgb(0 0 0 / 0.4);
 
-      /* Smooth transitions globally */
+        --orb-1: rgb(99 102 241 / 0.30);
+        --orb-2: rgb(139 92 246 / 0.22);
+        --orb-3: rgb(6 182 212 / 0.14);
+        --auth-bg: linear-gradient(135deg, #0b0d1a, #1d1a45 55%, #14142b);
+        --scroll-thumb: rgb(255 255 255 / 0.14);
+      }
+
+      [data-theme="light"] {
+        --color-scheme: light;
+        --bg: #f4f5fb;
+        --fg: 15 23 42;
+        --accent-rgb: 79 70 229;
+        --green-rgb: 5 150 105;
+        --red-rgb: 220 38 38;
+        --amber-rgb: 180 83 9;
+        --violet-rgb: 124 58 237;
+
+        --text: rgb(15 23 42 / 0.88);
+        --text-soft: rgb(15 23 42 / 0.74);
+        --text-muted: rgb(15 23 42 / 0.58);
+        --text-faint: rgb(15 23 42 / 0.45);
+
+        --panel-bg: rgb(255 255 255 / 0.82);
+        --panel-border: rgb(15 23 42 / 0.07);
+        --panel-shadow: 0 20px 50px rgb(79 70 229 / 0.08), 0 2px 6px rgb(15 23 42 / 0.05);
+        --nav-bg: rgb(255 255 255 / 0.75);
+        --nav-border: rgb(15 23 42 / 0.07);
+        --popover: #ffffff;
+        --shadow-ink: rgba(15, 23, 42, 0.18);
+        --shadow-card: 0 30px 70px rgb(79 70 229 / 0.14), 0 2px 8px rgb(15 23 42 / 0.06);
+
+        --orb-1: rgb(99 102 241 / 0.20);
+        --orb-2: rgb(236 72 153 / 0.12);
+        --orb-3: rgb(6 182 212 / 0.16);
+        --auth-bg: linear-gradient(135deg, #eef0ff, #f7f0ff 55%, #e9f6ff);
+        --scroll-thumb: rgb(15 23 42 / 0.18);
+      }
+
+      /* ------------------------------------------------------------------ */
       * { box-sizing: border-box; }
+      html { color-scheme: var(--color-scheme); }
+      html, body {
+        margin: 0;
+        background: var(--bg);
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-feature-settings: 'cv11', 'ss01';
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Ambient gradient glow behind the whole app */
+      body::before {
+        content: '';
+        position: fixed; inset: 0; z-index: -1; pointer-events: none;
+        background:
+          radial-gradient(640px circle at 8% -5%,  var(--orb-1), transparent 60%),
+          radial-gradient(560px circle at 100% 8%, var(--orb-2), transparent 60%),
+          radial-gradient(620px circle at 55% 110%, var(--orb-3), transparent 60%);
+      }
+
+      /* Themed utility classes used by the components */
+      .text-fg        { color: rgb(var(--fg)); }
+      .text-on-accent { color: #fff; }
+      .ph-themed::placeholder { color: var(--text-faint); opacity: 1; }
+      .divide-line > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--fg) / 0.1); }
+
+      /* Scrollbars */
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgb(var(--fg) / 0.3); }
+
+      select option { background: var(--popover); color: rgb(var(--fg)); }
+      ::selection { background: rgb(99 102 241 / 0.35); }
+
+      /* Interaction polish */
+      button, input, select, textarea { font-family: inherit; }
+      button { transition: transform .15s ease, filter .15s ease, background-color .2s ease, box-shadow .2s ease, opacity .2s ease; }
+      button:not(:disabled) { cursor: pointer; }
+      button:not(:disabled):hover { filter: brightness(1.08); }
+      button:not(:disabled):active { transform: translateY(1px) scale(.98); }
+      input:focus, select:focus, textarea:focus {
+        box-shadow: 0 0 0 3px rgb(99 102 241 / 0.22);
+        outline: none;
+      }
+      input[type="checkbox"] { accent-color: #6366f1; }
+
+      /* Soft entrance when a tab's content mounts */
+      @keyframes ft-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      .ft-rise { animation: ft-rise .35s ease both; }
+
+      /* Smooth cross-fade when the user flips the theme (class is added briefly by JS) */
+      html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+        transition: background-color .3s ease, border-color .3s ease, color .3s ease, box-shadow .3s ease !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ft-rise { animation: none; }
+        html.theme-anim, html.theme-anim * { transition: none !important; }
+      }
     </style>
   </head>
   <body class="antialiased">

@@ -20,18 +20,18 @@ export interface CategoryDropdownProps {
 // ---------------------------------------------------------------------------
 
 const TRIGGER_DARK: React.CSSProperties = {
-    background: 'rgba(255,255,255,0.06)',
-    border: '1px solid rgba(255,255,255,0.1)',
-    color: 'rgba(255,255,255,0.3)',
+    background: 'rgb(var(--fg) / 0.06)',
+    border: '1px solid rgb(var(--fg) / 0.1)',
+    color: 'var(--text-faint)',
 };
 const TRIGGER_DARK_OPEN: React.CSSProperties = {
     ...TRIGGER_DARK,
     border: '1px solid rgba(99,102,241,0.7)',
 };
 const PANEL_DARK: React.CSSProperties = {
-    background: '#1e1f2e',
-    border: '1px solid rgba(255,255,255,0.1)',
-    boxShadow: '0 16px 40px rgba(0,0,0,0.5)',
+    background: 'var(--popover)',
+    border: '1px solid rgb(var(--fg) / 0.1)',
+    boxShadow: '0 16px 40px var(--shadow-ink)',
 };
 const PANEL_LIGHT: React.CSSProperties = {
     background: '#fff',
@@ -39,11 +39,11 @@ const PANEL_LIGHT: React.CSSProperties = {
     boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
 };
 const SEARCH_DARK: React.CSSProperties = {
-    background: 'rgba(255,255,255,0.06)',
-    border: '1px solid rgba(255,255,255,0.1)',
-    color: '#fff',
+    background: 'rgb(var(--fg) / 0.06)',
+    border: '1px solid rgb(var(--fg) / 0.1)',
+    color: 'rgb(var(--fg))',
 };
-const SEARCH_BORDER_DARK: React.CSSProperties = { borderBottom: '1px solid rgba(255,255,255,0.07)' };
+const SEARCH_BORDER_DARK: React.CSSProperties = { borderBottom: '1px solid rgb(var(--fg) / 0.07)' };
 const SEARCH_BORDER_LIGHT: React.CSSProperties = { borderBottom: '1px solid #f3f4f6' };
 const CHEVRON_OPEN:  React.CSSProperties = { transition: 'transform 0.2s', transform: 'rotate(180deg)' };
 const CHEVRON_CLOSE: React.CSSProperties = { transition: 'transform 0.2s' };
@@ -97,7 +97,7 @@ export default function CategoryDropdown({
         : {};
 
     const triggerTextColor = dark
-        ? (selected ? '#fff' : 'rgba(255,255,255,0.3)')
+        ? (selected ? 'rgb(var(--fg))' : 'var(--text-faint)')
         : (selected ? '#111827' : '#9ca3af');
 
     return (
@@ -117,7 +117,7 @@ export default function CategoryDropdown({
                     fill="none" viewBox="0 0 24 24"
                     stroke="currentColor" strokeWidth={2}
                     style={{
-                        color: dark ? 'rgba(255,255,255,0.3)' : '#9ca3af',
+                        color: dark ? 'var(--text-faint)' : '#9ca3af',
                         ...(open ? CHEVRON_OPEN : CHEVRON_CLOSE),
                     }}
                 >
@@ -153,7 +153,7 @@ export default function CategoryDropdown({
                         {filtered.length === 0 ? (
                             <li
                                 className="p-3 text-sm text-center"
-                                style={{ color: dark ? 'rgba(255,255,255,0.3)' : '#9ca3af' }}
+                                style={{ color: dark ? 'var(--text-faint)' : '#9ca3af' }}
                             >
                                 No categories found
                             </li>
@@ -166,12 +166,12 @@ export default function CategoryDropdown({
                                         onClick={() => selectCategory(cat)}
                                         className="px-4 py-2.5 text-sm cursor-pointer transition-colors"
                                         style={isSelected
-                                            ? { background: 'rgba(99,102,241,0.2)', color: '#a5b4fc', fontWeight: 700 }
-                                            : { color: dark ? 'rgba(255,255,255,0.7)' : '#374151' }
+                                            ? { background: 'rgba(99,102,241,0.2)', color: 'rgb(var(--accent-rgb))', fontWeight: 700 }
+                                            : { color: dark ? 'var(--text-soft)' : '#374151' }
                                         }
                                         onMouseEnter={e => {
                                             if (!isSelected) (e.currentTarget as HTMLLIElement).style.background =
-                                                dark ? 'rgba(255,255,255,0.06)' : '#f5f3ff';
+                                                dark ? 'rgb(var(--fg) / 0.06)' : '#f5f3ff';
                                         }}
                                         onMouseLeave={e => {
                                             if (!isSelected) (e.currentTarget as HTMLLIElement).style.background = 'transparent';

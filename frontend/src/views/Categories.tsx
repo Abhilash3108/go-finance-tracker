@@ -16,11 +16,11 @@ const STYLES = {
     iconMark: { background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' } as React.CSSProperties,
 
     addInput: {
-        background: 'rgba(255,255,255,0.06)',
-        border: '1px solid rgba(255,255,255,0.1)',
+        background: 'rgb(var(--fg) / 0.06)',
+        border: '1px solid rgb(var(--fg) / 0.1)',
     } as React.CSSProperties,
     addInputFocus: { border: '1px solid rgba(99,102,241,0.7)' } as React.CSSProperties,
-    addInputBlur:  { border: '1px solid rgba(255,255,255,0.1)' } as React.CSSProperties,
+    addInputBlur:  { border: '1px solid rgb(var(--fg) / 0.1)' } as React.CSSProperties,
 
     addBtn: {
         background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
@@ -29,37 +29,37 @@ const STYLES = {
 
     deleteBtn: {
         background: 'rgba(239,68,68,0.15)',
-        color: '#f87171',
+        color: 'rgb(var(--red-rgb))',
         border: '1px solid rgba(239,68,68,0.25)',
     } as React.CSSProperties,
 
     emptyBox: {
-        background: 'rgba(255,255,255,0.02)',
-        border: '1px dashed rgba(255,255,255,0.1)',
+        background: 'rgb(var(--fg) / 0.02)',
+        border: '1px dashed rgb(var(--fg) / 0.1)',
     } as React.CSSProperties,
 
     editInput: {
-        background: 'rgba(255,255,255,0.08)',
+        background: 'rgb(var(--fg) / 0.08)',
         border: '1px solid rgba(99,102,241,0.6)',
     } as React.CSSProperties,
 
     saveBtn: {
         background: 'rgba(99,102,241,0.25)',
-        color: '#a5b4fc',
+        color: 'rgb(var(--accent-rgb))',
         border: '1px solid rgba(99,102,241,0.4)',
     } as React.CSSProperties,
     cancelBtn: {
-        background: 'rgba(255,255,255,0.06)',
-        color: 'rgba(255,255,255,0.4)',
-        border: '1px solid rgba(255,255,255,0.1)',
+        background: 'rgb(var(--fg) / 0.06)',
+        color: 'var(--text-muted)',
+        border: '1px solid rgb(var(--fg) / 0.1)',
     } as React.CSSProperties,
     editBtn: {
-        background: 'rgba(255,255,255,0.05)',
-        color: 'rgba(255,255,255,0.35)',
-        border: '1px solid rgba(255,255,255,0.08)',
+        background: 'rgb(var(--fg) / 0.05)',
+        color: 'var(--text-faint)',
+        border: '1px solid rgb(var(--fg) / 0.08)',
     } as React.CSSProperties,
-    editBtnHoverColor: '#a5b4fc',
-    editBtnLeaveColor: 'rgba(255,255,255,0.35)',
+    editBtnHoverColor: 'rgb(var(--accent-rgb))',
+    editBtnLeaveColor: 'rgb(var(--fg) / 0.35)',
 } as const;
 
 // Helper: compute row background/border based on selection state.
@@ -67,7 +67,7 @@ const STYLES = {
 function getRowStyle(selected: Set<number>, id: number): React.CSSProperties {
     return selected.has(id)
         ? { background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.3)' }
-        : { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' };
+        : { background: 'rgb(var(--fg) / 0.04)', border: '1px solid rgb(var(--fg) / 0.07)' };
 }
 
 export default function Categories({ categories, actions, onChanged }: Props) {
@@ -145,10 +145,10 @@ export default function Categories({ categories, actions, onChanged }: Props) {
     return (
         <div>
             <div className="flex items-center gap-3 mb-8">
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg text-white" style={STYLES.iconMark}>
+                <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg text-on-accent" style={STYLES.iconMark}>
                     ⊞
                 </div>
-                <h2 className="text-xl font-black text-white">Categories</h2>
+                <h2 className="text-xl font-black text-fg">Categories</h2>
             </div>
 
             {/* Add form */}
@@ -157,7 +157,7 @@ export default function Categories({ categories, actions, onChanged }: Props) {
                     value={newName}
                     onChange={e => setNewName(e.target.value)}
                     placeholder="New category name"
-                    className="flex-1 min-w-0 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 outline-none"
+                    className="flex-1 min-w-0 rounded-xl px-4 py-3 text-sm text-fg ph-themed outline-none"
                     style={STYLES.addInput}
                     onFocus={e => Object.assign(e.currentTarget.style, STYLES.addInputFocus)}
                     onBlur={e  => Object.assign(e.currentTarget.style, STYLES.addInputBlur)}
@@ -167,7 +167,7 @@ export default function Categories({ categories, actions, onChanged }: Props) {
                 <button
                     type="submit"
                     disabled={adding}
-                    className="shrink-0 px-5 py-3 rounded-xl font-bold text-sm text-white disabled:opacity-60 transition-all"
+                    className="shrink-0 px-5 py-3 rounded-xl font-bold text-sm text-on-accent disabled:opacity-60 transition-all"
                     style={STYLES.addBtn}
                 >
                     {adding ? '…' : 'Add'}
@@ -184,7 +184,7 @@ export default function Categories({ categories, actions, onChanged }: Props) {
                         onDeselectAll={deselectAll}
                         disabled={editingId !== null || deleting}
                     />
-                    <p className="text-xs font-semibold uppercase tracking-widest min-w-0 truncate" style={{ color: 'rgba(255,255,255,0.3)' }}>
+                    <p className="text-xs font-semibold uppercase tracking-widest min-w-0 truncate" style={{ color: 'var(--text-faint)' }}>
                         {selected.size > 0
                             ? `${selected.size} of ${categories.length} selected`
                             : `${categories.length} ${categories.length === 1 ? 'category' : 'categories'}`}
@@ -210,8 +210,8 @@ export default function Categories({ categories, actions, onChanged }: Props) {
                 {categories.length === 0 && (
                     <div className="rounded-2xl p-10 text-center" style={STYLES.emptyBox}>
                         <p className="text-3xl mb-2">📂</p>
-                        <p className="font-bold text-white">No categories yet</p>
-                        <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.3)' }}>Add one above to get started.</p>
+                        <p className="font-bold text-fg">No categories yet</p>
+                        <p className="text-sm mt-1" style={{ color: 'var(--text-faint)' }}>Add one above to get started.</p>
                     </div>
                 )}
 
@@ -242,15 +242,15 @@ export default function Categories({ categories, actions, onChanged }: Props) {
                                             if (e.key === 'Enter')  saveEdit(cat.id);
                                             if (e.key === 'Escape') cancelEdit();
                                         }}
-                                        className="rounded-lg px-3 py-1.5 text-sm text-white outline-none w-full"
+                                        className="rounded-lg px-3 py-1.5 text-sm text-fg outline-none w-full"
                                         style={STYLES.editInput}
                                     />
                                     {editError && (
-                                        <p className="text-xs" style={{ color: '#f87171' }}>{editError}</p>
+                                        <p className="text-xs" style={{ color: 'rgb(var(--red-rgb))' }}>{editError}</p>
                                     )}
                                 </div>
                             ) : (
-                                <span className="font-semibold text-sm text-white truncate block">{cat.name}</span>
+                                <span className="font-semibold text-sm text-fg truncate block">{cat.name}</span>
                             )}
                         </div>
 

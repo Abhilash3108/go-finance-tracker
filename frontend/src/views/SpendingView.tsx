@@ -93,41 +93,41 @@ const PRESETS: { key: Preset; label: string }[] = [
 
 const STYLES = {
     chipActive:   { background: 'linear-gradient(135deg,#6366f1,#8b5cf6)', color: '#fff', border: '1px solid transparent' }              as React.CSSProperties,
-    chipInactive: { background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.1)' }     as React.CSSProperties,
+    chipInactive: { background: 'rgb(var(--fg) / 0.05)', color: 'var(--text-muted)', border: '1px solid rgb(var(--fg) / 0.1)' }     as React.CSSProperties,
 
-    presetActive:   { background: 'rgba(99,102,241,0.25)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,0.4)' }                   as React.CSSProperties,
-    presetInactive: { background: 'rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.45)', border: '1px solid rgba(255,255,255,0.08)' } as React.CSSProperties,
+    presetActive:   { background: 'rgba(99,102,241,0.25)', color: 'rgb(var(--accent-rgb))', border: '1px solid rgba(99,102,241,0.4)' }                   as React.CSSProperties,
+    presetInactive: { background: 'rgb(var(--fg) / 0.04)', color: 'var(--text-muted)', border: '1px solid rgb(var(--fg) / 0.08)' } as React.CSSProperties,
 
     // Saved group chip
-    groupChip:    { background: 'rgba(16,185,129,0.15)', color: '#6ee7b7', border: '1px solid rgba(16,185,129,0.3)' }                     as React.CSSProperties,
-    groupDel:     { background: 'none', border: 'none', color: '#6ee7b7', cursor: 'pointer', padding: '0 0 0 4px', lineHeight: 1 }        as React.CSSProperties,
+    groupChip:    { background: 'rgba(16,185,129,0.15)', color: 'rgb(var(--green-rgb))', border: '1px solid rgba(16,185,129,0.3)' }                     as React.CSSProperties,
+    groupDel:     { background: 'none', border: 'none', color: 'rgb(var(--green-rgb))', cursor: 'pointer', padding: '0 0 0 4px', lineHeight: 1 }        as React.CSSProperties,
 
     // Save input row
     saveInput: {
-        background: 'rgba(255,255,255,0.06)', color: '#e2e8f0',
-        border: '1px solid rgba(255,255,255,0.12)', outline: 'none',
+        background: 'rgb(var(--fg) / 0.06)', color: 'var(--text)',
+        border: '1px solid rgb(var(--fg) / 0.12)', outline: 'none',
     } as React.CSSProperties,
     saveBtn: {
-        background: 'rgba(99,102,241,0.2)', color: '#a5b4fc',
+        background: 'rgba(99,102,241,0.2)', color: 'rgb(var(--accent-rgb))',
         border: '1px solid rgba(99,102,241,0.35)', cursor: 'pointer',
     } as React.CSSProperties,
 
-    card:     { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' } as React.CSSProperties,
-    barTrack: { background: 'rgba(255,255,255,0.07)' }                                             as React.CSSProperties,
+    card:     { background: 'rgb(var(--fg) / 0.04)', border: '1px solid rgb(var(--fg) / 0.08)' } as React.CSSProperties,
+    barTrack: { background: 'rgb(var(--fg) / 0.07)' }                                             as React.CSSProperties,
     barFill:  { background: 'linear-gradient(90deg,#6366f1,#8b5cf6)', minWidth: '2px' }            as React.CSSProperties,
 
-    sectionLabel: { color: 'rgba(255,255,255,0.35)' }  as React.CSSProperties,
-    allTimeVal:   { color: '#a5b4fc' }                  as React.CSSProperties,
-    emptyState:   { color: 'rgba(255,255,255,0.3)' }    as React.CSSProperties,
+    sectionLabel: { color: 'var(--text-faint)' }  as React.CSSProperties,
+    allTimeVal:   { color: 'rgb(var(--accent-rgb))' }                  as React.CSSProperties,
+    emptyState:   { color: 'var(--text-faint)' }    as React.CSSProperties,
 
     dateInput: {
-        background: 'rgba(255,255,255,0.06)', color: '#e2e8f0',
-        border: '1px solid rgba(255,255,255,0.12)', outline: 'none',
+        background: 'rgb(var(--fg) / 0.06)', color: 'var(--text)',
+        border: '1px solid rgb(var(--fg) / 0.12)', outline: 'none',
     } as React.CSSProperties,
 
-    selectAllBtn: { color: '#818cf8', background: 'none', border: 'none', padding: 0, cursor: 'pointer' } as React.CSSProperties,
+    selectAllBtn: { color: 'rgb(var(--accent-rgb))', background: 'none', border: 'none', padding: 0, cursor: 'pointer' } as React.CSSProperties,
     cardHeader:   { cursor: 'pointer', userSelect: 'none' as const }                                      as React.CSSProperties,
-    chevron:      { color: 'rgba(255,255,255,0.35)', fontSize: '0.7rem', transition: 'transform 0.2s' }   as React.CSSProperties,
+    chevron:      { color: 'var(--text-faint)', fontSize: '0.7rem', transition: 'transform 0.2s' }   as React.CSSProperties,
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -280,7 +280,7 @@ export default function SpendingView({ categories, actions }: Props) {
 
             {/* ---- Header ---- */}
             <div className="flex flex-col gap-1">
-                <h2 className="text-xl font-black text-white">Spending Analysis</h2>
+                <h2 className="text-xl font-black text-fg">Spending Analysis</h2>
                 <p className="text-sm" style={STYLES.sectionLabel}>
                     Select categories and a date range to see monthly breakdowns + all-time totals.
                 </p>
@@ -471,7 +471,7 @@ export default function SpendingView({ categories, actions }: Props) {
                                             transform: collapsed ? 'rotate(-90deg)' : 'rotate(0deg)',
                                         }}
                                     >▼</span>
-                                    <h3 className="font-black text-white text-base">{cat.categoryName}</h3>
+                                    <h3 className="font-black text-fg text-base">{cat.categoryName}</h3>
                                 </div>
                                 <div className="flex flex-col items-end">
                                     <span className="text-xs" style={STYLES.sectionLabel}>All-time total</span>
@@ -502,7 +502,7 @@ export default function SpendingView({ categories, actions }: Props) {
                                                             <div className="flex-1 h-5 rounded-full overflow-hidden" style={STYLES.barTrack}>
                                                                 <div className="h-full rounded-full" style={{ ...STYLES.barFill, width: `${pct}%` }} />
                                                             </div>
-                                                            <span className="text-xs font-bold w-24 text-right text-white shrink-0">
+                                                            <span className="text-xs font-bold w-24 text-right text-fg shrink-0">
                                                                 {fmt(mo.total)}
                                                             </span>
                                                         </div>

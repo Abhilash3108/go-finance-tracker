@@ -14,10 +14,10 @@ interface Props {
 }
 
 const INPUT_STYLE = {
-    background: 'rgba(255,255,255,0.06)',
-    border: '1px solid rgba(255,255,255,0.1)',
-    color: 'rgba(255,255,255,0.75)',
-    colorScheme: 'dark',
+    background: 'rgb(var(--fg) / 0.06)',
+    border: '1px solid rgb(var(--fg) / 0.1)',
+    color: 'var(--text-soft)',
+    colorScheme: 'var(--color-scheme)' as string,
 } as React.CSSProperties;
 
 /** First/last day of the scope as YYYY-MM-DD; '' when the year is 'all'. */

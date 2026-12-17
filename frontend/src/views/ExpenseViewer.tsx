@@ -24,22 +24,22 @@ interface EditState {
 
 const STYLES = {
     iconMark:   { background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' } as React.CSSProperties,
-    deleteBtn:  { background: 'rgba(239,68,68,0.15)', color: '#f87171', border: '1px solid rgba(239,68,68,0.25)' } as React.CSSProperties,
+    deleteBtn:  { background: 'rgba(239,68,68,0.15)', color: 'rgb(var(--red-rgb))', border: '1px solid rgba(239,68,68,0.25)' } as React.CSSProperties,
     summaryBar: { background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.2)' } as React.CSSProperties,
-    summaryAmt: { color: '#a5b4fc' } as React.CSSProperties,
-    summaryLbl: { color: 'rgba(165,180,252,0.7)' } as React.CSSProperties,
-    tableWrap:  { border: '1px solid rgba(255,255,255,0.07)' } as React.CSSProperties,
-    thead:      { background: 'rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.07)' } as React.CSSProperties,
-    th:         { color: 'rgba(255,255,255,0.35)' } as React.CSSProperties,
-    tdDate:     { color: 'rgba(255,255,255,0.45)' } as React.CSSProperties,
-    categoryTag: { background: 'rgba(99,102,241,0.18)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,0.25)' } as React.CSSProperties,
-    editInput:  { background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(99,102,241,0.5)' } as React.CSSProperties,
-    saveBtn:    { background: 'rgba(99,102,241,0.25)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,0.4)' } as React.CSSProperties,
-    cancelBtn:  { background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.1)' } as React.CSSProperties,
-    editBtn:    { background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.3)', border: '1px solid rgba(255,255,255,0.08)' } as React.CSSProperties,
-    emptyBox:   { background: 'rgba(255,255,255,0.02)', border: '1px dashed rgba(255,255,255,0.1)' } as React.CSSProperties,
-    pageBtn:    { background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.7)', border: '1px solid rgba(255,255,255,0.1)' } as React.CSSProperties,
-    monthSelect: { background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.7)' } as React.CSSProperties,
+    summaryAmt: { color: 'rgb(var(--accent-rgb))' } as React.CSSProperties,
+    summaryLbl: { color: 'rgb(var(--accent-rgb) / 0.7)' } as React.CSSProperties,
+    tableWrap:  { border: '1px solid rgb(var(--fg) / 0.07)' } as React.CSSProperties,
+    thead:      { background: 'rgb(var(--fg) / 0.04)', borderBottom: '1px solid rgb(var(--fg) / 0.07)' } as React.CSSProperties,
+    th:         { color: 'var(--text-faint)' } as React.CSSProperties,
+    tdDate:     { color: 'var(--text-muted)' } as React.CSSProperties,
+    categoryTag: { background: 'rgba(99,102,241,0.18)', color: 'rgb(var(--accent-rgb))', border: '1px solid rgba(99,102,241,0.25)' } as React.CSSProperties,
+    editInput:  { background: 'rgb(var(--fg) / 0.08)', border: '1px solid rgba(99,102,241,0.5)' } as React.CSSProperties,
+    saveBtn:    { background: 'rgba(99,102,241,0.25)', color: 'rgb(var(--accent-rgb))', border: '1px solid rgba(99,102,241,0.4)' } as React.CSSProperties,
+    cancelBtn:  { background: 'rgb(var(--fg) / 0.05)', color: 'var(--text-muted)', border: '1px solid rgb(var(--fg) / 0.1)' } as React.CSSProperties,
+    editBtn:    { background: 'rgb(var(--fg) / 0.05)', color: 'var(--text-faint)', border: '1px solid rgb(var(--fg) / 0.08)' } as React.CSSProperties,
+    emptyBox:   { background: 'rgb(var(--fg) / 0.02)', border: '1px dashed rgb(var(--fg) / 0.1)' } as React.CSSProperties,
+    pageBtn:    { background: 'rgb(var(--fg) / 0.06)', color: 'var(--text-soft)', border: '1px solid rgb(var(--fg) / 0.1)' } as React.CSSProperties,
+    monthSelect: { background: 'rgb(var(--fg) / 0.06)', border: '1px solid rgb(var(--fg) / 0.1)', color: 'var(--text-soft)' } as React.CSSProperties,
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -48,10 +48,10 @@ const STYLES = {
 
 function getRowStyle(selected: Set<number>, id: number, idx: number): React.CSSProperties {
     return {
-        borderBottom: '1px solid rgba(255,255,255,0.05)',
+        borderBottom: '1px solid rgb(var(--fg) / 0.05)',
         background: selected.has(id)
             ? 'rgba(99,102,241,0.1)'
-            : idx % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.015)',
+            : idx % 2 === 0 ? 'transparent' : 'rgb(var(--fg) / 0.015)',
     };
 }
 
@@ -87,7 +87,7 @@ function ExpenseEditRow({
                     onChange={e => onChange('description', e.target.value)}
                     onKeyDown={e => { if (e.key === 'Escape') onCancel(); }}
                     placeholder="Description"
-                    className="rounded-lg px-3 py-1.5 text-sm text-white outline-none w-full"
+                    className="rounded-lg px-3 py-1.5 text-sm text-fg outline-none w-full"
                     style={STYLES.editInput}
                 />
             </td>
@@ -106,7 +106,7 @@ function ExpenseEditRow({
             <td className="px-4 py-3 text-right">
                 <div className="flex flex-col items-end gap-1">
                     <div className="flex items-center gap-1">
-                        <span className="text-xs" style={{ color: 'rgba(255,255,255,0.35)' }}>₹</span>
+                        <span className="text-xs" style={{ color: 'var(--text-faint)' }}>₹</span>
                         <input
                             type="number" step="0.01" min="0.01"
                             value={editState.amount}
@@ -115,12 +115,12 @@ function ExpenseEditRow({
                                 if (e.key === 'Enter')  onSave();
                                 if (e.key === 'Escape') onCancel();
                             }}
-                            className="rounded-lg px-2 py-1.5 text-sm text-white text-right outline-none w-24"
+                            className="rounded-lg px-2 py-1.5 text-sm text-fg text-right outline-none w-24"
                             style={STYLES.editInput}
                         />
                     </div>
                     {editError && (
-                        <span className="text-xs" style={{ color: '#f87171' }}>{editError}</span>
+                        <span className="text-xs" style={{ color: 'rgb(var(--red-rgb))' }}>{editError}</span>
                     )}
                 </div>
             </td>
@@ -288,10 +288,10 @@ export default function ExpenseViewer({ availableMonths, categories, actions, on
     return (
         <div>
             <div className="flex items-center gap-3 mb-8">
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg text-white" style={STYLES.iconMark}>
+                <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg text-on-accent" style={STYLES.iconMark}>
                     ≡
                 </div>
-                <h2 className="text-xl font-black text-white">Expenses</h2>
+                <h2 className="text-xl font-black text-fg">Expenses</h2>
             </div>
 
             {/* Toolbar */}
@@ -348,7 +348,7 @@ export default function ExpenseViewer({ availableMonths, categories, actions, on
             {/* Table / empty state */}
             {loadFailed ? (
                 <div className="rounded-2xl p-12 text-center" style={STYLES.emptyBox}>
-                    <p className="font-bold text-white">Couldn't load expenses</p>
+                    <p className="font-bold text-fg">Couldn't load expenses</p>
                     <button onClick={load} className="text-xs font-bold px-4 py-2 rounded-xl mt-3" style={STYLES.pageBtn}>
                         Try again
                     </button>
@@ -356,11 +356,11 @@ export default function ExpenseViewer({ availableMonths, categories, actions, on
             ) : rows.length === 0 ? (
                 <div className="rounded-2xl p-12 text-center" style={STYLES.emptyBox}>
                     {loading ? (
-                        <p className="text-sm" style={{ color: 'rgba(255,255,255,0.4)' }}>Loading…</p>
+                        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Loading…</p>
                     ) : (<>
                         <p className="text-3xl mb-2">💸</p>
-                        <p className="font-bold text-white">No expenses found</p>
-                        <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.3)' }}>Try adjusting the filters.</p>
+                        <p className="font-bold text-fg">No expenses found</p>
+                        <p className="text-sm mt-1" style={{ color: 'var(--text-faint)' }}>Try adjusting the filters.</p>
                     </>)}
                 </div>
             ) : (<>
@@ -424,15 +424,15 @@ export default function ExpenseViewer({ availableMonths, categories, actions, on
                                         />
                                     ) : (
                                         <>
-                                            <td className="px-4 py-3 text-white font-medium">
-                                                {exp.description || <span style={{ color: 'rgba(255,255,255,0.2)' }}>—</span>}
+                                            <td className="px-4 py-3 text-fg font-medium">
+                                                {exp.description || <span style={{ color: 'rgb(var(--fg) / 0.2)' }}>—</span>}
                                             </td>
                                             <td className="px-4 py-3">
                                                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={STYLES.categoryTag}>
                                                     {exp.categoryName}
                                                 </span>
                                             </td>
-                                            <td className="px-4 py-3 text-right font-black text-white">
+                                            <td className="px-4 py-3 text-right font-black text-fg">
                                                 ₹{exp.amount.toFixed(2)}
                                             </td>
                                             <td className="px-4 py-3">
@@ -440,8 +440,8 @@ export default function ExpenseViewer({ availableMonths, categories, actions, on
                                                     onClick={() => startEdit(exp)}
                                                     className="text-xs font-bold px-2.5 py-1.5 rounded-lg transition-all"
                                                     style={STYLES.editBtn}
-                                                    onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = '#a5b4fc'; }}
-                                                    onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = 'rgba(255,255,255,0.3)'; }}
+                                                    onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = 'rgb(var(--accent-rgb))'; }}
+                                                    onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = 'rgb(var(--fg) / 0.3)'; }}
                                                 >
                                                     Edit
                                                 </button>

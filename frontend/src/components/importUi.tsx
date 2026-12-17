@@ -1,15 +1,15 @@
 // Look-and-feel shared by the CSV and JSON import panels.
 
 export const PANEL_STYLES = {
-    label: { color: 'rgba(255,255,255,0.4)' } as React.CSSProperties,
+    label: { color: 'var(--text-muted)' } as React.CSSProperties,
     btn: {
         background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
         boxShadow: '0 4px 14px rgba(99,102,241,0.35)',
         color: '#fff',
     } as React.CSSProperties,
-    hint:  { color: 'rgba(255,255,255,0.3)' } as React.CSSProperties,
-    ok:    { color: '#34d399' } as React.CSSProperties,
-    error: { color: '#f87171' } as React.CSSProperties,
+    hint:  { color: 'var(--text-faint)' } as React.CSSProperties,
+    ok:    { color: 'rgb(var(--green-rgb))' } as React.CSSProperties,
+    error: { color: 'rgb(var(--red-rgb))' } as React.CSSProperties,
 };
 
 export const PANEL_BTN_CLASS =

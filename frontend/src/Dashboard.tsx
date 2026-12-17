@@ -20,6 +20,7 @@ import ImportPanel   from './components/ImportPanel';
 import BackupPanel   from './components/BackupPanel';
 import ExportPanel   from './components/ExportPanel';
 import DataToolsCard from './components/DataToolsCard';
+import ThemeToggle  from './components/ThemeToggle';
 import { useState } from 'react';
 
 // Runs an API call and returns `fallback` on a network failure, so UI state
@@ -63,17 +64,18 @@ const TAB_LABELS: Record<TabName, string> = {
 // ---------------------------------------------------------------------------
 
 const STYLES = {
-    root:      { background: '#0f1117' } as React.CSSProperties,
-    nav:       { background: 'rgba(255,255,255,0.03)', borderBottom: '1px solid rgba(255,255,255,0.07)', backdropFilter: 'blur(12px)' } as React.CSSProperties,
+    root:      { background: 'transparent' } as React.CSSProperties,
+    nav:       { background: 'var(--nav-bg)', borderBottom: '1px solid var(--nav-border)', backdropFilter: 'blur(16px) saturate(160%)', WebkitBackdropFilter: 'blur(16px) saturate(160%)' } as React.CSSProperties,
+    brandAccent: { background: 'linear-gradient(135deg, #6366f1, #a855f7)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' } as React.CSSProperties,
     logoMark:  { background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' } as React.CSSProperties,
-    userBadge: { background: 'rgba(99,102,241,0.15)', color: '#818cf8', border: '1px solid rgba(99,102,241,0.25)' } as React.CSSProperties,
-    signOut:   { background: 'rgba(239,68,68,0.12)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' } as React.CSSProperties,
+    userBadge: { background: 'rgba(99,102,241,0.15)', color: 'rgb(var(--accent-rgb))', border: '1px solid rgba(99,102,241,0.25)' } as React.CSSProperties,
+    signOut:   { background: 'rgba(239,68,68,0.12)', color: 'rgb(var(--red-rgb))', border: '1px solid rgba(239,68,68,0.2)' } as React.CSSProperties,
     signOutHover: { background: 'rgba(239,68,68,0.22)' } as React.CSSProperties,
     signOutLeave: { background: 'rgba(239,68,68,0.12)' } as React.CSSProperties,
-    tabBar:    { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' } as React.CSSProperties,
+    tabBar:    { background: 'rgb(var(--fg) / 0.05)', border: '1px solid var(--panel-border)' } as React.CSSProperties,
     tabActive: { background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', boxShadow: '0 4px 16px rgba(99,102,241,0.35)' } as React.CSSProperties,
-    tabInactive: { color: 'rgba(255,255,255,0.4)', background: 'transparent' } as React.CSSProperties,
-    panel:     { background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' } as React.CSSProperties,
+    tabInactive: { color: 'var(--text-muted)', background: 'transparent' } as React.CSSProperties,
+    panel:     { background: 'var(--panel-bg)', border: '1px solid var(--panel-border)', boxShadow: 'var(--panel-shadow)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' } as React.CSSProperties,
 } as const;
 
 export default function Dashboard({ user, onLogout }: Props) {
@@ -170,14 +172,15 @@ export default function Dashboard({ user, onLogout }: Props) {
             <header className="sticky top-0 z-20 px-4 sm:px-6 py-4 flex justify-between items-center" style={STYLES.nav}>
                 <div className="flex items-center gap-3">
                     <div
-                        className="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black text-white"
+                        className="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black text-on-accent"
                         style={STYLES.logoMark}
                     >
                         ₹
                     </div>
-                    <span className="font-black text-white text-lg tracking-tight">Finance Tracker</span>
+                    <span className="font-extrabold text-fg text-lg tracking-tight">Finance <span style={STYLES.brandAccent}>Tracker</span></span>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
+                    <ThemeToggle />
                     <span className="hidden sm:inline text-xs px-3 py-1.5 rounded-full font-medium" style={STYLES.userBadge}>
                         {user.email}
                     </span>
@@ -197,7 +200,7 @@ export default function Dashboard({ user, onLogout }: Props) {
 
                 {/* Tab bar — overflow-x-auto prevents clipping on narrow screens */}
                 <nav
-                    className="flex gap-1 mb-6 sm:mb-8 p-1 rounded-2xl w-fit max-w-full overflow-x-auto"
+                    className="flex gap-1 mb-6 sm:mb-8 p-1.5 rounded-2xl w-fit max-w-full overflow-x-auto"
                     style={STYLES.tabBar}
                 >
                     {TABS.map(tab => {
@@ -217,7 +220,7 @@ export default function Dashboard({ user, onLogout }: Props) {
                 </nav>
 
                 {/* Main panel */}
-                <div className="rounded-2xl p-4 sm:p-8" style={STYLES.panel}>
+                <div key={activeTab} className="ft-rise rounded-3xl p-4 sm:p-8" style={STYLES.panel}>
                     {activeTab === 'add'        && <AddExpense    categories={categories} actions={expenseActions}           onSaved={fetchData} />}
                     {activeTab === 'categories' && <Categories    categories={categories} actions={categoryActions}           onChanged={fetchData} />}
                     {activeTab === 'viewer'     && <ExpenseViewer availableMonths={availableMonths} categories={categories} actions={expenseViewerActions} onChanged={fetchData} />}

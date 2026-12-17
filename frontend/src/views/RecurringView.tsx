@@ -33,16 +33,16 @@ const STYLES = {
     iconMark: { background: 'linear-gradient(135deg, #6366f1, #8b5cf6)' } as React.CSSProperties,
 
     addInput: {
-        background: 'rgba(255,255,255,0.06)',
-        border: '1px solid rgba(255,255,255,0.1)',
+        background: 'rgb(var(--fg) / 0.06)',
+        border: '1px solid rgb(var(--fg) / 0.1)',
     } as React.CSSProperties,
     addInputFocus: { border: '1px solid rgba(99,102,241,0.7)' } as React.CSSProperties,
-    addInputBlur:  { border: '1px solid rgba(255,255,255,0.1)' } as React.CSSProperties,
+    addInputBlur:  { border: '1px solid rgb(var(--fg) / 0.1)' } as React.CSSProperties,
 
     addSelect: {
-        background: 'rgba(255,255,255,0.06)',
-        border: '1px solid rgba(255,255,255,0.1)',
-        color: 'rgba(255,255,255,0.7)',
+        background: 'rgb(var(--fg) / 0.06)',
+        border: '1px solid rgb(var(--fg) / 0.1)',
+        color: 'var(--text-soft)',
     } as React.CSSProperties,
 
     addBtn: {
@@ -52,7 +52,7 @@ const STYLES = {
 
     deleteBtn: {
         background: 'rgba(239,68,68,0.15)',
-        color: '#f87171',
+        color: 'rgb(var(--red-rgb))',
         border: '1px solid rgba(239,68,68,0.25)',
     } as React.CSSProperties,
 
@@ -65,60 +65,60 @@ const STYLES = {
         boxShadow: '0 4px 14px rgba(16,185,129,0.3)',
     } as React.CSSProperties,
     dumpInput: {
-        background: 'rgba(255,255,255,0.06)',
-        border: '1px solid rgba(255,255,255,0.1)',
-        color: 'rgba(255,255,255,0.75)',
-        colorScheme: 'dark',
+        background: 'rgb(var(--fg) / 0.06)',
+        border: '1px solid rgb(var(--fg) / 0.1)',
+        color: 'var(--text-soft)',
+        colorScheme: 'var(--color-scheme)' as string,
     } as React.CSSProperties,
 
     warnBox: {
         background: 'rgba(251,191,36,0.1)',
         border: '1px solid rgba(251,191,36,0.3)',
-        color: '#fcd34d',
+        color: 'rgb(var(--amber-rgb))',
     } as React.CSSProperties,
     successBox: {
         background: 'rgba(16,185,129,0.1)',
         border: '1px solid rgba(16,185,129,0.3)',
-        color: '#6ee7b7',
+        color: 'rgb(var(--green-rgb))',
     } as React.CSSProperties,
 
     emptyBox: {
-        background: 'rgba(255,255,255,0.02)',
-        border: '1px dashed rgba(255,255,255,0.1)',
+        background: 'rgb(var(--fg) / 0.02)',
+        border: '1px dashed rgb(var(--fg) / 0.1)',
     } as React.CSSProperties,
 
     editInput: {
-        background: 'rgba(255,255,255,0.08)',
+        background: 'rgb(var(--fg) / 0.08)',
         border: '1px solid rgba(99,102,241,0.6)',
     } as React.CSSProperties,
     editSelect: {
-        background: 'rgba(255,255,255,0.08)',
+        background: 'rgb(var(--fg) / 0.08)',
         border: '1px solid rgba(99,102,241,0.6)',
-        color: 'rgba(255,255,255,0.85)',
+        color: 'var(--text)',
     } as React.CSSProperties,
     saveBtn: {
         background: 'rgba(99,102,241,0.25)',
-        color: '#a5b4fc',
+        color: 'rgb(var(--accent-rgb))',
         border: '1px solid rgba(99,102,241,0.4)',
     } as React.CSSProperties,
     cancelBtn: {
-        background: 'rgba(255,255,255,0.06)',
-        color: 'rgba(255,255,255,0.4)',
-        border: '1px solid rgba(255,255,255,0.1)',
+        background: 'rgb(var(--fg) / 0.06)',
+        color: 'var(--text-muted)',
+        border: '1px solid rgb(var(--fg) / 0.1)',
     } as React.CSSProperties,
     editBtn: {
-        background: 'rgba(255,255,255,0.05)',
-        color: 'rgba(255,255,255,0.35)',
-        border: '1px solid rgba(255,255,255,0.08)',
+        background: 'rgb(var(--fg) / 0.05)',
+        color: 'var(--text-faint)',
+        border: '1px solid rgb(var(--fg) / 0.08)',
     } as React.CSSProperties,
 
     totalBar: {
         background: 'rgba(99,102,241,0.08)',
         border: '1px solid rgba(99,102,241,0.2)',
     } as React.CSSProperties,
-    totalLabel: { color: 'rgba(165,180,252,0.7)' } as React.CSSProperties,
-    totalAmt:   { color: '#a5b4fc' } as React.CSSProperties,
-    selectedAmt: { color: '#34d399' } as React.CSSProperties,
+    totalLabel: { color: 'rgb(var(--accent-rgb) / 0.7)' } as React.CSSProperties,
+    totalAmt:   { color: 'rgb(var(--accent-rgb))' } as React.CSSProperties,
+    selectedAmt: { color: 'rgb(var(--green-rgb))' } as React.CSSProperties,
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -128,7 +128,7 @@ const STYLES = {
 function getRowStyle(selected: Set<number>, id: number): React.CSSProperties {
     return selected.has(id)
         ? { background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.3)' }
-        : { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)' };
+        : { background: 'rgb(var(--fg) / 0.04)', border: '1px solid rgb(var(--fg) / 0.07)' };
 }
 
 // ---------------------------------------------------------------------------
@@ -294,12 +294,12 @@ export default function RecurringView({ items, categories, actions, summary, onC
         <div>
             {/* Header */}
             <div className="flex items-center gap-3 mb-8">
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg text-white" style={STYLES.iconMark}>
+                <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg text-on-accent" style={STYLES.iconMark}>
                     🔁
                 </div>
                 <div>
-                    <h2 className="text-xl font-black text-white">Recurring Expenses</h2>
-                    <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.35)' }}>
+                    <h2 className="text-xl font-black text-fg">Recurring Expenses</h2>
+                    <p className="text-xs mt-0.5" style={{ color: 'var(--text-faint)' }}>
                         Templates for expenses you pay every month. Select and dump them into My Expenses when due.
                     </p>
                 </div>
@@ -314,7 +314,7 @@ export default function RecurringView({ items, categories, actions, summary, onC
                     value={newAmount}
                     onChange={e => setNewAmount(e.target.value)}
                     placeholder="Amount"
-                    className="w-32 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 outline-none"
+                    className="w-32 rounded-xl px-4 py-3 text-sm text-fg ph-themed outline-none"
                     style={STYLES.addInput}
                     onFocus={e => Object.assign(e.currentTarget.style, STYLES.addInputFocus)}
                     onBlur={e  => Object.assign(e.currentTarget.style, STYLES.addInputBlur)}
@@ -324,7 +324,7 @@ export default function RecurringView({ items, categories, actions, summary, onC
                     value={newDesc}
                     onChange={e => setNewDesc(e.target.value)}
                     placeholder="Description (e.g. Rent)"
-                    className="flex-1 min-w-[140px] rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 outline-none"
+                    className="flex-1 min-w-[140px] rounded-xl px-4 py-3 text-sm text-fg ph-themed outline-none"
                     style={STYLES.addInput}
                     onFocus={e => Object.assign(e.currentTarget.style, STYLES.addInputFocus)}
                     onBlur={e  => Object.assign(e.currentTarget.style, STYLES.addInputBlur)}
@@ -344,13 +344,13 @@ export default function RecurringView({ items, categories, actions, summary, onC
                 <button
                     type="submit"
                     disabled={adding}
-                    className="shrink-0 px-5 py-3 rounded-xl font-bold text-sm text-white disabled:opacity-60 transition-all"
+                    className="shrink-0 px-5 py-3 rounded-xl font-bold text-sm text-on-accent disabled:opacity-60 transition-all"
                     style={STYLES.addBtn}
                 >
                     {adding ? '…' : 'Add'}
                 </button>
                 {addError && (
-                    <p className="w-full text-xs font-semibold" style={{ color: '#f87171' }}>{addError}</p>
+                    <p className="w-full text-xs font-semibold" style={{ color: 'rgb(var(--red-rgb))' }}>{addError}</p>
                 )}
             </form>
 
@@ -364,7 +364,7 @@ export default function RecurringView({ items, categories, actions, summary, onC
                         onDeselectAll={deselectAll}
                         disabled={editingId !== null || deleting}
                     />
-                    <p className="text-xs font-semibold uppercase tracking-widest min-w-0 truncate" style={{ color: 'rgba(255,255,255,0.3)' }}>
+                    <p className="text-xs font-semibold uppercase tracking-widest min-w-0 truncate" style={{ color: 'var(--text-faint)' }}>
                         {selected.size > 0
                             ? `${selected.size} of ${items.length} selected`
                             : `${items.length} ${items.length === 1 ? 'template' : 'templates'}`}
@@ -390,8 +390,8 @@ export default function RecurringView({ items, categories, actions, summary, onC
                 {items.length === 0 && (
                     <div className="rounded-2xl p-10 text-center" style={STYLES.emptyBox}>
                         <p className="text-3xl mb-2">🔁</p>
-                        <p className="font-bold text-white">No recurring templates yet</p>
-                        <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.3)' }}>
+                        <p className="font-bold text-fg">No recurring templates yet</p>
+                        <p className="text-sm mt-1" style={{ color: 'var(--text-faint)' }}>
                             Add your regular expenses like rent, subscriptions, or recharges above.
                         </p>
                     </div>
@@ -423,14 +423,14 @@ export default function RecurringView({ items, categories, actions, summary, onC
                                         min="0.01"
                                         value={editAmount}
                                         onChange={e => setEditAmount(e.target.value)}
-                                        className="w-28 rounded-lg px-3 py-1.5 text-sm text-white outline-none"
+                                        className="w-28 rounded-lg px-3 py-1.5 text-sm text-fg outline-none"
                                         style={STYLES.editInput}
                                     />
                                     <input
                                         value={editDesc}
                                         onChange={e => setEditDesc(e.target.value)}
                                         placeholder="Description"
-                                        className="flex-1 min-w-[100px] rounded-lg px-3 py-1.5 text-sm text-white outline-none"
+                                        className="flex-1 min-w-[100px] rounded-lg px-3 py-1.5 text-sm text-fg outline-none"
                                         style={STYLES.editInput}
                                         onKeyDown={e => { if (e.key === 'Escape') cancelEdit(); }}
                                     />
@@ -446,20 +446,20 @@ export default function RecurringView({ items, categories, actions, summary, onC
                                         ))}
                                     </select>
                                     {editError && (
-                                        <p className="w-full text-xs" style={{ color: '#f87171' }}>{editError}</p>
+                                        <p className="w-full text-xs" style={{ color: 'rgb(var(--red-rgb))' }}>{editError}</p>
                                     )}
                                 </div>
                             ) : (
                                 <div className="flex items-baseline gap-3 flex-wrap">
-                                    <span className="font-black text-white">
+                                    <span className="font-black text-fg">
                                         ₹{item.amount.toFixed(2)}
                                     </span>
                                     {item.description && (
-                                        <span className="text-sm text-white truncate">{item.description}</span>
+                                        <span className="text-sm text-fg truncate">{item.description}</span>
                                     )}
                                     <span
                                         className="text-xs px-2 py-0.5 rounded-full font-semibold shrink-0"
-                                        style={{ background: 'rgba(99,102,241,0.15)', color: '#a5b4fc' }}
+                                        style={{ background: 'rgba(99,102,241,0.15)', color: 'rgb(var(--accent-rgb))' }}
                                     >
                                         {item.categoryName}
                                     </span>
@@ -527,13 +527,13 @@ export default function RecurringView({ items, categories, actions, summary, onC
             {/* ── Dump panel — only shown when at least one item is selected ── */}
             {selected.size > 0 && (
                 <div className="rounded-2xl p-5 space-y-4" style={STYLES.dumpCard}>
-                    <h3 className="text-sm font-bold text-white">
+                    <h3 className="text-sm font-bold text-fg">
                         Add {selected.size} selected template{selected.size > 1 ? 's' : ''} to My Expenses
                     </h3>
 
                     <div className="flex flex-wrap gap-3 items-center">
                         <div className="flex flex-col gap-1">
-                            <label className="text-xs font-semibold" style={{ color: 'rgba(255,255,255,0.4)' }}>
+                            <label className="text-xs font-semibold" style={{ color: 'var(--text-muted)' }}>
                                 Date to use
                             </label>
                             <input
@@ -548,7 +548,7 @@ export default function RecurringView({ items, categories, actions, summary, onC
                         <button
                             onClick={handleDump}
                             disabled={dumping || !dumpDate}
-                            className="self-end px-5 py-2.5 rounded-xl font-bold text-sm text-white disabled:opacity-50 transition-all"
+                            className="self-end px-5 py-2.5 rounded-xl font-bold text-sm text-on-accent disabled:opacity-50 transition-all"
                             style={STYLES.dumpBtn}
                         >
                             {dumping ? '⏳ Adding…' : '✚ Add to Expenses'}

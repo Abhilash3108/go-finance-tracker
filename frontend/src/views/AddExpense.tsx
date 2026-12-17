@@ -21,25 +21,25 @@ const STYLES = {
     flashBox: {
         background: 'rgba(16,185,129,0.15)',
         border: '1px solid rgba(16,185,129,0.3)',
-        color: '#6ee7b7',
+        color: 'rgb(var(--green-rgb))',
     } as React.CSSProperties,
 
-    label: { color: 'rgba(255,255,255,0.4)' } as React.CSSProperties,
-    labelMuted: { color: 'rgba(255,255,255,0.2)' } as React.CSSProperties,
-    rupeePrefix: { color: 'rgba(255,255,255,0.35)' } as React.CSSProperties,
+    label: { color: 'var(--text-muted)' } as React.CSSProperties,
+    labelMuted: { color: 'rgb(var(--fg) / 0.2)' } as React.CSSProperties,
+    rupeePrefix: { color: 'var(--text-faint)' } as React.CSSProperties,
 
     input: {
-        background: 'rgba(255,255,255,0.06)',
-        border: '1px solid rgba(255,255,255,0.1)',
+        background: 'rgb(var(--fg) / 0.06)',
+        border: '1px solid rgb(var(--fg) / 0.1)',
     } as React.CSSProperties,
     // colorScheme dark keeps the browser's calendar popup readable on the dark theme.
     dateInput: {
-        background: 'rgba(255,255,255,0.06)',
-        border: '1px solid rgba(255,255,255,0.1)',
-        colorScheme: 'dark',
+        background: 'rgb(var(--fg) / 0.06)',
+        border: '1px solid rgb(var(--fg) / 0.1)',
+        colorScheme: 'var(--color-scheme)' as string,
     } as React.CSSProperties,
     inputFocus: { border: '1px solid rgba(99,102,241,0.7)' } as React.CSSProperties,
-    inputBlur:  { border: '1px solid rgba(255,255,255,0.1)' } as React.CSSProperties,
+    inputBlur:  { border: '1px solid rgb(var(--fg) / 0.1)' } as React.CSSProperties,
 
     btnSaving: {
         background: 'rgba(99,102,241,0.4)',
@@ -100,12 +100,12 @@ export default function AddExpense({ categories, actions, onSaved }: Props) {
         <div className="max-w-md">
             <div className="flex items-center gap-3 mb-8">
                 <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center text-lg font-black text-white"
+                    className="w-9 h-9 rounded-xl flex items-center justify-center text-lg font-black text-on-accent"
                     style={STYLES.iconMark}
                 >
                     +
                 </div>
-                <h2 className="text-xl font-black text-white">Add Expense</h2>
+                <h2 className="text-xl font-black text-fg">Add Expense</h2>
             </div>
 
             {/* Success flash */}
@@ -135,7 +135,7 @@ export default function AddExpense({ categories, actions, onSaved }: Props) {
                             step="0.01"
                             min="0.01"
                             placeholder="0.00"
-                            className="w-full rounded-xl pl-8 pr-4 py-3 text-sm text-white placeholder-gray-600 outline-none"
+                            className="w-full rounded-xl pl-8 pr-4 py-3 text-sm text-fg ph-themed outline-none"
                             style={STYLES.input}
                             onFocus={e => Object.assign(e.currentTarget.style, STYLES.inputFocus)}
                             onBlur={e  => Object.assign(e.currentTarget.style, STYLES.inputBlur)}
@@ -169,7 +169,7 @@ export default function AddExpense({ categories, actions, onSaved }: Props) {
                         defaultValue={todayLocal()}
                         min="1900-01-01"
                         max="2100-12-31"
-                        className="w-full rounded-xl px-4 py-3 text-sm text-white outline-none"
+                        className="w-full rounded-xl px-4 py-3 text-sm text-fg outline-none"
                         style={STYLES.dateInput}
                         onFocus={e => Object.assign(e.currentTarget.style, STYLES.inputFocus)}
                         onBlur={e  => Object.assign(e.currentTarget.style, STYLES.inputBlur)}
@@ -187,7 +187,7 @@ export default function AddExpense({ categories, actions, onSaved }: Props) {
                         name="description"
                         type="text"
                         placeholder="e.g. Lunch at Chipotle"
-                        className="w-full rounded-xl px-4 py-3 text-sm text-white placeholder-gray-600 outline-none"
+                        className="w-full rounded-xl px-4 py-3 text-sm text-fg ph-themed outline-none"
                         style={STYLES.input}
                         onFocus={e => Object.assign(e.currentTarget.style, STYLES.inputFocus)}
                         onBlur={e  => Object.assign(e.currentTarget.style, STYLES.inputBlur)}
@@ -197,7 +197,7 @@ export default function AddExpense({ categories, actions, onSaved }: Props) {
                 <button
                     type="submit"
                     disabled={saving}
-                    className="w-full py-3 rounded-xl font-bold text-sm text-white transition-all disabled:opacity-60"
+                    className="w-full py-3 rounded-xl font-bold text-sm text-on-accent transition-all disabled:opacity-60"
                     style={submitStyle}
                 >
                     {saving ? (

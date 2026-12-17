@@ -10,19 +10,19 @@ const DATA_MODES: { id: DataMode; label: string; hint: string }[] = [
 
 const STYLES = {
     card: {
-        background: 'rgba(255,255,255,0.03)',
-        border: '1px solid rgba(255,255,255,0.07)',
+        background: 'rgb(var(--fg) / 0.03)',
+        border: '1px solid rgb(var(--fg) / 0.07)',
     } as React.CSSProperties,
     toggleTrack: {
-        background: 'rgba(255,255,255,0.04)',
-        border: '1px solid rgba(255,255,255,0.07)',
+        background: 'rgb(var(--fg) / 0.04)',
+        border: '1px solid rgb(var(--fg) / 0.07)',
     } as React.CSSProperties,
     toggleOn: {
         background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
         boxShadow: '0 4px 14px rgba(99,102,241,0.35)',
         color: '#fff',
     } as React.CSSProperties,
-    toggleOff: { color: 'rgba(255,255,255,0.45)', background: 'transparent' } as React.CSSProperties,
+    toggleOff: { color: 'var(--text-muted)', background: 'transparent' } as React.CSSProperties,
 };
 
 interface Props {
@@ -45,7 +45,7 @@ export default function DataToolsCard({ expenseTools, accountTools }: Props) {
                 aria-expanded={open}
                 className="w-full flex items-center justify-between px-5 py-3 text-left"
             >
-                <span className="text-sm font-bold text-white">📁 Import / Export</span>
+                <span className="text-sm font-bold text-fg">📁 Import / Export</span>
                 <span className="flex items-center gap-3 text-xs" style={PANEL_STYLES.label}>
                     <span className="hidden sm:inline">CSV · Full backup</span>
                     <span aria-hidden="true">{open ? '▲' : '▼'}</span>
@@ -76,8 +76,8 @@ export default function DataToolsCard({ expenseTools, accountTools }: Props) {
                     {DATA_MODES.find(m => m.id === mode)?.hint}
                 </p>
 
-                <div className={mode === 'expenses' ? 'divide-y divide-white/10' : 'hidden'}>{expenseTools}</div>
-                <div className={mode === 'account'  ? 'divide-y divide-white/10' : 'hidden'}>{accountTools}</div>
+                <div className={mode === 'expenses' ? 'divide-y divide-line' : 'hidden'}>{expenseTools}</div>
+                <div className={mode === 'account'  ? 'divide-y divide-line' : 'hidden'}>{accountTools}</div>
             </div>
         </div>
     );

@@ -56,59 +56,59 @@ const STYLES = {
         background: 'linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.2))',
         border: '1px solid rgba(99,102,241,0.3)',
     } as React.CSSProperties,
-    totalLabel:   { color: 'rgba(165,180,252,0.7)' } as React.CSSProperties,
+    totalLabel:   { color: 'rgb(var(--accent-rgb) / 0.7)' } as React.CSSProperties,
 
     statCard: {
-        background: 'rgba(255,255,255,0.04)',
-        border: '1px solid rgba(255,255,255,0.08)',
+        background: 'rgb(var(--fg) / 0.04)',
+        border: '1px solid rgb(var(--fg) / 0.08)',
     } as React.CSSProperties,
-    statLabel:    { color: 'rgba(255,255,255,0.35)' } as React.CSSProperties,
-    statSub:      { color: '#a78bfa' } as React.CSSProperties,
-    statSubMuted: { color: 'rgba(255,255,255,0.35)' } as React.CSSProperties,
+    statLabel:    { color: 'var(--text-faint)' } as React.CSSProperties,
+    statSub:      { color: 'rgb(var(--violet-rgb))' } as React.CSSProperties,
+    statSubMuted: { color: 'var(--text-faint)' } as React.CSSProperties,
 
     sectionCard: {
-        background: 'rgba(255,255,255,0.03)',
-        border: '1px solid rgba(255,255,255,0.07)',
+        background: 'rgb(var(--fg) / 0.03)',
+        border: '1px solid rgb(var(--fg) / 0.07)',
     } as React.CSSProperties,
-    sectionLabel: { color: 'rgba(255,255,255,0.4)' } as React.CSSProperties,
+    sectionLabel: { color: 'var(--text-muted)' } as React.CSSProperties,
 
-    barTrack:  { background: 'rgba(255,255,255,0.07)' } as React.CSSProperties,
+    barTrack:  { background: 'rgb(var(--fg) / 0.07)' } as React.CSSProperties,
     barGlow:   { boxShadow: '0 0 8px rgba(99,102,241,0.4)' } as React.CSSProperties,
-    pctColor:  { color: 'rgba(255,255,255,0.35)' } as React.CSSProperties,
+    pctColor:  { color: 'var(--text-faint)' } as React.CSSProperties,
 
     // Monthly trend bar column
     trendBarTrack: {
-        background: 'rgba(255,255,255,0.06)',
+        background: 'rgb(var(--fg) / 0.06)',
         borderRadius: '6px 6px 0 0',
     } as React.CSSProperties,
-    trendLabel: { color: 'rgba(255,255,255,0.35)' } as React.CSSProperties,
-    trendAmt:   { color: 'rgba(255,255,255,0.55)' } as React.CSSProperties,
-    trendPeak:  { color: '#a5b4fc' } as React.CSSProperties,
+    trendLabel: { color: 'var(--text-faint)' } as React.CSSProperties,
+    trendAmt:   { color: 'var(--text-soft)' } as React.CSSProperties,
+    trendPeak:  { color: 'rgb(var(--accent-rgb))' } as React.CSSProperties,
 
     emptyBox: {
-        background: 'rgba(255,255,255,0.03)',
-        border: '1px solid rgba(255,255,255,0.07)',
+        background: 'rgb(var(--fg) / 0.03)',
+        border: '1px solid rgb(var(--fg) / 0.07)',
     } as React.CSSProperties,
-    emptySubtext: { color: 'rgba(255,255,255,0.35)' } as React.CSSProperties,
+    emptySubtext: { color: 'var(--text-faint)' } as React.CSSProperties,
 
     select: {
-        background: 'rgba(255,255,255,0.06)',
-        border: '1px solid rgba(255,255,255,0.1)',
-        color: 'rgba(255,255,255,0.7)',
+        background: 'rgb(var(--fg) / 0.06)',
+        border: '1px solid rgb(var(--fg) / 0.1)',
+        color: 'var(--text-soft)',
     } as React.CSSProperties,
     selectActive: {
         background: 'rgba(99,102,241,0.15)',
         border: '1px solid rgba(99,102,241,0.5)',
-        color: '#a5b4fc',
+        color: 'rgb(var(--accent-rgb))',
     } as React.CSSProperties,
 
     scopeBadge: {
         background: 'rgba(99,102,241,0.12)',
         border: '1px solid rgba(99,102,241,0.25)',
-        color: '#a5b4fc',
+        color: 'rgb(var(--accent-rgb))',
     } as React.CSSProperties,
 
-    skeletonBlock: { background: 'rgba(255,255,255,0.08)' } as React.CSSProperties,
+    skeletonBlock: { background: 'rgb(var(--fg) / 0.08)' } as React.CSSProperties,
 
 } as const;
 
@@ -238,7 +238,7 @@ export default function DashboardView({
             {/* ── Header + filters ───────────────────────────────────────── */}
             <div className="flex flex-wrap gap-3 items-center justify-between">
                 <div className="flex items-center gap-3 flex-wrap">
-                    <h2 className="text-xl font-black text-white">Overview</h2>
+                    <h2 className="text-xl font-black text-fg">Overview</h2>
                     <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={STYLES.scopeBadge}>
                         {scopeLabel}
                     </span>
@@ -305,7 +305,7 @@ export default function DashboardView({
                             <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={STYLES.totalLabel}>
                                 Total Spent
                             </p>
-                            <p className="text-3xl sm:text-4xl font-black text-white break-all">
+                            <p className="text-3xl sm:text-4xl font-black text-fg break-all">
                                 ₹{total.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                             </p>
                         </div>
@@ -316,13 +316,13 @@ export default function DashboardView({
                             </p>
                             {topSpend ? (
                                 <>
-                                    <p className="text-xl font-black text-white truncate">{topSpend.categoryName}</p>
+                                    <p className="text-xl font-black text-fg truncate">{topSpend.categoryName}</p>
                                     <p className="text-sm mt-1 font-semibold" style={STYLES.statSub}>
                                         ₹{topSpend.totalAmount.toFixed(2)} · {topSpend.percentage.toFixed(1)}%
                                     </p>
                                 </>
                             ) : (
-                                <p className="text-white font-bold">—</p>
+                                <p className="text-fg font-bold">—</p>
                             )}
                         </div>
 
@@ -330,7 +330,7 @@ export default function DashboardView({
                             <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={STYLES.statLabel}>
                                 Categories
                             </p>
-                            <p className="text-4xl font-black text-white">{count}</p>
+                            <p className="text-4xl font-black text-fg">{count}</p>
                             <p className="text-sm mt-1" style={STYLES.statSubMuted}>with expenses</p>
                         </div>
                     </div>
@@ -339,7 +339,7 @@ export default function DashboardView({
                         /* ── Empty state ────────────────────────────────── */
                         <div className="rounded-2xl p-12 text-center" style={STYLES.emptyBox}>
                             <p className="text-4xl mb-3">📊</p>
-                            <p className="font-bold text-white">No data for this period</p>
+                            <p className="font-bold text-fg">No data for this period</p>
                             <p className="text-sm mt-1" style={STYLES.emptySubtext}>
                                 {year === 'all'
                                     ? 'Add some expenses to see your breakdown.'
@@ -369,12 +369,12 @@ export default function DashboardView({
                                                         className="w-2 h-2 rounded-full shrink-0 inline-block"
                                                         style={{ background: BAR_DOT_COLORS[colorIdx] }}
                                                     />
-                                                    <span className="text-sm font-semibold text-white truncate">
+                                                    <span className="text-sm font-semibold text-fg truncate">
                                                         {c.categoryName}
                                                     </span>
                                                 </div>
                                                 <div className="text-right shrink-0">
-                                                    <span className="text-sm font-bold text-white">
+                                                    <span className="text-sm font-bold text-fg">
                                                         ₹{c.totalAmount.toFixed(2)}
                                                     </span>
                                                     <span className="text-xs ml-2 font-semibold" style={STYLES.pctColor}>
@@ -444,7 +444,7 @@ export default function DashboardView({
                                                             style={{
                                                                 height: `${Math.max(heightPct, 4)}%`,
                                                                 background: isPeak
-                                                                    ? 'linear-gradient(180deg, #818cf8, #6366f1)'
+                                                                    ? 'linear-gradient(180deg, rgb(var(--accent-rgb)), #6366f1)'
                                                                     : 'linear-gradient(180deg, rgba(99,102,241,0.5), rgba(99,102,241,0.2))',
                                                                 transition: 'height 0.7s cubic-bezier(0.4,0,0.2,1)',
                                                             }}

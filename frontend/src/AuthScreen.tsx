@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import ThemeToggle from './components/ThemeToggle';
 import type { User } from './types';
 
 interface Props {
@@ -11,40 +12,41 @@ interface Props {
 
 const STYLES = {
     wrapper: {
-        background: 'linear-gradient(135deg, #0f0c29, #302b63, #24243e)',
+        background: 'var(--auth-bg)',
     } as React.CSSProperties,
 
     card: {
-        background: 'rgba(255,255,255,0.07)',
+        background: 'var(--panel-bg)',
         backdropFilter: 'blur(24px)',
-        border: '1px solid rgba(255,255,255,0.12)',
-        boxShadow: '0 32px 64px rgba(0,0,0,0.4)',
+        WebkitBackdropFilter: 'blur(24px)',
+        border: '1px solid var(--panel-border)',
+        boxShadow: 'var(--shadow-card)',
     } as React.CSSProperties,
 
     logoMark: {
         background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
     } as React.CSSProperties,
 
-    labelColor: { color: 'rgba(255,255,255,0.55)' } as React.CSSProperties,
+    labelColor: { color: 'var(--text-soft)' } as React.CSSProperties,
 
     input: {
-        background: 'rgba(255,255,255,0.08)',
-        border: '1px solid rgba(255,255,255,0.1)',
+        background: 'rgb(var(--fg) / 0.08)',
+        border: '1px solid rgb(var(--fg) / 0.1)',
     } as React.CSSProperties,
 
     inputFocus: { border: '1px solid rgba(99,102,241,0.8)' } as React.CSSProperties,
-    inputBlur:  { border: '1px solid rgba(255,255,255,0.1)' } as React.CSSProperties,
+    inputBlur:  { border: '1px solid rgb(var(--fg) / 0.1)' } as React.CSSProperties,
 
     errorBox: {
         background: 'rgba(239,68,68,0.15)',
         border: '1px solid rgba(239,68,68,0.3)',
-        color: '#fca5a5',
+        color: 'rgb(var(--red-rgb))',
     } as React.CSSProperties,
 
-    toggleLink: { color: '#818cf8' } as React.CSSProperties,
-    subText:    { color: 'rgba(255,255,255,0.35)' } as React.CSSProperties,
-    eyeIcon:    { color: 'rgba(255,255,255,0.35)' } as React.CSSProperties,
-    badgeText:  { color: 'rgba(255,255,255,0.45)' } as React.CSSProperties,
+    toggleLink: { color: 'rgb(var(--accent-rgb))' } as React.CSSProperties,
+    subText:    { color: 'var(--text-faint)' } as React.CSSProperties,
+    eyeIcon:    { color: 'var(--text-faint)' } as React.CSSProperties,
+    badgeText:  { color: 'var(--text-muted)' } as React.CSSProperties,
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -130,22 +132,23 @@ export default function AuthScreen({ onAuth }: Props) {
 
     return (
         <div
-            className="min-h-screen flex items-center justify-center p-4 sm:p-6"
+            className="relative min-h-screen flex items-center justify-center p-4 sm:p-6"
             style={STYLES.wrapper}
         >
+            <ThemeToggle className="absolute top-4 right-4 sm:top-6 sm:right-6" />
             {/* Glassy card — p-6 on mobile, p-10 on sm+ */}
-            <div className="w-full max-w-md rounded-3xl p-6 sm:p-10" style={STYLES.card}>
+            <div className="ft-rise w-full max-w-md rounded-3xl p-6 sm:p-10" style={STYLES.card}>
 
                 {/* Logo mark */}
                 <div className="flex items-center gap-3 mb-8">
                     <div
-                        className="w-10 h-10 rounded-2xl flex items-center justify-center text-xl font-black text-white"
+                        className="w-10 h-10 rounded-2xl flex items-center justify-center text-xl font-black text-on-accent"
                         style={STYLES.logoMark}
                     >
                         ₹
                     </div>
                     <div>
-                        <h1 className="text-xl font-black text-white leading-none">Finance Tracker</h1>
+                        <h1 className="text-xl font-black text-fg leading-none">Finance Tracker</h1>
                         <p className="text-xs mt-0.5" style={STYLES.badgeText}>
                             {mode === 'login' ? 'Welcome back' : 'Create your account'}
                         </p>
@@ -164,7 +167,7 @@ export default function AuthScreen({ onAuth }: Props) {
                             value={email}
                             onChange={e => setEmail(e.target.value)}
                             placeholder="you@example.com"
-                            className="w-full rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none transition-all"
+                            className="w-full rounded-xl px-4 py-3 text-sm text-fg ph-themed outline-none transition-all"
                             style={STYLES.input}
                             onFocus={e => Object.assign(e.currentTarget.style, STYLES.inputFocus)}
                             onBlur={e  => Object.assign(e.currentTarget.style, STYLES.inputBlur)}
@@ -183,7 +186,7 @@ export default function AuthScreen({ onAuth }: Props) {
                                 value={password}
                                 onChange={e => setPassword(e.target.value)}
                                 placeholder="Min 6 characters"
-                                className="w-full rounded-xl px-4 py-3 pr-11 text-sm text-white placeholder-gray-500 outline-none transition-all"
+                                className="w-full rounded-xl px-4 py-3 pr-11 text-sm text-fg ph-themed outline-none transition-all"
                                 style={STYLES.input}
                                 onFocus={e => Object.assign(e.currentTarget.style, STYLES.inputFocus)}
                                 onBlur={e  => Object.assign(e.currentTarget.style, STYLES.inputBlur)}
@@ -226,7 +229,7 @@ export default function AuthScreen({ onAuth }: Props) {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full py-3 rounded-xl font-bold text-sm text-white transition-all disabled:opacity-60"
+                        className="w-full py-3 rounded-xl font-bold text-sm text-on-accent transition-all disabled:opacity-60"
                         style={submitStyle}
                     >
                         {loading ? (
