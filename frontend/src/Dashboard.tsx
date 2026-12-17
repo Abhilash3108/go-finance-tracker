@@ -78,7 +78,7 @@ const STYLES = {
 
 export default function Dashboard({ user, onLogout }: Props) {
     const [activeTab, setActiveTab] = useState<TabName>('dashboard');
-    const { expenses, categories, availableYears, fetchData } = useExpenseData();
+    const { categories, availableMonths, availableYears, fetchData, fetchExpensePage } = useExpenseData();
     const { recurringItems, recurringSummary, fetchRecurring, fetchRecurringSummary } = useRecurringData();
     const {
         fetchCategoryPercent, fetchMonthlyTrend, fetchCategoryBreakdown,
@@ -121,12 +121,13 @@ export default function Dashboard({ user, onLogout }: Props) {
     }), []);
 
     const expenseViewerActions = useMemo<ExpenseViewerActions>(() => ({
+        fetchExpensePage,
         updateExpense: (id: number, payload: UpdateExpensePayload) =>
             safe(async () => (await apiFetch(`/api/expenses?id=${id}`, { method: 'PUT', body: JSON.stringify(payload) })).ok, false),
         deleteExpenses: async (ids: number[]) => {
             await safe(() => apiFetch(`/api/expenses/delete?${idParams(ids)}`, { method: 'DELETE' }), null);
         },
-    }), []);
+    }), [fetchExpensePage]);
 
     const recurringActions = useMemo<RecurringActions>(() => ({
         addRecurring: (payload: NewRecurringExpense) =>
@@ -219,7 +220,7 @@ export default function Dashboard({ user, onLogout }: Props) {
                 <div className="rounded-2xl p-4 sm:p-8" style={STYLES.panel}>
                     {activeTab === 'add'        && <AddExpense    categories={categories} actions={expenseActions}           onSaved={fetchData} />}
                     {activeTab === 'categories' && <Categories    categories={categories} actions={categoryActions}           onChanged={fetchData} />}
-                    {activeTab === 'viewer'     && <ExpenseViewer expenses={expenses}     categories={categories} actions={expenseViewerActions} onChanged={fetchData} />}
+                    {activeTab === 'viewer'     && <ExpenseViewer availableMonths={availableMonths} categories={categories} actions={expenseViewerActions} onChanged={fetchData} />}
                     {activeTab === 'dashboard'  && <DashboardView categories={categories} availableYears={availableYears} fetchCategoryPercent={fetchCategoryPercent} fetchMonthlyTrend={fetchMonthlyTrend}
                         refreshKey={overviewVersion}
                         renderTools={scope => (

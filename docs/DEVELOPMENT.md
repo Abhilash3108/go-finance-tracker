@@ -26,8 +26,8 @@ cd frontend && npm install && npm run dev   # proxies /api → localhost:8080
 
 ```
 backend/
-  main.go · handlers.go · auth.go · db.go · middleware.go · models.go
-  migrations/  001_init · 002_refresh_token · 003_recurring_expenses
+  main.go · server.go · handlers_*.go · auth.go · db.go · middleware.go · validation.go · models.go
+  migrations/  001_init · 002_refresh_token · 003_recurring_expenses · 004_spending_groups · 005_index_tuning
 
 frontend/src/
   App.tsx · AuthScreen.tsx · Dashboard.tsx · api.ts · types.ts
@@ -71,8 +71,10 @@ docker compose logs --tail 50 -f
 Views never import `apiFetch`. All fetch callbacks come from `useExpenseData` and are injected via props — easy to mock in tests.
 
 **`useExpenseData` exports**
-`expenses · categories · availableYears · recurringItems · recurringSummary`  
-`fetchData · fetchRecurring · fetchRecurringSummary · fetchCategoryPercent · fetchMonthlyTrend · fetchCategoryBreakdown · fetchExport`
+`categories · availableMonths · availableYears · recurringItems · recurringSummary`  
+`fetchData · fetchExpensePage · fetchRecurring · fetchRecurringSummary · fetchCategoryPercent · fetchMonthlyTrend · fetchCategoryBreakdown · fetchExport`
+
+**Expense list paging** — the expense list is never held in one big array. `ExpenseViewer` owns its filters and page number and calls `actions.fetchExpensePage` (50 rows per page, `EXPENSE_PAGE_SIZE` in `types.ts`); totals for the whole filter come from the `X-Total-*` response headers. `fetchData` now refreshes only categories and the month list.
 
 **SpendingView-specific patterns**
 - `actionsRef` — store the injected actions object in a ref so `doFetch` has an empty dep array without going stale.
@@ -83,8 +85,8 @@ Views never import `apiFetch`. All fetch callbacks come from `useExpenseData` an
 
 ## Adding a backend endpoint
 
-1. Write handler in `handlers.go` — call `userIDFromContext(r)`, respond with `jsonResponse`.
-2. Register route in `main.go` — `mux.Handle("/api/...", auth(myHandler))`.
+1. Write a `(s *Server)` handler in the matching `handlers_*.go` — call `userIDFromContext(r)`, query via `s.db` with the request context, respond with `jsonResponse` (use `serverError` for 500s).
+2. Register the route in `Server.routes()` (`server.go`) — `only(http.MethodGet, s.myHandler)` or `multi(...)`.
 3. Add response type to `types.ts`.
 4. Add `useCallback` in `useExpenseData.ts` and include it in the return value.
 5. Wire as prop in `Dashboard.tsx`.

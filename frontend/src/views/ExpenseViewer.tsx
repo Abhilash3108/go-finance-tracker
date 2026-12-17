@@ -1,11 +1,12 @@
-import { useState, useCallback, useMemo } from 'react';
-import type { Expense, Category, ExpenseViewerActions } from '../types';
+import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
+import type { Expense, ExpensePage, Category, ExpenseViewerActions } from '../types';
+import { EXPENSE_PAGE_SIZE } from '../types';
 import CategoryDropdown    from '../components/CategoryDropdown';
 import CategoryFilter      from '../components/CategoryFilter';
 import SelectAllCheckbox   from '../components/SelectAllCheckbox';
 
 interface Props {
-    expenses:   Expense[];
+    availableMonths: string[];   // 'YYYY-MM' months that have expenses, newest first
     categories: Category[];
     actions:    ExpenseViewerActions;
     onChanged:  () => void;
@@ -37,6 +38,7 @@ const STYLES = {
     cancelBtn:  { background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.1)' } as React.CSSProperties,
     editBtn:    { background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.3)', border: '1px solid rgba(255,255,255,0.08)' } as React.CSSProperties,
     emptyBox:   { background: 'rgba(255,255,255,0.02)', border: '1px dashed rgba(255,255,255,0.1)' } as React.CSSProperties,
+    pageBtn:    { background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.7)', border: '1px solid rgba(255,255,255,0.1)' } as React.CSSProperties,
     monthSelect: { background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.7)' } as React.CSSProperties,
 } as const;
 
@@ -152,18 +154,69 @@ function ExpenseEditRow({
 // ExpenseViewer — owns filtering, selection, and edit orchestration
 // ---------------------------------------------------------------------------
 
-export default function ExpenseViewer({ expenses, categories, actions, onChanged }: Props) {
+const EMPTY_PAGE: ExpensePage = { rows: [], total: 0, totalAmount: 0 };
+
+export default function ExpenseViewer({ availableMonths, categories, actions, onChanged }: Props) {
     const [monthFilter,    setMonthFilter]    = useState(() => {
         const d = new Date();
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     });
     const [categoryFilter, setCategoryFilter] = useState('all');
+    const [page,           setPage]           = useState(0);
+    const [data,           setData]           = useState<ExpensePage>(EMPTY_PAGE);
+    const [loading,        setLoading]        = useState(true);
+    const [loadFailed,     setLoadFailed]     = useState(false);
     const [selected,       setSelected]       = useState<Set<number>>(new Set());
     const [editingId,      setEditingId]      = useState<number | null>(null);
     const [editState,      setEditState]      = useState<EditState>({ amount: '', description: '', categoryId: 0 });
     const [editError,      setEditError]      = useState('');
     const [editLoading,    setEditLoading]    = useState(false);
     const [deleting,       setDeleting]       = useState(false);
+
+    const rows       = data.rows;
+    const pageCount  = Math.max(1, Math.ceil(data.total / EXPENSE_PAGE_SIZE));
+    const firstShown = data.total === 0 ? 0 : page * EXPENSE_PAGE_SIZE + 1;
+    const lastShown  = page * EXPENSE_PAGE_SIZE + rows.length;
+
+    // The category dropdown works by name; the API filters by id.
+    const categoryId = useMemo(
+        () => categoryFilter === 'all' ? null : categories.find(c => c.name === categoryFilter)?.id ?? null,
+        [categories, categoryFilter],
+    );
+
+    // Only the latest request may update the screen — a slow earlier response
+    // (previous filter or page) must never overwrite a newer one.
+    const latestRequest = useRef(0);
+
+    const load = useCallback(async () => {
+        const request = ++latestRequest.current;
+        setLoading(true);
+        const result = await actions.fetchExpensePage({ month: monthFilter, categoryId, page });
+        if (request !== latestRequest.current) return;
+        setLoading(false);
+        if (!result) { setLoadFailed(true); return; }
+        setLoadFailed(false);
+
+        // Deleting the last row of the last page leaves this page past the end:
+        // step back, which triggers a fresh load.
+        const lastPage = Math.max(0, Math.ceil(result.total / EXPENSE_PAGE_SIZE) - 1);
+        if (page > lastPage) { setPage(lastPage); return; }
+        setData(result);
+    }, [actions, monthFilter, categoryId, page]);
+
+    useEffect(() => { load(); }, [load]);
+
+    // Changing what is on screen drops the selection, so rows can never be
+    // deleted while they are out of sight.
+    const changeMonth = useCallback((value: string) => {
+        setMonthFilter(value); setPage(0); setSelected(new Set());
+    }, []);
+    const changeCategory = useCallback((value: string) => {
+        setCategoryFilter(value); setPage(0); setSelected(new Set());
+    }, []);
+    const goToPage = useCallback((next: number) => {
+        setPage(next); setSelected(new Set());
+    }, []);
 
     const toggle = useCallback((id: number) => {
         setSelected(prev => {
@@ -173,45 +226,26 @@ export default function ExpenseViewer({ expenses, categories, actions, onChanged
         });
     }, []);
 
-    // All three derived values share one memo — recomputed only when deps change
-    const { availableMonths, filtered, filteredTotal } = useMemo(() => {
-        const months = Array.from(new Set(
-            expenses.map(e => e.createdAt?.substring(0, 7)).filter((m): m is string => Boolean(m)),
-        )).sort().reverse();
-
-        const rows = expenses.filter(exp => {
-            const matchMonth    = monthFilter    === 'all' || exp.createdAt?.startsWith(monthFilter);
-            const matchCategory = categoryFilter === 'all' || exp.categoryName === categoryFilter;
-            return matchMonth && matchCategory;
-        });
-
-        const total = rows.reduce((sum, e) => sum + e.amount, 0);
-
-        return { availableMonths: months, filtered: rows, filteredTotal: total };
-    }, [expenses, monthFilter, categoryFilter]);
-
-    // Select only visible (filtered) rows; deselect clears everything
+    // Select every row on the current page; deselect clears everything
     const selectAll   = useCallback(() => {
         setSelected(prev => {
             const s = new Set(prev);
-            filtered.forEach(e => s.add(e.id));
+            rows.forEach(e => s.add(e.id));
             return s;
         });
-    }, [filtered]);
+    }, [rows]);
 
     const deselectAll = useCallback(() => setSelected(new Set()), []);
 
-    // Count how many filtered rows are currently selected (for tri-state header)
+    // Count how many rows on this page are currently selected (for tri-state header)
     const filteredSelectedCount = useMemo(
-        () => filtered.filter(e => selected.has(e.id)).length,
-        [filtered, selected],
+        () => rows.filter(e => selected.has(e.id)).length,
+        [rows, selected],
     );
 
     const handleDelete = async () => {
         setDeleting(true);
-        // Only delete rows that are visible under the current filters — rows
-        // selected earlier but now filtered out must not be deleted unseen.
-        const visibleIds = filtered.filter(e => selected.has(e.id)).map(e => e.id);
+        const visibleIds = rows.filter(e => selected.has(e.id)).map(e => e.id);
         if (visibleIds.length === 0) { setDeleting(false); return; }
         try {
             await actions.deleteExpenses(visibleIds);
@@ -220,6 +254,7 @@ export default function ExpenseViewer({ expenses, categories, actions, onChanged
         }
         setSelected(new Set());
         onChanged();
+        load();
     };
 
     const startEdit = useCallback((exp: Expense) => {
@@ -246,7 +281,7 @@ export default function ExpenseViewer({ expenses, categories, actions, onChanged
             categoryId:  editState.categoryId,
         });
         setEditLoading(false);
-        if (ok) { setEditingId(null); onChanged(); }
+        if (ok) { setEditingId(null); onChanged(); load(); }
         else    { setEditError('Update failed — please try again'); }
     };
 
@@ -265,7 +300,7 @@ export default function ExpenseViewer({ expenses, categories, actions, onChanged
                     {/* Month filter */}
                     <select
                         value={monthFilter}
-                        onChange={e => setMonthFilter(e.target.value)}
+                        onChange={e => changeMonth(e.target.value)}
                         className="rounded-xl px-4 py-2 text-sm font-semibold outline-none appearance-none cursor-pointer"
                         style={STYLES.monthSelect}
                     >
@@ -277,7 +312,7 @@ export default function ExpenseViewer({ expenses, categories, actions, onChanged
                     <CategoryFilter
                         categories={categories}
                         value={categoryFilter}
-                        onChange={setCategoryFilter}
+                        onChange={changeCategory}
                         allLabel="All Categories"
                         dark
                     />
@@ -299,32 +334,43 @@ export default function ExpenseViewer({ expenses, categories, actions, onChanged
             </div>
 
             {/* Summary strip */}
-            {filtered.length > 0 && (
+            {data.total > 0 && (
                 <div className="flex items-center justify-between rounded-xl px-5 py-3 mb-4" style={STYLES.summaryBar}>
                     <span className="text-xs font-semibold" style={STYLES.summaryLbl}>
-                        {filtered.length} {filtered.length === 1 ? 'expense' : 'expenses'}
+                        {data.total} {data.total === 1 ? 'expense' : 'expenses'}
                     </span>
                     <span className="text-sm font-black" style={STYLES.summaryAmt}>
-                        ₹{filteredTotal.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                        ₹{data.totalAmount.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </span>
                 </div>
             )}
 
             {/* Table / empty state */}
-            {filtered.length === 0 ? (
+            {loadFailed ? (
                 <div className="rounded-2xl p-12 text-center" style={STYLES.emptyBox}>
-                    <p className="text-3xl mb-2">💸</p>
-                    <p className="font-bold text-white">No expenses found</p>
-                    <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.3)' }}>Try adjusting the filters.</p>
+                    <p className="font-bold text-white">Couldn't load expenses</p>
+                    <button onClick={load} className="text-xs font-bold px-4 py-2 rounded-xl mt-3" style={STYLES.pageBtn}>
+                        Try again
+                    </button>
                 </div>
-            ) : (
-                <div className="overflow-x-auto rounded-xl" style={STYLES.tableWrap}>
+            ) : rows.length === 0 ? (
+                <div className="rounded-2xl p-12 text-center" style={STYLES.emptyBox}>
+                    {loading ? (
+                        <p className="text-sm" style={{ color: 'rgba(255,255,255,0.4)' }}>Loading…</p>
+                    ) : (<>
+                        <p className="text-3xl mb-2">💸</p>
+                        <p className="font-bold text-white">No expenses found</p>
+                        <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.3)' }}>Try adjusting the filters.</p>
+                    </>)}
+                </div>
+            ) : (<>
+                <div className="overflow-x-auto rounded-xl" style={loading ? { ...STYLES.tableWrap, opacity: 0.6 } : STYLES.tableWrap}>
                     <table className="w-full text-sm">
                         <thead>
                             <tr style={STYLES.thead}>
                                 <th className="px-4 py-3 text-left w-8">
                                     <SelectAllCheckbox
-                                        totalCount={filtered.length}
+                                        totalCount={rows.length}
                                         selectedCount={filteredSelectedCount}
                                         onSelectAll={selectAll}
                                         onDeselectAll={deselectAll}
@@ -337,7 +383,7 @@ export default function ExpenseViewer({ expenses, categories, actions, onChanged
                                     <CategoryFilter
                                         categories={categories}
                                         value={categoryFilter}
-                                        onChange={setCategoryFilter}
+                                        onChange={changeCategory}
                                         allLabel="Category"
                                         dark compact
                                     />
@@ -347,7 +393,7 @@ export default function ExpenseViewer({ expenses, categories, actions, onChanged
                             </tr>
                         </thead>
                         <tbody>
-                            {filtered.map((exp, idx) => (
+                            {rows.map((exp, idx) => (
                                 <tr key={exp.id} style={getRowStyle(selected, exp.id, idx)}>
 
                                     {/* Checkbox */}
@@ -407,7 +453,37 @@ export default function ExpenseViewer({ expenses, categories, actions, onChanged
                         </tbody>
                     </table>
                 </div>
-            )}
+
+                {/* Pager */}
+                {pageCount > 1 && (
+                    <div className="flex items-center justify-between mt-4">
+                        <span className="text-xs font-semibold" style={STYLES.summaryLbl}>
+                            {firstShown}–{lastShown} of {data.total}
+                        </span>
+                        <div className="flex items-center gap-2">
+                            <button
+                                onClick={() => goToPage(page - 1)}
+                                disabled={page === 0 || loading || editingId !== null || deleting}
+                                className="text-xs font-bold px-3 py-1.5 rounded-lg disabled:opacity-40"
+                                style={STYLES.pageBtn}
+                            >
+                                ← Prev
+                            </button>
+                            <span className="text-xs font-semibold" style={STYLES.summaryLbl}>
+                                Page {page + 1} of {pageCount}
+                            </span>
+                            <button
+                                onClick={() => goToPage(page + 1)}
+                                disabled={page >= pageCount - 1 || loading || editingId !== null || deleting}
+                                className="text-xs font-bold px-3 py-1.5 rounded-lg disabled:opacity-40"
+                                style={STYLES.pageBtn}
+                            >
+                                Next →
+                            </button>
+                        </div>
+                    </div>
+                )}
+            </>)}
         </div>
     );
 }

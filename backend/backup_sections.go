@@ -3,9 +3,12 @@ package main
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
 	"strings"
 	"time"
+
+	"github.com/lib/pq"
 )
 
 // The three kinds of record in a backup (besides categories). Each implements
@@ -16,13 +19,6 @@ import (
 // ---------------------------------------------------------------------------
 
 type expenseSection struct{}
-
-type pendingExpense struct {
-	amount float64
-	desc   string
-	catID  int
-	date   string
-}
 
 func (expenseSection) size(f *backupFile) (int, int) { return len(f.Expenses), maxBackupExpenses }
 
@@ -76,61 +72,20 @@ func (expenseSection) validate(f *backupFile, known map[string]bool, p *problemL
 }
 
 func (expenseSection) restore(ctx context.Context, tx *sql.Tx, userID int, f *backupFile, catIDs map[string]int, sum *backupSummary) error {
-	dups := newDupTracker()
-	if err := eachRow(ctx, tx,
-		`SELECT category_id, amount, COALESCE(description, ''), to_char(created_at, 'YYYY-MM-DD')
-		   FROM expenses WHERE user_id = $1`,
-		[]interface{}{userID},
-		func(rows *sql.Rows) error {
-			var catID int
-			var amt float64
-			var desc, date string
-			if err := rows.Scan(&catID, &amt, &desc, &date); err != nil {
-				return err
-			}
-			dups.addExisting(fmt.Sprintf("%d|%.2f|%s|%s", catID, amt, desc, date))
-			return nil
-		}); err != nil {
+	candidates := make([]pendingExpense, len(f.Expenses))
+	for i, e := range f.Expenses {
+		candidates[i] = pendingExpense{amount: e.Amount, desc: e.Description, catID: catIDs[e.Category], date: e.Date}
+	}
+	imported, skipped, err := storeNewExpenses(ctx, tx, userID, candidates)
+	switch {
+	case errors.Is(err, errReadExisting):
 		return fmt.Errorf("Failed to read existing expenses")
+	case err != nil:
+		return fmt.Errorf("Failed to save expenses")
 	}
-
-	var pending []pendingExpense
-	for _, e := range f.Expenses {
-		catID := catIDs[e.Category]
-		if dups.isDuplicate(fmt.Sprintf("%d|%.2f|%s|%s", catID, e.Amount, e.Description, e.Date)) {
-			sum.ExpensesSkipped++
-			continue
-		}
-		pending = append(pending, pendingExpense{e.Amount, e.Description, catID, e.Date})
-	}
-	for start := 0; start < len(pending); start += backupBatchRows {
-		end := start + backupBatchRows
-		if end > len(pending) {
-			end = len(pending)
-		}
-		if err := insertExpenseBatch(ctx, tx, userID, pending[start:end]); err != nil {
-			return fmt.Errorf("Failed to save expenses")
-		}
-	}
-	sum.ExpensesImported = len(pending)
+	sum.ExpensesImported = imported
+	sum.ExpensesSkipped = skipped
 	return nil
-}
-
-// insertExpenseBatch inserts rows with one multi-row statement.
-func insertExpenseBatch(ctx context.Context, tx *sql.Tx, userID int, rows []pendingExpense) error {
-	args := make([]interface{}, 0, len(rows)*5)
-	var sb strings.Builder
-	sb.WriteString("INSERT INTO expenses (amount, description, category_id, user_id, created_at) VALUES ")
-	for i, r := range rows {
-		if i > 0 {
-			sb.WriteString(",")
-		}
-		n := i * 5
-		fmt.Fprintf(&sb, "($%d,$%d,$%d,$%d,$%d::date)", n+1, n+2, n+3, n+4, n+5)
-		args = append(args, r.amount, r.desc, r.catID, userID, r.date)
-	}
-	_, err := tx.ExecContext(ctx, sb.String(), args...)
-	return err
 }
 
 // ---------------------------------------------------------------------------
@@ -201,19 +156,34 @@ func (recurringSection) restore(ctx context.Context, tx *sql.Tx, userID int, f *
 		return fmt.Errorf("Failed to read existing recurring expenses")
 	}
 
+	// Collect the new templates, then write them with one multi-row statement
+	// (at most maxBackupRecurring rows, so well inside the parameter limit).
+	var (
+		sb   strings.Builder
+		args []interface{}
+	)
 	for _, rc := range f.Recurring {
 		catID := catIDs[rc.Category]
 		if dups.isDuplicate(fmt.Sprintf("%d|%.2f|%s", catID, rc.Amount, rc.Description)) {
 			sum.RecurringSkipped++
 			continue
 		}
-		if _, err := tx.ExecContext(ctx,
-			`INSERT INTO recurring_expenses (amount, description, category_id, user_id) VALUES ($1, $2, $3, $4)`,
-			rc.Amount, rc.Description, catID, userID,
-		); err != nil {
-			return fmt.Errorf("Failed to save recurring expenses")
+		if len(args) > 0 {
+			sb.WriteString(",")
 		}
+		n := len(args)
+		fmt.Fprintf(&sb, "($%d,$%d,$%d,$%d)", n+1, n+2, n+3, n+4)
+		args = append(args, rc.Amount, rc.Description, catID, userID)
 		sum.RecurringImported++
+	}
+	if len(args) == 0 {
+		return nil
+	}
+	if _, err := tx.ExecContext(ctx,
+		"INSERT INTO recurring_expenses (amount, description, category_id, user_id) VALUES "+sb.String(),
+		args...,
+	); err != nil {
+		return fmt.Errorf("Failed to save recurring expenses")
 	}
 	return nil
 }
@@ -240,13 +210,13 @@ func (groupSection) export(ctx context.Context, q rowQueryer, userID int, catNam
 		[]interface{}{userID},
 		func(rows *sql.Rows) error {
 			var g backupGroup
-			var ids []int
-			if err := rows.Scan(&g.Name, intArrayScanner{&ids}); err != nil {
+			var ids pq.Int64Array
+			if err := rows.Scan(&g.Name, &ids); err != nil {
 				return err
 			}
 			g.Categories = []string{}
 			for _, id := range ids {
-				if name, ok := catNames[id]; ok {
+				if name, ok := catNames[int(id)]; ok {
 					g.Categories = append(g.Categories, name)
 				}
 			}
@@ -307,7 +277,7 @@ func (groupSection) restore(ctx context.Context, tx *sql.Tx, userID int, f *back
 		}
 		if _, err := tx.ExecContext(ctx,
 			`INSERT INTO spending_groups (user_id, name, category_ids) VALUES ($1, $2, $3)`,
-			userID, g.Name, intArrayValue(ids),
+			userID, g.Name, toInt64Array(ids),
 		); err != nil {
 			return fmt.Errorf("Failed to save spending groups")
 		}

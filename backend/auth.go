@@ -1,13 +1,16 @@
 package main
 
 import (
+	"context"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/http"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
@@ -65,11 +68,7 @@ func clearRefreshCookie(w http.ResponseWriter) {
 // Auth Handlers
 // ---------------------------------------------------------------------------
 
-func handleRegister(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
-		return
-	}
+func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 
 	var req struct {
@@ -93,22 +92,22 @@ func handleRegister(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var user User
-	err = db.QueryRow(
+	err = s.db.QueryRowContext(r.Context(),
 		"INSERT INTO users (email, password_hash) VALUES ($1, $2) RETURNING id, email",
 		req.Email, string(hash),
 	).Scan(&user.ID, &user.Email)
 	if err != nil {
-		if strings.Contains(err.Error(), "unique") || strings.Contains(err.Error(), "duplicate") {
+		if isUniqueViolation(err) {
 			http.Error(w, "Email already registered", http.StatusConflict)
 			return
 		}
-		http.Error(w, "Failed to create user", http.StatusInternalServerError)
+		serverError(w, r, "Failed to create user", err)
 		return
 	}
 
-	accessToken, refreshToken, exp, err := issueTokenPair(user.ID, user.Email)
+	accessToken, refreshToken, exp, err := s.issueTokenPair(r.Context(), user.ID, user.Email)
 	if err != nil {
-		http.Error(w, "Failed to generate tokens", http.StatusInternalServerError)
+		serverError(w, r, "Failed to generate tokens", err)
 		return
 	}
 	setRefreshCookie(w, refreshToken, exp)
@@ -118,11 +117,7 @@ func handleRegister(w http.ResponseWriter, r *http.Request) {
 	}, http.StatusCreated)
 }
 
-func handleLogin(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
-		return
-	}
+func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 
 	var req struct {
@@ -137,12 +132,14 @@ func handleLogin(w http.ResponseWriter, r *http.Request) {
 
 	var user User
 	var hash string
-	err := db.QueryRow(
+	err := s.db.QueryRowContext(r.Context(),
 		"SELECT id, email, password_hash FROM users WHERE email = $1",
 		req.Email,
 	).Scan(&user.ID, &user.Email, &hash)
 	if err != nil {
-		// Consistent error — don't reveal whether the email exists.
+		// Consistent error — don't reveal whether the email exists. Spend the
+		// same bcrypt time as a real check so response timing doesn't either.
+		_ = bcrypt.CompareHashAndPassword(dummyPasswordHash(), []byte(req.Password))
 		http.Error(w, "Invalid email or password", http.StatusUnauthorized)
 		return
 	}
@@ -151,9 +148,9 @@ func handleLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	accessToken, refreshToken, exp, err := issueTokenPair(user.ID, user.Email)
+	accessToken, refreshToken, exp, err := s.issueTokenPair(r.Context(), user.ID, user.Email)
 	if err != nil {
-		http.Error(w, "Failed to generate tokens", http.StatusInternalServerError)
+		serverError(w, r, "Failed to generate tokens", err)
 		return
 	}
 	setRefreshCookie(w, refreshToken, exp)
@@ -168,11 +165,7 @@ func handleLogin(w http.ResponseWriter, r *http.Request) {
 // The old refresh token is immediately invalidated — replaying it returns 401.
 // The refresh token is read from the HttpOnly __Host-refresh cookie (never from
 // the request body) so it is never accessible to JavaScript on the client.
-func handleRefresh(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
-		return
-	}
+func (s *Server) handleRefresh(w http.ResponseWriter, r *http.Request) {
 
 	// Read token from HttpOnly cookie — not from the request body.
 	cookie, err := r.Cookie(refreshCookieName)
@@ -183,7 +176,7 @@ func handleRefresh(w http.ResponseWriter, r *http.Request) {
 	refreshTokenStr := cookie.Value
 
 	// 1. Verify JWT signature and type claim.
-	userID, email, err := parseRefreshToken(refreshTokenStr)
+	userID, email, err := s.parseRefreshToken(refreshTokenStr)
 	if err != nil {
 		http.Error(w, "Invalid or expired refresh token", http.StatusUnauthorized)
 		return
@@ -192,8 +185,8 @@ func handleRefresh(w http.ResponseWriter, r *http.Request) {
 	// 2. Verify hash matches what is stored in the DB (revocation check).
 	incoming := hashToken(refreshTokenStr)
 	var storedHash sql.NullString
-	var storedExp  sql.NullTime
-	err = db.QueryRow(
+	var storedExp sql.NullTime
+	err = s.db.QueryRowContext(r.Context(),
 		"SELECT refresh_token_hash, refresh_token_exp FROM users WHERE id = $1",
 		userID,
 	).Scan(&storedHash, &storedExp)
@@ -206,10 +199,26 @@ func handleRefresh(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// 3. Issue new pair, rotate the stored hash, set new cookie.
-	accessToken, newRefreshToken, exp, err := issueTokenPair(userID, email)
+	// 3. Issue new pair and rotate the stored hash. The UPDATE only succeeds if
+	// the stored hash is still the one we just verified, so when two requests
+	// present the same token at once exactly one wins; the loser is rejected
+	// exactly like a replayed token.
+	accessToken, newRefreshToken, exp, err := s.signTokenPair(userID, email)
 	if err != nil {
-		http.Error(w, "Failed to generate tokens", http.StatusInternalServerError)
+		serverError(w, r, "Failed to generate tokens", err)
+		return
+	}
+	res, err := s.db.ExecContext(r.Context(),
+		`UPDATE users SET refresh_token_hash = $1, refresh_token_exp = $2
+		  WHERE id = $3 AND refresh_token_hash = $4`,
+		hashToken(newRefreshToken), exp, userID, incoming,
+	)
+	if err != nil {
+		serverError(w, r, "Failed to generate tokens", err)
+		return
+	}
+	if n, _ := res.RowsAffected(); n != 1 {
+		http.Error(w, "Refresh token has been revoked", http.StatusUnauthorized)
 		return
 	}
 	setRefreshCookie(w, newRefreshToken, exp)
@@ -220,19 +229,19 @@ func handleRefresh(w http.ResponseWriter, r *http.Request) {
 
 // handleLogout clears the stored refresh token hash so the token is immediately
 // revoked server-side even before its JWT expiry, and expires the HttpOnly cookie.
-func handleLogout(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
-		return
-	}
+func (s *Server) handleLogout(w http.ResponseWriter, r *http.Request) {
 
 	// Best-effort server-side revocation from the HttpOnly cookie.
 	if cookie, err := r.Cookie(refreshCookieName); err == nil && cookie.Value != "" {
-		if userID, _, err := parseRefreshToken(cookie.Value); err == nil {
-			db.Exec( //nolint:errcheck
+		if userID, _, err := s.parseRefreshToken(cookie.Value); err == nil {
+			// Detached from the request: revocation must finish even if the
+			// client disconnects right after sending logout.
+			if _, err := s.db.ExecContext(context.WithoutCancel(r.Context()),
 				"UPDATE users SET refresh_token_hash = NULL, refresh_token_exp = NULL WHERE id = $1",
 				userID,
-			)
+			); err != nil {
+				log.Printf("logout: failed to revoke refresh token for user %d: %v", userID, err)
+			}
 		}
 	}
 
@@ -252,10 +261,9 @@ func hashToken(token string) string {
 	return hex.EncodeToString(h[:])
 }
 
-// issueTokenPair generates a new access + refresh JWT pair, stores the
-// refresh token hash in the DB, and returns both tokens plus the refresh expiry
-// time (so the caller can set the cookie's Expires attribute).
-func issueTokenPair(userID int, email string) (accessToken, refreshToken string, exp time.Time, err error) {
+// signTokenPair generates a new access + refresh JWT pair without touching the
+// database. It returns the refresh expiry so the caller can set the cookie.
+func (s *Server) signTokenPair(userID int, email string) (accessToken, refreshToken string, exp time.Time, err error) {
 	now := time.Now()
 
 	// Access token — short-lived, carries user ID and email so the client
@@ -268,7 +276,7 @@ func issueTokenPair(userID int, email string) (accessToken, refreshToken string,
 		"exp":   now.Add(accessTokenTTL).Unix(),
 	}
 	at := jwt.NewWithClaims(jwt.SigningMethodHS256, accessClaims)
-	accessToken, err = at.SignedString(jwtSecret)
+	accessToken, err = at.SignedString(s.jwtSecret)
 	if err != nil {
 		return
 	}
@@ -283,23 +291,35 @@ func issueTokenPair(userID int, email string) (accessToken, refreshToken string,
 		"exp":   exp.Unix(),
 	}
 	rt := jwt.NewWithClaims(jwt.SigningMethodHS256, refreshClaims)
-	refreshToken, err = rt.SignedString(jwtSecret)
+	refreshToken, err = rt.SignedString(s.jwtSecret)
+	return
+}
+
+// issueTokenPair signs a new pair for login/register and stores the refresh
+// token hash (the revocation record), replacing any previous session.
+func (s *Server) issueTokenPair(ctx context.Context, userID int, email string) (accessToken, refreshToken string, exp time.Time, err error) {
+	accessToken, refreshToken, exp, err = s.signTokenPair(userID, email)
 	if err != nil {
 		return
 	}
-
-	// Persist the hash — this is the revocation record.
-	_, err = db.Exec(
+	_, err = s.db.ExecContext(ctx,
 		"UPDATE users SET refresh_token_hash = $1, refresh_token_exp = $2 WHERE id = $3",
 		hashToken(refreshToken), exp, userID,
 	)
 	return
 }
 
+// dummyPasswordHash is a throwaway bcrypt hash compared against when a login
+// names an unknown email, so that path costs the same as a wrong password.
+var dummyPasswordHash = sync.OnceValue(func() []byte {
+	h, _ := bcrypt.GenerateFromPassword([]byte("timing-equaliser"), bcrypt.DefaultCost)
+	return h
+})
+
 // parseAccessToken validates a token and returns the user ID.
 // Rejects tokens whose "type" claim is not "access".
-func parseAccessToken(tokenStr string) (int, error) {
-	token, err := jwt.Parse(tokenStr, keyFunc)
+func (s *Server) parseAccessToken(tokenStr string) (int, error) {
+	token, err := jwt.Parse(tokenStr, s.keyFunc)
 	if err != nil || !token.Valid {
 		return 0, fmt.Errorf("invalid token")
 	}
@@ -316,8 +336,8 @@ func parseAccessToken(tokenStr string) (int, error) {
 
 // parseRefreshToken validates a refresh token and returns the user ID and email.
 // Rejects tokens whose "type" claim is not "refresh".
-func parseRefreshToken(tokenStr string) (int, string, error) {
-	token, err := jwt.Parse(tokenStr, keyFunc)
+func (s *Server) parseRefreshToken(tokenStr string) (int, string, error) {
+	token, err := jwt.Parse(tokenStr, s.keyFunc)
 	if err != nil || !token.Valid {
 		return 0, "", fmt.Errorf("invalid token")
 	}

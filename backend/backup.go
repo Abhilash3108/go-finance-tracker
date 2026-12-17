@@ -91,11 +91,7 @@ var backupSections = []backupSection{expenseSection{}, recurringSection{}, group
 // ---------------------------------------------------------------------------
 
 // exportBackup handles GET /api/backup/export.
-func exportBackup(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
-		return
-	}
+func (s *Server) exportBackup(w http.ResponseWriter, r *http.Request) {
 	userID := userIDFromContext(r)
 	ctx := r.Context()
 
@@ -107,16 +103,16 @@ func exportBackup(w http.ResponseWriter, r *http.Request) {
 		Recurring:      []backupRecurring{},
 		SpendingGroups: []backupGroup{},
 	}
-	catNames, err := exportCategories(ctx, userID, &out)
+	catNames, err := exportCategories(ctx, s.db, userID, &out)
 	if err == nil {
 		for _, sec := range backupSections {
-			if err = sec.export(ctx, db, userID, catNames, &out); err != nil {
+			if err = sec.export(ctx, s.db, userID, catNames, &out); err != nil {
 				break
 			}
 		}
 	}
 	if err != nil {
-		http.Error(w, "Failed to export data", http.StatusInternalServerError)
+		serverError(w, r, "Failed to export data", err)
 		return
 	}
 
@@ -129,9 +125,9 @@ func exportBackup(w http.ResponseWriter, r *http.Request) {
 }
 
 // exportCategories fills out.Categories and returns the id → name lookup.
-func exportCategories(ctx context.Context, userID int, out *backupFile) (map[int]string, error) {
+func exportCategories(ctx context.Context, q rowQueryer, userID int, out *backupFile) (map[int]string, error) {
 	catNames := make(map[int]string)
-	err := eachRow(ctx, db, `SELECT id, name FROM categories WHERE user_id = $1 ORDER BY name`,
+	err := eachRow(ctx, q, `SELECT id, name FROM categories WHERE user_id = $1 ORDER BY name`,
 		[]interface{}{userID},
 		func(rows *sql.Rows) error {
 			var id int
@@ -229,11 +225,7 @@ func restoreBackup(ctx context.Context, tx *sql.Tx, userID int, f *backupFile) (
 
 // importBackup handles POST /api/backup/import. Either everything is imported
 // or nothing is (single transaction).
-func importBackup(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
-		return
-	}
+func (s *Server) importBackup(w http.ResponseWriter, r *http.Request) {
 	// Server-wide WriteTimeout is 30s; allow this one handler more headroom.
 	_ = http.NewResponseController(w).SetWriteDeadline(time.Now().Add(60 * time.Second))
 	userID := userIDFromContext(r)
@@ -247,7 +239,7 @@ func importBackup(w http.ResponseWriter, r *http.Request) {
 	}
 
 	account := make(map[string]bool)
-	if err := eachRow(ctx, db, `SELECT name FROM categories WHERE user_id = $1`, []interface{}{userID},
+	if err := eachRow(ctx, s.db, `SELECT name FROM categories WHERE user_id = $1`, []interface{}{userID},
 		func(rows *sql.Rows) error {
 			var name string
 			if err := rows.Scan(&name); err != nil {
@@ -256,7 +248,7 @@ func importBackup(w http.ResponseWriter, r *http.Request) {
 			account[name] = true
 			return nil
 		}); err != nil {
-		http.Error(w, "Failed to read existing categories", http.StatusInternalServerError)
+		serverError(w, r, "Failed to read existing categories", err)
 		return
 	}
 
@@ -273,9 +265,9 @@ func importBackup(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	tx, err := db.BeginTx(ctx, nil)
+	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
-		http.Error(w, "Failed to start import", http.StatusInternalServerError)
+		serverError(w, r, "Failed to start import", err)
 		return
 	}
 	defer tx.Rollback()
@@ -286,7 +278,7 @@ func importBackup(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := tx.Commit(); err != nil {
-		http.Error(w, "Failed to commit import", http.StatusInternalServerError)
+		serverError(w, r, "Failed to commit import", err)
 		return
 	}
 	jsonResponse(w, summary, http.StatusOK)

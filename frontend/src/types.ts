@@ -59,6 +59,7 @@ export interface NewExpense {
     amount: number;
     description: string;
     categoryId: number;
+    date?: string;   // 'YYYY-MM-DD'; omitted = today (server time)
 }
 
 /** Actions available to the AddExpense view. */
@@ -79,10 +80,28 @@ export interface UpdateExpensePayload {
     categoryId: number;
 }
 
+/** Rows per page in the expense list. */
+export const EXPENSE_PAGE_SIZE = 50;
+
+/** Which page of expenses to load. */
+export interface ExpenseQuery {
+    month:      string;         // 'all' or 'YYYY-MM'
+    categoryId: number | null;  // null = every category
+    page:       number;         // 0-based
+}
+
+/** One page of expenses plus the size of the whole filtered set. */
+export interface ExpensePage {
+    rows:        Expense[];
+    total:       number;  // expenses matching the filters, across all pages
+    totalAmount: number;  // their summed amount
+}
+
 /** Actions available to the ExpenseViewer view. */
 export interface ExpenseViewerActions {
-    updateExpense:  (id: number, payload: UpdateExpensePayload) => Promise<boolean>;
-    deleteExpenses: (ids: number[]) => Promise<void>;
+    fetchExpensePage: (query: ExpenseQuery) => Promise<ExpensePage | null>;
+    updateExpense:    (id: number, payload: UpdateExpensePayload) => Promise<boolean>;
+    deleteExpenses:   (ids: number[]) => Promise<void>;
 }
 
 export interface RecurringSummary {

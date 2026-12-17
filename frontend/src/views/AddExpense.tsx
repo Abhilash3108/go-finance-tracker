@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import type { Category, ExpenseActions } from '../types';
 import CategoryDropdown from '../components/CategoryDropdown';
+import { todayLocal } from '../utils/date';
 
 interface Props {
     categories: Category[];
@@ -30,6 +31,12 @@ const STYLES = {
     input: {
         background: 'rgba(255,255,255,0.06)',
         border: '1px solid rgba(255,255,255,0.1)',
+    } as React.CSSProperties,
+    // colorScheme dark keeps the browser's calendar popup readable on the dark theme.
+    dateInput: {
+        background: 'rgba(255,255,255,0.06)',
+        border: '1px solid rgba(255,255,255,0.1)',
+        colorScheme: 'dark',
     } as React.CSSProperties,
     inputFocus: { border: '1px solid rgba(99,102,241,0.7)' } as React.CSSProperties,
     inputBlur:  { border: '1px solid rgba(255,255,255,0.1)' } as React.CSSProperties,
@@ -75,6 +82,7 @@ export default function AddExpense({ categories, actions, onSaved }: Props) {
             amount:      parseFloat(data.get('amount') as string),
             description: (data.get('description') as string).trim() || '',
             categoryId:  selectedCategoryId,
+            date:        data.get('date') as string,
         });
         setSaving(false);
         if (ok) {
@@ -147,6 +155,25 @@ export default function AddExpense({ categories, actions, onSaved }: Props) {
                         onChange={setSelectedCategoryId}
                         required
                         dark
+                    />
+                </div>
+
+                {/* Date — defaults to today; reset() restores it after saving */}
+                <div>
+                    <label className="block text-xs font-semibold uppercase tracking-widest mb-2" style={STYLES.label}>
+                        Date
+                    </label>
+                    <input
+                        name="date"
+                        type="date"
+                        defaultValue={todayLocal()}
+                        min="1900-01-01"
+                        max="2100-12-31"
+                        className="w-full rounded-xl px-4 py-3 text-sm text-white outline-none"
+                        style={STYLES.dateInput}
+                        onFocus={e => Object.assign(e.currentTarget.style, STYLES.inputFocus)}
+                        onBlur={e  => Object.assign(e.currentTarget.style, STYLES.inputBlur)}
+                        required
                     />
                 </div>
 

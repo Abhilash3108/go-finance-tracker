@@ -1,9 +1,6 @@
 package main
 
-import (
-	"database/sql"
-	"time"
-)
+import "time"
 
 // ---------------------------------------------------------------------------
 // Domain Models
@@ -99,14 +96,4 @@ const contextUserID contextKey = "userID"
 const (
 	accessTokenTTL  = 15 * time.Minute
 	refreshTokenTTL = 7 * 24 * time.Hour
-)
-
-// ---------------------------------------------------------------------------
-// Global State
-// ---------------------------------------------------------------------------
-
-var (
-	db            *sql.DB
-	jwtSecret     []byte
-	allowedOrigin string
 )

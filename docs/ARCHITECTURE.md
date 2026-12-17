@@ -30,7 +30,7 @@
 **Cookie attributes:** `HttpOnly; Secure; SameSite=Lax; Path=/`  
 `Lax` (not `Strict`) so the cookie is sent when the user reopens the app from a bookmark or new tab.
 
-**Rate limiting:** `POST /api/auth/login` and `/register` — 10 attempts / IP / 5 min → `429`. Counter is in-memory, cleaned every 10 min.
+**Rate limiting:** `POST /api/auth/login` and `/register` — 10 attempts / IP / 5 min → `429`. Counter is in-memory, cleaned every 10 min, capped at 100k tracked IPs. Set `TRUSTED_PROXY_HOPS` to the number of reverse proxies in front of the backend so the client IP is taken from the right place in `X-Forwarded-For` (`0` = ignore the header). When unset, the left-most entry is trusted, which a client can spoof if it can reach the backend directly.
 
 ---
 
@@ -40,10 +40,10 @@
 
 | Principle | How |
 |-----------|-----|
-| Single Responsibility | `main.go` = routes only · `handlers.go` = business logic · `auth.go` = auth only · `middleware.go` = cross-cutting concerns · `models.go` = types + constants |
-| Open/Closed | New endpoint = new handler function + one `mux.Handle` line — no existing handlers change |
+| Single Responsibility | `main.go` = config + startup · `server.go` = `Server` + routes · `handlers_*.go` = one file per resource · `auth.go` = auth only · `middleware.go` = rate limiter, CORS, JWT · `validation.go` = shared validation + filters · `models.go` = types + constants |
+| Open/Closed | New endpoint = new handler method + one route line in `Server.routes()` — no existing handlers change; new backup record kinds = one more `backupSection` |
 | Interface Segregation | `authMiddleware` exposes only `userID` to handlers via context; handlers never touch the raw JWT or cookie |
-| Dependency Inversion | Handlers receive `*sql.DB` via a package-level variable set in `db.go`; the DB abstraction (`sql.DB`) is the standard library interface, not a concrete driver |
+| Dependency Inversion | Handlers are methods on `Server`, which holds the `database` interface (satisfied by `*sql.DB`), the JWT secret and CORS origin — injected in `main.go`, no package-level state |
 
 ### Frontend
 
@@ -62,13 +62,17 @@
 
 ```
 backend/
-  main.go        — routes
-  handlers.go    — categories, expenses, reports, recurring, spending
-  auth.go        — register / login / refresh / logout + cookie helpers
-  db.go          — connection pool + migration runner
-  middleware.go  — CORS · JWT auth · rate limiter
-  models.go      — domain structs + token TTL constants
-  migrations/    — 001_init · 002_refresh_token · 003_recurring_expenses · 004_spending_groups
+  main.go                      — config, wiring, graceful shutdown
+  server.go                    — Server (injected deps), routes, HTTP helpers
+  auth.go                      — register / login / refresh / logout + cookie helpers
+  db.go                        — connection pool, migration runner, Postgres error helpers
+  middleware.go                — CORS · JWT auth · rate limiter
+  validation.go                — shared validation, id parsing, year/month + date filters
+  handlers_categories.go · handlers_expenses.go · handlers_reports.go
+  handlers_recurring.go · handlers_spending_groups.go · handlers_csv.go
+  backup.go · backup_sections.go · importutil.go — JSON backup + shared import helpers
+  models.go                    — domain structs + token TTL constants
+  migrations/                  — 001_init … 004_spending_groups · 005_index_tuning
 
 frontend/src/
   App.tsx              — session restore, auth gate
@@ -77,7 +81,7 @@ frontend/src/
   api.ts               — apiFetch, token storage, proactive refresh
   types.ts             — interfaces, action contracts, TABS
   hooks/
-    useExpenseData.ts  — all read fetches: expenses, categories,
+    useExpenseData.ts  — all read fetches: expense pages, categories,
                          recurringItems, recurringSummary,
                          fetchCategoryBreakdown, fetchGroups,
                          saveGroup, deleteGroup, fetchExport, …
@@ -119,8 +123,9 @@ frontend/src/
 
 | Method | Path | Notes |
 |--------|------|-------|
-| GET | `/api/expenses` | `?year=&month=` optional |
-| POST | `/api/expenses` | `{ amount, description, categoryId }` |
+| GET | `/api/expenses` | One page, newest first. `?limit=1..500` (default 50) `&offset=N`, plus optional `?year=&month=&categoryId=` filters (invalid values → `400`). Body is the page array; `X-Total-Count` and `X-Total-Amount` headers give the size and sum of the whole filtered set |
+| GET | `/api/expenses/periods` | `["2024-03", "2024-02", …]` — months that have expenses, newest first (feeds the month/year pickers) |
+| POST | `/api/expenses` | `{ amount, description, categoryId, date? }` — `date` is `YYYY-MM-DD` (years 1900–2100); omitted = now |
 | PUT | `/api/expenses?id=N` | same body |
 | DELETE | `/api/expenses/delete?id=1&id=2` | |
 | GET | `/api/expenses/category-percentage` | `?year=&month=` optional |
@@ -157,7 +162,7 @@ SUM(SUM(e.amount)) OVER (PARTITION BY c.id) AS all_time_total
 | POST | `/api/spending-groups` | `{ name, categoryIds }` → `201 { id, name, categoryIds }` |
 | DELETE | `/api/spending-groups/delete?id=N` | `204` |
 
-Groups are stored in DB per user — available on every device after login. `categoryIds` is a PostgreSQL `integer[]` column, encoded/decoded without extra dependencies via `intArrayValue` / `intArrayScanner` helpers in `handlers.go`.
+Groups are stored in DB per user — available on every device after login. `categoryIds` is a PostgreSQL `integer[]` column, read and written with `pq.Int64Array` (`toInt64Array` / `fromInt64Array` in `validation.go`).
 
 ---
 
