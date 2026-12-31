@@ -4,6 +4,7 @@ import { EXPENSE_PAGE_SIZE } from '../types';
 import CategoryDropdown    from '../components/CategoryDropdown';
 import CategoryFilter      from '../components/CategoryFilter';
 import SelectAllCheckbox   from '../components/SelectAllCheckbox';
+import { MIN_DATE, MAX_DATE } from '../utils/date';
 
 interface Props {
     availableMonths: string[];   // 'YYYY-MM' months that have expenses, newest first
@@ -16,6 +17,7 @@ interface EditState {
     amount:      string;
     description: string;
     categoryId:  number;
+    date:        string;   // 'YYYY-MM-DD'
 }
 
 // ---------------------------------------------------------------------------
@@ -34,6 +36,8 @@ const STYLES = {
     tdDate:     { color: 'var(--text-muted)' } as React.CSSProperties,
     categoryTag: { background: 'rgba(99,102,241,0.18)', color: 'rgb(var(--accent-rgb))', border: '1px solid rgba(99,102,241,0.25)' } as React.CSSProperties,
     editInput:  { background: 'rgb(var(--fg) / 0.08)', border: '1px solid rgba(99,102,241,0.5)' } as React.CSSProperties,
+    // colorScheme keeps the browser's calendar popup readable on either theme.
+    editDate:   { background: 'rgb(var(--fg) / 0.08)', border: '1px solid rgba(99,102,241,0.5)', colorScheme: 'var(--color-scheme)' } as React.CSSProperties,
     saveBtn:    { background: 'rgba(99,102,241,0.25)', color: 'rgb(var(--accent-rgb))', border: '1px solid rgba(99,102,241,0.4)' } as React.CSSProperties,
     cancelBtn:  { background: 'rgb(var(--fg) / 0.05)', color: 'var(--text-muted)', border: '1px solid rgb(var(--fg) / 0.1)' } as React.CSSProperties,
     editBtn:    { background: 'rgb(var(--fg) / 0.05)', color: 'var(--text-faint)', border: '1px solid rgb(var(--fg) / 0.08)' } as React.CSSProperties,
@@ -77,8 +81,29 @@ function ExpenseEditRow({
         [onChange],
     );
 
+    // Enter saves and Escape cancels, in the date and amount fields.
+    const handleKeyDown = (e: React.KeyboardEvent) => {
+        if (e.key === 'Enter')  onSave();
+        if (e.key === 'Escape') onCancel();
+    };
+
     return (
         <>
+            {/* Date edit */}
+            <td className="px-4 py-3">
+                <input
+                    type="date"
+                    aria-label="Date"
+                    min={MIN_DATE}
+                    max={MAX_DATE}
+                    value={editState.date}
+                    onChange={e => onChange('date', e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    className="rounded-lg px-2 py-1.5 text-sm text-fg outline-none"
+                    style={STYLES.editDate}
+                />
+            </td>
+
             {/* Description edit */}
             <td className="px-4 py-3">
                 <input
@@ -111,10 +136,7 @@ function ExpenseEditRow({
                             type="number" step="0.01" min="0.01"
                             value={editState.amount}
                             onChange={e => onChange('amount', e.target.value)}
-                            onKeyDown={e => {
-                                if (e.key === 'Enter')  onSave();
-                                if (e.key === 'Escape') onCancel();
-                            }}
+                            onKeyDown={handleKeyDown}
                             className="rounded-lg px-2 py-1.5 text-sm text-fg text-right outline-none w-24"
                             style={STYLES.editInput}
                         />
@@ -168,7 +190,7 @@ export default function ExpenseViewer({ availableMonths, categories, actions, on
     const [loadFailed,     setLoadFailed]     = useState(false);
     const [selected,       setSelected]       = useState<Set<number>>(new Set());
     const [editingId,      setEditingId]      = useState<number | null>(null);
-    const [editState,      setEditState]      = useState<EditState>({ amount: '', description: '', categoryId: 0 });
+    const [editState,      setEditState]      = useState<EditState>({ amount: '', description: '', categoryId: 0, date: '' });
     const [editError,      setEditError]      = useState('');
     const [editLoading,    setEditLoading]    = useState(false);
     const [deleting,       setDeleting]       = useState(false);
@@ -259,7 +281,7 @@ export default function ExpenseViewer({ availableMonths, categories, actions, on
 
     const startEdit = useCallback((exp: Expense) => {
         setEditingId(exp.id);
-        setEditState({ amount: exp.amount.toString(), description: exp.description ?? '', categoryId: exp.categoryId });
+        setEditState({ amount: exp.amount.toString(), description: exp.description ?? '', categoryId: exp.categoryId, date: exp.createdAt?.split('T')[0] ?? '' });
         setEditError('');
     }, []);
 
@@ -274,11 +296,13 @@ export default function ExpenseViewer({ availableMonths, categories, actions, on
         const amount = parseFloat(editState.amount);
         if (!editState.amount || isNaN(amount) || amount <= 0) { setEditError('Amount must be > 0'); return; }
         if (!editState.categoryId) { setEditError('Select a category'); return; }
+        if (editState.date < MIN_DATE || editState.date > MAX_DATE) { setEditError('Enter a valid date'); return; }
         setEditLoading(true); setEditError('');
         const ok = await actions.updateExpense(id, {
             amount,
             description: editState.description.trim(),
             categoryId:  editState.categoryId,
+            date:        editState.date,
         });
         setEditLoading(false);
         if (ok) { setEditingId(null); onChanged(); load(); }
@@ -407,11 +431,6 @@ export default function ExpenseViewer({ availableMonths, categories, actions, on
                                         />
                                     </td>
 
-                                    {/* Date — never editable */}
-                                    <td className="px-4 py-3 whitespace-nowrap text-xs font-medium" style={STYLES.tdDate}>
-                                        {exp.createdAt?.split('T')[0]}
-                                    </td>
-
                                     {editingId === exp.id ? (
                                         <ExpenseEditRow
                                             editState={editState}
@@ -424,6 +443,9 @@ export default function ExpenseViewer({ availableMonths, categories, actions, on
                                         />
                                     ) : (
                                         <>
+                                            <td className="px-4 py-3 whitespace-nowrap text-xs font-medium" style={STYLES.tdDate}>
+                                                {exp.createdAt?.split('T')[0]}
+                                            </td>
                                             <td className="px-4 py-3 text-fg font-medium">
                                                 {exp.description || <span style={{ color: 'rgb(var(--fg) / 0.2)' }}>—</span>}
                                             </td>

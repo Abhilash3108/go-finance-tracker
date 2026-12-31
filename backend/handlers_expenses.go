@@ -112,49 +112,61 @@ func (s *Server) getExpensePeriods(w http.ResponseWriter, r *http.Request) {
 	jsonResponse(w, months, http.StatusOK)
 }
 
-// createExpenseRequest is the body of POST /api/expenses. Date is optional
-// (YYYY-MM-DD); without it the expense is stamped with the current time.
-type createExpenseRequest struct {
+// expenseRequest is the body of POST and PUT /api/expenses. Date is optional
+// (YYYY-MM-DD); without it a new expense is stamped with the current time and
+// an edited one keeps its date.
+type expenseRequest struct {
 	Amount      float64 `json:"amount"`
 	Description string  `json:"description"`
 	CategoryID  int     `json:"categoryId"`
 	Date        string  `json:"date"`
 }
 
-func (s *Server) createExpense(w http.ResponseWriter, r *http.Request) {
+// dateArg is the SQL argument for Date: NULL when it was left out.
+func (e expenseRequest) dateArg() interface{} {
+	if e.Date == "" {
+		return nil
+	}
+	return e.Date
+}
+
+// readExpense decodes and validates an expense body, including that the
+// category belongs to the user. On failure it writes the 400 itself.
+func (s *Server) readExpense(w http.ResponseWriter, r *http.Request) (expenseRequest, bool) {
 	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
-	var req createExpenseRequest
+	var req expenseRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Invalid request body", http.StatusBadRequest)
-		return
+		return req, false
 	}
-	amount, desc, msg := validateMoneyFields(req.Amount, req.Description, req.CategoryID)
+	var msg string
+	req.Amount, req.Description, msg = validateMoneyFields(req.Amount, req.Description, req.CategoryID)
+	if msg == "" {
+		req.Date, msg = cleanExpenseDate(req.Date)
+	}
 	if msg != "" {
 		http.Error(w, msg, http.StatusBadRequest)
-		return
+		return req, false
 	}
-	date, msg := cleanExpenseDate(req.Date)
-	if msg != "" {
-		http.Error(w, msg, http.StatusBadRequest)
-		return
-	}
-
-	userID := userIDFromContext(r)
-	if !s.ownsCategories(r.Context(), userID, req.CategoryID) {
+	if !s.ownsCategories(r.Context(), userIDFromContext(r), req.CategoryID) {
 		http.Error(w, "Invalid category", http.StatusBadRequest)
+		return req, false
+	}
+	return req, true
+}
+
+func (s *Server) createExpense(w http.ResponseWriter, r *http.Request) {
+	req, ok := s.readExpense(w, r)
+	if !ok {
 		return
 	}
 
 	// One statement either way: a NULL date falls back to NOW() in SQL.
-	var dateArg interface{}
-	if date != "" {
-		dateArg = date
-	}
-	exp := Expense{Amount: amount, Description: desc, CategoryID: req.CategoryID}
+	exp := Expense{Amount: req.Amount, Description: req.Description, CategoryID: req.CategoryID}
 	err := s.db.QueryRowContext(r.Context(),
 		`INSERT INTO expenses (amount, description, category_id, user_id, created_at)
 		 VALUES ($1, $2, $3, $4, COALESCE($5::date::timestamptz, NOW())) RETURNING id`,
-		exp.Amount, exp.Description, exp.CategoryID, userID, dateArg,
+		exp.Amount, exp.Description, exp.CategoryID, userIDFromContext(r), req.dateArg(),
 	).Scan(&exp.ID)
 	if err != nil {
 		serverError(w, r, "Failed to save expense", err)
@@ -168,34 +180,22 @@ func (s *Server) updateExpense(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
-	var payload struct {
-		Amount      float64 `json:"amount"`
-		Description string  `json:"description"`
-		CategoryID  int     `json:"categoryId"`
-	}
-	if err := json.NewDecoder(r.Body).Decode(&payload); err != nil {
-		http.Error(w, "Invalid request body", http.StatusBadRequest)
+	req, ok := s.readExpense(w, r)
+	if !ok {
 		return
 	}
-	amount, desc, msg := validateMoneyFields(payload.Amount, payload.Description, payload.CategoryID)
-	if msg != "" {
-		http.Error(w, msg, http.StatusBadRequest)
-		return
-	}
-	userID := userIDFromContext(r)
-	if !s.ownsCategories(r.Context(), userID, payload.CategoryID) {
-		http.Error(w, "Invalid category", http.StatusBadRequest)
-		return
-	}
+
+	// A new date keeps the original time of day, so the list order within a day
+	// is stable. A NULL date makes the expression NULL and keeps created_at.
 	var exp Expense
 	err := s.db.QueryRowContext(r.Context(),
 		`UPDATE expenses
-		    SET amount = $1, description = $2, category_id = $3
-		  WHERE id = $4 AND user_id = $5
-		  RETURNING id, amount, description, category_id`,
-		amount, desc, payload.CategoryID, id, userID,
-	).Scan(&exp.ID, &exp.Amount, &exp.Description, &exp.CategoryID)
+		    SET amount = $1, description = $2, category_id = $3,
+		        created_at = COALESCE(($4::date + created_at::time)::timestamptz, created_at)
+		  WHERE id = $5 AND user_id = $6
+		  RETURNING id, amount, description, category_id, created_at`,
+		req.Amount, req.Description, req.CategoryID, req.dateArg(), id, userIDFromContext(r),
+	).Scan(&exp.ID, &exp.Amount, &exp.Description, &exp.CategoryID, &exp.CreatedAt)
 	switch {
 	case isNoRows(err):
 		http.Error(w, "Expense not found", http.StatusNotFound)

@@ -3,19 +3,20 @@ import type { CategoryPercentage, MonthlySummary, CategoryBreakdown, SpendingGro
 import { apiFetch } from '../api';
 
 export interface Reports {
-    fetchCategoryPercent:   (year: string, month: string) => Promise<CategoryPercentage[]>;
-    fetchMonthlyTrend:      (year: string, month: string) => Promise<MonthlySummary[]>;
+    fetchCategoryPercent:   (year: string, month: string, excludeGroupId: number | null) => Promise<CategoryPercentage[]>;
+    fetchMonthlyTrend:      (year: string, month: string, excludeGroupId: number | null) => Promise<MonthlySummary[]>;
     fetchCategoryBreakdown: (categoryIds: number[], from: string, to: string) => Promise<CategoryBreakdown[]>;
     fetchGroups:            () => Promise<SpendingGroup[]>;
     saveGroup:              (name: string, categoryIds: number[]) => Promise<SpendingGroup | null>;
     deleteGroup:            (id: number) => Promise<void>;
 }
 
-/** year/month filter → query string ('all' omits the bound). */
-function periodQuery(year: string, month: string): string {
+/** Overview filters → query string ('all' / null omits the filter). */
+function reportQuery(year: string, month: string, excludeGroupId: number | null): string {
     const params = new URLSearchParams();
     if (year  !== 'all') params.set('year',  year);
     if (month !== 'all') params.set('month', month);
+    if (excludeGroupId !== null) params.set('excludeGroup', String(excludeGroupId));
     const qs = params.toString();
     return qs ? `?${qs}` : '';
 }
@@ -26,9 +27,9 @@ function periodQuery(year: string, month: string): string {
  * gracefully. Injected into the views so they never touch apiFetch (DIP).
  */
 export function useReports(): Reports {
-    const fetchCategoryPercent = useCallback(async (year: string, month: string): Promise<CategoryPercentage[]> => {
+    const fetchCategoryPercent = useCallback(async (year: string, month: string, excludeGroupId: number | null): Promise<CategoryPercentage[]> => {
         try {
-            const res = await apiFetch(`/api/expenses/category-percentage${periodQuery(year, month)}`);
+            const res = await apiFetch(`/api/expenses/category-percentage${reportQuery(year, month, excludeGroupId)}`);
             if (!res.ok) return [];
             return await res.json();
         } catch {
@@ -36,9 +37,9 @@ export function useReports(): Reports {
         }
     }, []);
 
-    const fetchMonthlyTrend = useCallback(async (year: string, month: string): Promise<MonthlySummary[]> => {
+    const fetchMonthlyTrend = useCallback(async (year: string, month: string, excludeGroupId: number | null): Promise<MonthlySummary[]> => {
         try {
-            const res = await apiFetch(`/api/reports/monthly${periodQuery(year, month)}`);
+            const res = await apiFetch(`/api/reports/monthly${reportQuery(year, month, excludeGroupId)}`);
             if (!res.ok) return [];
             return await res.json();
         } catch {

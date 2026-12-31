@@ -78,6 +78,7 @@ export interface UpdateExpensePayload {
     amount: number;
     description: string;
     categoryId: number;
+    date?: string;   // 'YYYY-MM-DD'; omitted = keep the current date
 }
 
 /** Rows per page in the expense list. */

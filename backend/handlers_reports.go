@@ -12,8 +12,35 @@ import (
 // Handlers: Reports
 // ---------------------------------------------------------------------------
 
+// buildReportFilter is the filter shared by the Overview reports: buildFilter's
+// year/month bounds plus an optional ?excludeGroup=<spending group id> that
+// leaves out that group's categories. The caller's query must alias expenses as
+// e and bind the user id as $1.
+//
+// The group is resolved inside the report query, so there is no extra round
+// trip. A group that does not exist or belongs to another user excludes nothing.
+func buildReportFilter(r *http.Request) (string, []interface{}, error) {
+	clause, args, err := buildFilter(r, "e", 2)
+	if err != nil {
+		return "", nil, err
+	}
+	raw := r.URL.Query().Get("excludeGroup")
+	if raw == "" {
+		return clause, args, nil
+	}
+	ids, err := parseIDs([]string{raw})
+	if err != nil {
+		return "", nil, fmt.Errorf("invalid excludeGroup %q", raw)
+	}
+	clause += fmt.Sprintf(
+		" AND NOT EXISTS (SELECT 1 FROM spending_groups g"+
+			" WHERE g.id = $%d AND g.user_id = $1 AND e.category_id = ANY(g.category_ids))",
+		len(args)+2)
+	return clause, append(args, ids[0]), nil
+}
+
 func (s *Server) getMonthlySummary(w http.ResponseWriter, r *http.Request) {
-	filterClause, filterArgs, err := buildFilter(r, "e", 2)
+	filterClause, filterArgs, err := buildReportFilter(r)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
@@ -33,7 +60,7 @@ func (s *Server) getMonthlySummary(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) getCategoryPercentage(w http.ResponseWriter, r *http.Request) {
-	filterClause, filterArgs, err := buildFilter(r, "e", 2)
+	filterClause, filterArgs, err := buildReportFilter(r)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return

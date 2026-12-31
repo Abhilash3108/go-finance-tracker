@@ -225,6 +225,7 @@ export default function Dashboard({ user, onLogout }: Props) {
                     {activeTab === 'categories' && <Categories    categories={categories} actions={categoryActions}           onChanged={fetchData} />}
                     {activeTab === 'viewer'     && <ExpenseViewer availableMonths={availableMonths} categories={categories} actions={expenseViewerActions} onChanged={fetchData} />}
                     {activeTab === 'dashboard'  && <DashboardView categories={categories} availableYears={availableYears} fetchCategoryPercent={fetchCategoryPercent} fetchMonthlyTrend={fetchMonthlyTrend}
+                        fetchGroups={fetchGroups} userId={user.id}
                         refreshKey={overviewVersion}
                         renderTools={scope => (
                             <DataToolsCard

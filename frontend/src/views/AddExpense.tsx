@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useMemo } from 'react';
 import type { Category, ExpenseActions } from '../types';
 import CategoryDropdown from '../components/CategoryDropdown';
-import { todayLocal } from '../utils/date';
+import { todayLocal, MIN_DATE, MAX_DATE } from '../utils/date';
 
 interface Props {
     categories: Category[];
@@ -167,8 +167,8 @@ export default function AddExpense({ categories, actions, onSaved }: Props) {
                         name="date"
                         type="date"
                         defaultValue={todayLocal()}
-                        min="1900-01-01"
-                        max="2100-12-31"
+                        min={MIN_DATE}
+                        max={MAX_DATE}
                         className="w-full rounded-xl px-4 py-3 text-sm text-fg outline-none"
                         style={STYLES.dateInput}
                         onFocus={e => Object.assign(e.currentTarget.style, STYLES.inputFocus)}

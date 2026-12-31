@@ -153,9 +153,9 @@ All paths start with `/api`. Everything except the **Auth** group needs the head
 | GET | `/expenses` | One page, newest first. `?limit=1..500` (default 50), `&offset=N`, optional filters `?year=&month=&categoryId=` (bad values → `400`). The body is the page's array; headers `X-Total-Count` and `X-Total-Amount` give the count and sum of the **whole** filtered set. |
 | GET | `/expenses/periods` | Months that have expenses, newest first, e.g. `["2024-03","2024-02"]` (feeds the pickers) |
 | POST | `/expenses` | `{ amount, description, categoryId, date? }`. `date` is `YYYY-MM-DD` (years 1900–2100); left out = now. |
-| PUT | `/expenses?id=N` | Same body |
+| PUT | `/expenses?id=N` | Same body; `date` left out = keep the current date |
 | DELETE | `/expenses/delete?id=1&id=2` | |
-| GET | `/expenses/category-percentage` | Optional `?year=&month=` |
+| GET | `/expenses/category-percentage` | Optional `?year=&month=&excludeGroup=` (spending group id to leave out) |
 | GET | `/expenses/export` | `?from=YYYY-MM-DD&to=YYYY-MM-DD` → CSV download |
 | POST | `/expenses/import` | Request body **is the CSV text** (`Content-Type: text/csv`, max 2 MB, 1,000 rows). Response `{ imported, skipped, categoriesCreated }`. All-or-nothing; on a bad file the response lists the problems. |
 
@@ -174,7 +174,7 @@ Records link to categories by **name**, not id, so a backup can be restored into
 
 | Method | Path | Notes |
 |--------|------|-------|
-| GET | `/reports/monthly` | `?year=&month=` → `[{ month, totalAmount }]` |
+| GET | `/reports/monthly` | `?year=&month=&excludeGroup=` → `[{ month, totalAmount }]` |
 | GET | `/reports/category-breakdown` | `?categories=1&categories=3&from=&to=` → one entry per category |
 
 `category-breakdown` returns each month's total **and** the all-time total in a single query using a window function:
