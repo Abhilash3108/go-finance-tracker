@@ -1,22 +1,23 @@
 import { useCallback } from 'react';
-import type { CategoryPercentage, MonthlySummary, CategoryBreakdown, SpendingGroup } from '../types';
+import type { CategoryPercentage, MonthlySummary, CategoryBreakdown, SpendingGroup, Exclusions } from '../types';
 import { apiFetch } from '../api';
 
 export interface Reports {
-    fetchCategoryPercent:   (year: string, month: string, excludeGroupId: number | null) => Promise<CategoryPercentage[]>;
-    fetchMonthlyTrend:      (year: string, month: string, excludeGroupId: number | null) => Promise<MonthlySummary[]>;
+    fetchCategoryPercent:   (year: string, month: string, excluded: Exclusions) => Promise<CategoryPercentage[]>;
+    fetchMonthlyTrend:      (year: string, month: string, excluded: Exclusions) => Promise<MonthlySummary[]>;
     fetchCategoryBreakdown: (categoryIds: number[], from: string, to: string) => Promise<CategoryBreakdown[]>;
     fetchGroups:            () => Promise<SpendingGroup[]>;
     saveGroup:              (name: string, categoryIds: number[]) => Promise<SpendingGroup | null>;
     deleteGroup:            (id: number) => Promise<void>;
 }
 
-/** Overview filters → query string ('all' / null omits the filter). */
-function reportQuery(year: string, month: string, excludeGroupId: number | null): string {
+/** Overview filters → query string ('all' / empty omits the filter). */
+function reportQuery(year: string, month: string, excluded: Exclusions): string {
     const params = new URLSearchParams();
     if (year  !== 'all') params.set('year',  year);
     if (month !== 'all') params.set('month', month);
-    if (excludeGroupId !== null) params.set('excludeGroup', String(excludeGroupId));
+    excluded.groupIds.forEach(id => params.append('excludeGroup', String(id)));
+    excluded.categoryIds.forEach(id => params.append('excludeCategory', String(id)));
     const qs = params.toString();
     return qs ? `?${qs}` : '';
 }
@@ -27,9 +28,9 @@ function reportQuery(year: string, month: string, excludeGroupId: number | null)
  * gracefully. Injected into the views so they never touch apiFetch (DIP).
  */
 export function useReports(): Reports {
-    const fetchCategoryPercent = useCallback(async (year: string, month: string, excludeGroupId: number | null): Promise<CategoryPercentage[]> => {
+    const fetchCategoryPercent = useCallback(async (year: string, month: string, excluded: Exclusions): Promise<CategoryPercentage[]> => {
         try {
-            const res = await apiFetch(`/api/expenses/category-percentage${reportQuery(year, month, excludeGroupId)}`);
+            const res = await apiFetch(`/api/expenses/category-percentage${reportQuery(year, month, excluded)}`);
             if (!res.ok) return [];
             return await res.json();
         } catch {
@@ -37,9 +38,9 @@ export function useReports(): Reports {
         }
     }, []);
 
-    const fetchMonthlyTrend = useCallback(async (year: string, month: string, excludeGroupId: number | null): Promise<MonthlySummary[]> => {
+    const fetchMonthlyTrend = useCallback(async (year: string, month: string, excluded: Exclusions): Promise<MonthlySummary[]> => {
         try {
-            const res = await apiFetch(`/api/reports/monthly${reportQuery(year, month, excludeGroupId)}`);
+            const res = await apiFetch(`/api/reports/monthly${reportQuery(year, month, excluded)}`);
             if (!res.ok) return [];
             return await res.json();
         } catch {

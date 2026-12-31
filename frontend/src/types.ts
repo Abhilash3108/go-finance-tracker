@@ -39,6 +39,12 @@ export interface SpendingGroup {
     categoryIds: number[];
 }
 
+/** What the Overview leaves out of its reports. */
+export interface Exclusions {
+    groupIds:    number[];
+    categoryIds: number[];
+}
+
 /** Actions available to the SpendingView. */
 export interface SpendingActions {
     fetchCategoryBreakdown: (categoryIds: number[], from: string, to: string) => Promise<CategoryBreakdown[]>;

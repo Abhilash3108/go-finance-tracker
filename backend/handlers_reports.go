@@ -12,31 +12,37 @@ import (
 // Handlers: Reports
 // ---------------------------------------------------------------------------
 
+// reportExclusions maps each repeatable exclusion query parameter to the
+// condition it adds; %d is the placeholder of its id array. Spending groups are
+// resolved inside the report query, so there is no extra round trip, and only
+// the user's own ($1) groups count. Unknown ids exclude nothing.
+var reportExclusions = []struct{ param, condition string }{
+	{"excludeCategory", " AND e.category_id <> ALL($%d)"},
+	{"excludeGroup", " AND NOT EXISTS (SELECT 1 FROM spending_groups g" +
+		" WHERE g.id = ANY($%d) AND g.user_id = $1 AND e.category_id = ANY(g.category_ids))"},
+}
+
 // buildReportFilter is the filter shared by the Overview reports: buildFilter's
-// year/month bounds plus an optional ?excludeGroup=<spending group id> that
-// leaves out that group's categories. The caller's query must alias expenses as
-// e and bind the user id as $1.
-//
-// The group is resolved inside the report query, so there is no extra round
-// trip. A group that does not exist or belongs to another user excludes nothing.
+// year/month bounds plus the reportExclusions. The caller's query must alias
+// expenses as e and bind the user id as $1.
 func buildReportFilter(r *http.Request) (string, []interface{}, error) {
 	clause, args, err := buildFilter(r, "e", 2)
 	if err != nil {
 		return "", nil, err
 	}
-	raw := r.URL.Query().Get("excludeGroup")
-	if raw == "" {
-		return clause, args, nil
+	for _, x := range reportExclusions {
+		raw := r.URL.Query()[x.param]
+		if len(raw) == 0 {
+			continue
+		}
+		ids, err := parseIDs(raw)
+		if err != nil {
+			return "", nil, fmt.Errorf("invalid %s value", x.param)
+		}
+		clause += fmt.Sprintf(x.condition, len(args)+2)
+		args = append(args, pq.Array(ids))
 	}
-	ids, err := parseIDs([]string{raw})
-	if err != nil {
-		return "", nil, fmt.Errorf("invalid excludeGroup %q", raw)
-	}
-	clause += fmt.Sprintf(
-		" AND NOT EXISTS (SELECT 1 FROM spending_groups g"+
-			" WHERE g.id = $%d AND g.user_id = $1 AND e.category_id = ANY(g.category_ids))",
-		len(args)+2)
-	return clause, append(args, ids[0]), nil
+	return clause, args, nil
 }
 
 func (s *Server) getMonthlySummary(w http.ResponseWriter, r *http.Request) {

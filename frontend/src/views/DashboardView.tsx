@@ -1,15 +1,16 @@
-import { useState, useMemo, useEffect, useCallback } from 'react';
-import type { Category, CategoryPercentage, MonthlySummary, SpendingGroup } from '../types';
+import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import type { Category, CategoryPercentage, MonthlySummary, SpendingGroup, Exclusions } from '../types';
 import CategoryFilter from '../components/CategoryFilter';
-import { useExcludedGroup } from '../hooks/useExcludedGroup';
+import ExcludeDropdown from '../components/ExcludeDropdown';
+import { useExclusions } from '../hooks/useExclusions';
 import type { ExportScope } from '../components/ExportPanel';
 
 interface Props {
     categories:           Category[];
     availableYears:       string[];
     // All injected from useExpenseData — view never touches apiFetch directly (DIP).
-    fetchCategoryPercent: (year: string, month: string, excludeGroupId: number | null) => Promise<CategoryPercentage[]>;
-    fetchMonthlyTrend:    (year: string, month: string, excludeGroupId: number | null) => Promise<MonthlySummary[]>;
+    fetchCategoryPercent: (year: string, month: string, excluded: Exclusions) => Promise<CategoryPercentage[]>;
+    fetchMonthlyTrend:    (year: string, month: string, excluded: Exclusions) => Promise<MonthlySummary[]>;
     fetchGroups:          () => Promise<SpendingGroup[]>;
     userId:               number;
     // Bump to make the view reload its data (e.g. after an import elsewhere).
@@ -154,22 +155,37 @@ export default function DashboardView({
     const [pctData,   setPctData]   = useState<CategoryPercentage[]>([]);
     const [trendData, setTrendData] = useState<MonthlySummary[]>([]);
     const [loading,   setLoading]   = useState(true);
-    const { groups, excludedId, excludedGroup, exclude } = useExcludedGroup(userId, fetchGroups, refreshKey);
+    const [loaded,    setLoaded]    = useState(false);
+    const { groups, excluded, toggle, clear } = useExclusions(userId, fetchGroups, refreshKey);
+
+    // Names of what is ticked; ids of deleted groups/categories drop out.
+    const excludedNames = useMemo(() => [
+        ...groups.filter(g => excluded.groupIds.includes(g.id)),
+        ...categories.filter(c => excluded.categoryIds.includes(c.id)),
+    ].map(x => x.name), [groups, categories, excluded]);
+    const excludedLabel = excludedNames.join(', ');
+
+    // Only the latest request may update the screen: several boxes can be ticked
+    // before an earlier response arrives.
+    const latestRequest = useRef(0);
 
 
     // Single effect — both API calls share the same scope
     // Both callbacks are stable (useCallback in hook), so this fires only
     // when the user actually changes a filter.
     const load = useCallback(async () => {
+        const request = ++latestRequest.current;
         setLoading(true);
         const [pct, trend] = await Promise.all([
-            fetchCategoryPercent(year, month, excludedId),
-            fetchMonthlyTrend(year, month, excludedId),
+            fetchCategoryPercent(year, month, excluded),
+            fetchMonthlyTrend(year, month, excluded),
         ]);
+        if (request !== latestRequest.current) return;
         setPctData(pct);
         setTrendData(trend);
         setLoading(false);
-    }, [fetchCategoryPercent, fetchMonthlyTrend, year, month, excludedId, refreshKey]);
+        setLoaded(true);
+    }, [fetchCategoryPercent, fetchMonthlyTrend, year, month, excluded, refreshKey]);
 
     useEffect(() => { load(); }, [load]);
 
@@ -278,21 +294,15 @@ export default function DashboardView({
                         ))}
                     </select>
 
-                    {/* Saved group to leave out — applied by the server */}
-                    {groups.length > 0 && (
-                        <select
-                            aria-label="Exclude a saved group"
-                            value={excludedGroup?.id ?? ''}
-                            onChange={e => exclude(Number(e.target.value) || null)}
-                            className="rounded-xl px-3 py-2 text-xs font-semibold outline-none appearance-none cursor-pointer max-w-[12rem]"
-                            style={excludedGroup ? STYLES.selectActive : STYLES.select}
-                        >
-                            <option value="">Exclude: none</option>
-                            {groups.map(g => (
-                                <option key={g.id} value={g.id}>Exclude: {g.name}</option>
-                            ))}
-                        </select>
-                    )}
+                    {/* Saved groups and categories to leave out — applied by the server */}
+                    <ExcludeDropdown
+                        groups={groups}
+                        categories={categories}
+                        excluded={excluded}
+                        count={excludedNames.length}
+                        onToggle={toggle}
+                        onClear={clear}
+                    />
 
                     {/* Category filter — client-side only, no extra fetch */}
                     <div className="w-40">
@@ -309,7 +319,7 @@ export default function DashboardView({
             {renderTools?.({ year, month })}
 
             {/* ── Loading skeleton ───────────────────────────────────────── */}
-            {loading ? (
+            {!loaded ? (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {[0, 1, 2].map(i => (
                         <div key={i} className="rounded-2xl p-6 animate-pulse" style={STYLES.statCard}>
@@ -319,7 +329,7 @@ export default function DashboardView({
                     ))}
                 </div>
             ) : (
-                <>
+                <div className={loading ? 'space-y-6 opacity-60' : 'space-y-6'}>
                     {/* ── Stat cards ─────────────────────────────────────── */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
@@ -330,9 +340,9 @@ export default function DashboardView({
                             <p className="text-3xl sm:text-4xl font-black text-fg break-all">
                                 ₹{total.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                             </p>
-                            {excludedGroup && (
-                                <p className="text-sm mt-1 truncate" style={STYLES.statSubMuted}>
-                                    excluding {excludedGroup.name}
+                            {excludedLabel && (
+                                <p className="text-sm mt-1 truncate" style={STYLES.statSubMuted} title={excludedLabel}>
+                                    excluding {excludedLabel}
                                 </p>
                             )}
                         </div>
@@ -368,8 +378,8 @@ export default function DashboardView({
                             <p className="text-4xl mb-3">📊</p>
                             <p className="font-bold text-fg">No data for this period</p>
                             <p className="text-sm mt-1" style={STYLES.emptySubtext}>
-                                {excludedGroup
-                                    ? `Nothing left after excluding ${excludedGroup.name}.`
+                                {excludedLabel
+                                    ? `Nothing left after excluding ${excludedLabel}.`
                                     : year === 'all'
                                         ? 'Add some expenses to see your breakdown.'
                                         : 'Try a different year or month.'}
@@ -515,7 +525,7 @@ export default function DashboardView({
 
                         </div>
                     )}
-                </>
+                </div>
             )}
         </div>
     );
